@@ -78,9 +78,10 @@
         imss73: { dias: 30, partes: [{ cuando: "noviembre de 2026, con tu pensión", parte: 1 }] },
         // ISSSTE (pensiones del régimen anterior, décimo transitorio): hasta 40 días de la cuota de la pensión
         // (decreto de aguinaldo, DOF 4 nov 2025, art. quinto). 20 días en la primera quincena de noviembre; la segunda
-        // parte se adelanta al viernes 27 nov 2026, con la pensión de diciembre (Expansión 16 nov, Informador 9 nov e
-        // Infobae 10 nov 2026; sin comunicado propio del ISSSTE que pudiéramos ver).
-        issste: { dias: 40, partes: [{ cuando: "primera quincena de noviembre de 2026", parte: 0.5 }, { cuando: "viernes 27 de noviembre de 2026, con la pensión de diciembre (según la prensa)", parte: 0.5 }] },
+        // parte se esperaba el viernes 27 nov 2026 (Expansión 16 nov, Informador 9 nov e Infobae 10 nov 2026), pero ese día
+        // llegó solo la pensión de diciembre y la segunda parte se movió al viernes 4 dic 2026 (Infobae 28 nov, Vanguardia
+        // 27 nov y N+ 28 nov 2026; sin comunicado propio del ISSSTE que pudiéramos ver). Revisado el 30 nov 2026.
+        issste: { dias: 40, partes: [{ cuando: "primera quincena de noviembre de 2026", parte: 0.5 }, { cuando: "viernes 4 de diciembre de 2026 (según la prensa; se esperaba el 27 de noviembre)", parte: 0.5 }] },
         // IMSS, invalidez (LSS 1997): no menos de 30 días de la pensión (art. 142 LSS).
         imssInvalidez: { dias: 30, minimo: true, partes: [{ cuando: "pregunta a quien te paga la pensión", parte: 1 }] },
         // IMSS, riesgo de trabajo: incapacidad permanente total, o parcial de más de 50%: 15 días (art. 58 fr. IV LSS).

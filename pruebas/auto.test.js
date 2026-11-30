@@ -267,7 +267,7 @@ prueba("datos de tenencia por estado", () => {
   // Guanajuato volvió a cobrar tenencia en 2025 a los autos de mayor valor.
   assert.strictEqual(A.tenenciaEstado("gto").tenencia, "algunos");
   assert.strictEqual(A.tenenciaEstado("gto").corto, "Solo a algunos autos");
-  assert.strictEqual(A.tenenciaEstado("yuc").tenencia, "revisar");
+  assert.strictEqual(A.tenenciaEstado("zac").tenencia, "revisar");
   for (const c of ["ver", "pue"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "si", c);
   assert.ok(A.tenenciaEstado("ver").detalle.startsWith("Veracruz sí cobra tenencia en 2026"));
   assert.ok(A.tenenciaEstado("ver").detalle.includes("31 de marzo de 2026"));
@@ -279,7 +279,7 @@ prueba("datos de tenencia por estado", () => {
   assert.ok(A.tenenciaEstado("mex").detalle.includes("6 de abril de 2026"));
   assert.ok(A.tenenciaEstado("jal").detalle.startsWith("Jalisco no cobra tenencia en 2026"));
   assert.ok(A.tenenciaEstado("chih").detalle.startsWith("Chihuahua no cobra tenencia desde 2011"));
-  assert.ok(A.tenenciaEstado("yuc").detalle.startsWith("No revisamos a fondo si Yucatán cobra tenencia en 2026"));
+  assert.ok(A.tenenciaEstado("zac").detalle.startsWith("No revisamos a fondo si Zacatecas cobra tenencia en 2026"));
   assert.strictEqual(A.tenenciaEstado("xx"), null);
   assert.strictEqual(A.tenenciaEstado(""), null);
   // Orden por el nombre que se ve: "Estado de México" va en la E, entre Durango y Guanajuato.
@@ -718,6 +718,82 @@ prueba("Hidalgo, Sinaloa y Sonora: total a pagar", () => {
   assert.strictEqual(A.pagoTenencia2026("chih", { modelo: 2020, momento: "eneroLinea" }).descuento, 0);
   for (const e of [{ modelo: "x", momento: "eneroLinea" }, { modelo: -5, aniosAtrasados: "abc", momento: "zzz", valor: "abc", verificado: "no" }, { modelo: 1e30, aniosAtrasados: 1e9, valor: 1e30 }, { tipo: "barco", modelo: Infinity, momento: "tarde", valor: -1 }, { momento: "hasOwnProperty" }, { tipo: "__proto__", momento: "constructor" }]) {
     for (const c of ["hgo", "sin", "son"]) finito(A.pagoTenencia2026(c, e), c + " " + JSON.stringify(e));
+  }
+});
+
+prueba("cifras 2026 de San Luis Potosí, Tabasco y Yucatán", () => {
+  const slp = A.paginaTenencia("slp"), tab = A.paginaTenencia("tab"), yuc = A.paginaTenencia("yuc");
+  for (const c of ["slp", "tab", "yuc"]) {
+    assert.ok(A.tenenciaEstado(c).fuente.length > 20, c + ": fuente");
+    assert.strictEqual(A.tenenciaEstado(c).portal, "pago", c);
+    assert.strictEqual(A.tenenciaEstado(c).tenencia, "no", c);
+    assert.strictEqual(A.tenenciaEstado(c).corto, "No se cobra", c);
+  }
+  // Los estados que siguen sin revisar no cambian.
+  for (const c of ["zac", "nay", "qro"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
+  // San Luis Potosí: sin tenencia; control vehicular $1,400 (antes $2,240), sin tarjeta de circulación; plazo 31 de marzo.
+  assert.ok(A.tenenciaEstado("slp").detalle.startsWith("San Luis Potosí no cobra tenencia en 2026"));
+  assert.ok(A.tenenciaEstado("slp").detalle.includes("$1,400"));
+  assert.strictEqual(A.tenenciaEstado("slp").dominio, "enlacesipel.slp.gob.mx");
+  assert.deepStrictEqual(slp.refrendo, { auto: 1400, moto: 1400 }); assert.strictEqual(slp.motoEstimada, true);
+  assert.strictEqual(slp.plazo, "2026-03-31");
+  // Tabasco: sin tenencia desde 2015; canje de placas $1,697 en enero y $1,760 desde febrero (15 UMA); motos $566 y $587.
+  assert.ok(A.tenenciaEstado("tab").detalle.startsWith("Tabasco no cobra tenencia desde 2015"));
+  assert.strictEqual(A.tenenciaEstado("tab").dominio, "llavecanje.tabasco.gob.mx");
+  assert.deepStrictEqual(tab.refrendo, { auto: 1760, moto: 587 }); assert.strictEqual(tab.canje, true);
+  assert.deepStrictEqual(tab.preciosPorMomento, { auto: { enero: 1697 }, moto: { enero: 566 } });
+  assert.strictEqual(Math.round(15 * 117.31), 1760, "15 UMA de 2026");
+  assert.strictEqual(Math.round(15 * 113.14), 1697, "15 UMA de 2025");
+  assert.strictEqual(Math.round(5 * 117.31), 587, "5 UMA de 2026");
+  assert.strictEqual(Math.round(5 * 113.14), 566, "5 UMA de 2025");
+  assert.strictEqual(tab.plazo, "2026-04-30"); assert.strictEqual(new Date(2026, 3, 30).getDay(), 4, "30 de abril de 2026 es jueves");
+  // Yucatán: sin tenencia desde 2016 y sin refrendo anual; reemplacamiento $3,027 y $915 ($2,919 y $883 con la UMA de 2025).
+  assert.ok(A.tenenciaEstado("yuc").detalle.startsWith("Yucatán no cobra tenencia desde 2016"));
+  assert.strictEqual(A.tenenciaEstado("yuc").dominio, "regularizacion.yucatan.gob.mx");
+  assert.deepStrictEqual(yuc.refrendo, { auto: 0, moto: 0 }); assert.strictEqual(yuc.sinRefrendoAnual, true);
+  assert.deepStrictEqual(yuc.reemplacamiento, { auto: 3027, moto: 915 });
+  assert.deepStrictEqual(yuc.reemplacamientoUma2025, { auto: 2919, moto: 883 });
+  assert.strictEqual(Math.round(3027 * 113.14 / 117.31), 2919, "mismo monto con la UMA de 2025");
+  assert.ok(Math.abs(915 * 113.14 / 117.31 - 883) < 1, "motos: casi el mismo monto con la UMA de 2025");
+  assert.strictEqual(yuc.plazo, "2026-06-30"); assert.strictEqual(new Date(2026, 5, 30).getDay(), 2, "30 de junio de 2026 es martes");
+  // Las páginas muestran las cifras.
+  const html = s => fs.readFileSync(path.join(__dirname, "..", "auto", "tenencia", s, "index.html"), "utf8");
+  for (const m of ["$1,400", "$2,240", "$840", "31 de marzo", "tarjeta de circulación", "Enlace SIPEL", "estimado"]) assert.ok(html("san-luis-potosi").includes(m), "SLP: " + m);
+  for (const m of ["$1,697", "$1,760", "$566", "$587", "30 de abril", "Llave Tabasco", "canje", "estimado"]) assert.ok(html("tabasco").includes(m), "Tabasco: " + m);
+  for (const m of ["$3,027", "$915", "$2,919", "$883", "30 de junio", "2016", "reemplacamiento", "AAFY"]) assert.ok(html("yucatan").includes(m), "Yucatán: " + m);
+});
+
+prueba("San Luis Potosí, Tabasco y Yucatán: total a pagar", () => {
+  // San Luis Potosí: $1,400 para autos y motos; atrasados al costo de 2026, sin recargos.
+  let r = A.pagoTenencia2026("slp", {});
+  assert.strictEqual(r.subsidio, "noAplica"); assert.strictEqual(r.pagasTenencia, false); assert.strictEqual(r.total, 1400);
+  assert.strictEqual(A.pagoTenencia2026("slp", { tipo: "moto" }).total, 1400);
+  r = A.pagoTenencia2026("slp", { momento: "tarde", aniosAtrasados: 2 });
+  assert.strictEqual(r.recargos, true); assert.strictEqual(r.descuento, 0); assert.strictEqual(r.total, 4200);
+  // Tabasco: precio de enero con la UMA de 2025; desde febrero, el de 2026.
+  r = A.pagoTenencia2026("tab", { momento: "enero" });
+  assert.strictEqual(r.subsidio, "noAplica"); assert.strictEqual(r.descuento, 63); assert.strictEqual(r.total, 1697);
+  assert.strictEqual(A.pagoTenencia2026("tab", {}).total, 1760);
+  assert.strictEqual(A.pagoTenencia2026("tab", { tipo: "moto", momento: "enero" }).total, 566);
+  assert.strictEqual(A.pagoTenencia2026("tab", { tipo: "moto" }).total, 587);
+  r = A.pagoTenencia2026("tab", { momento: "tarde", aniosAtrasados: 1 });
+  assert.strictEqual(r.recargos, true); assert.strictEqual(r.descuento, 0); assert.strictEqual(r.total, 3520);
+  // Yucatán: $0 si ya cambiaste tus placas; si no, el reemplacamiento. No se suman años atrasados.
+  r = A.pagoTenencia2026("yuc", {});
+  assert.strictEqual(r.total, 0); assert.strictEqual(r.reemplacamiento, 0); assert.strictEqual(r.sinRefrendo, false);
+  assert.strictEqual(A.pagoTenencia2026("yuc", { reemplacar: "si" }).total, 3027);
+  assert.strictEqual(A.pagoTenencia2026("yuc", { reemplacar: "si", tipo: "moto" }).total, 915);
+  assert.strictEqual(A.pagoTenencia2026("yuc", { reemplacar: "uma2025" }).total, 2919);
+  assert.strictEqual(A.pagoTenencia2026("yuc", { reemplacar: "uma2025", tipo: "moto" }).total, 883);
+  r = A.pagoTenencia2026("yuc", { reemplacar: "si", aniosAtrasados: 5 });
+  assert.strictEqual(r.atrasados, 0); assert.strictEqual(r.adeudoEstimado, 0); assert.strictEqual(r.total, 3027);
+  assert.strictEqual(A.pagoTenencia2026("yuc", { reemplacar: "no" }).total, 0);
+  // El reemplacamiento y el precio de enero no se cuelan en otros estados.
+  assert.strictEqual(A.pagoTenencia2026("jal", { reemplacar: "si" }).reemplacamiento, 0);
+  assert.strictEqual(A.pagoTenencia2026("son", { momento: "enero" }).descuento, 0);
+  assert.strictEqual(A.pagoTenencia2026("coah", { aniosAtrasados: 2 }).adeudoEstimado, 2 * 3075);
+  for (const e of [{ modelo: "x", momento: "enero", reemplacar: "si" }, { aniosAtrasados: "abc", momento: "zzz", valor: "abc", reemplacar: "__proto__" }, { aniosAtrasados: 1e9, valor: 1e30, reemplacar: "uma2025" }, { tipo: "barco", momento: "tarde", reemplacar: "constructor" }, { momento: "hasOwnProperty" }, { tipo: "__proto__", momento: "constructor" }]) {
+    for (const c of ["slp", "tab", "yuc"]) finito(A.pagoTenencia2026(c, e), c + " " + JSON.stringify(e));
   }
 });
 

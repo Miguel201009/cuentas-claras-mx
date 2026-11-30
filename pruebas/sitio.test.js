@@ -38,8 +38,9 @@ for (const p of ["trabajo/sueldo-neto/", "trabajo/prima-de-antiguedad/", "trabaj
   "auto/tenencia/guanajuato/", "auto/tenencia/nuevo-leon/", "auto/tenencia/chiapas/", "auto/tenencia/michoacan/",
   "auto/tenencia/oaxaca/", "auto/tenencia/chihuahua/", "auto/tenencia/guerrero/",
   "auto/tenencia/baja-california/", "auto/tenencia/tamaulipas/", "auto/tenencia/coahuila/",
-  "auto/tenencia/hidalgo/", "auto/tenencia/sinaloa/", "auto/tenencia/sonora/"]) assert.ok(todas.includes(p), `falta ${p}`);
-assert.strictEqual(herramientas.length, 91, "91 calculadoras y guías");
+  "auto/tenencia/hidalgo/", "auto/tenencia/sinaloa/", "auto/tenencia/sonora/",
+  "auto/tenencia/san-luis-potosi/", "auto/tenencia/tabasco/", "auto/tenencia/yucatan/"]) assert.ok(todas.includes(p), `falta ${p}`);
+assert.strictEqual(herramientas.length, 94, "94 calculadoras y guías");
 
 // ---------- Reglas para cada página ----------
 const titulos = new Map();
@@ -324,7 +325,16 @@ const casos = {
   "placas mazatlán": "auto/tenencia/sinaloa/",
   "revalidación sonora": "auto/tenencia/sonora/",
   "placas hermosillo": "auto/tenencia/sonora/",
-  "revalidacion ciudad obregon": "auto/tenencia/sonora/"
+  "revalidacion ciudad obregon": "auto/tenencia/sonora/",
+  "control vehicular san luis potosí": "auto/tenencia/san-luis-potosi/",
+  "control vehicular slp": "auto/tenencia/san-luis-potosi/",
+  "placas soledad de graciano sánchez": "auto/tenencia/san-luis-potosi/",
+  "canje de placas tabasco": "auto/tenencia/tabasco/",
+  "placas villahermosa": "auto/tenencia/tabasco/",
+  "llave tabasco": "auto/tenencia/tabasco/",
+  "reemplacamiento yucatán": "auto/tenencia/yucatan/",
+  "placas mérida": "auto/tenencia/yucatan/",
+  "tenencia yucatan": "auto/tenencia/yucatan/"
 };
 for (const [q, esperado] of Object.entries(casos)) assert.ok(hrefs(q).includes(esperado), `buscar "${q}" debe dar ${esperado}: ${hrefs(q)}`);
 assert.ok(!hrefs("ine").some(h => h.startsWith("dinero/")), "ine no muestra la sección dinero");
@@ -400,6 +410,10 @@ assert.strictEqual(hrefs("control vehicular coahuila")[0], "auto/tenencia/coahui
 assert.strictEqual(hrefs("tenencia hidalgo")[0], "auto/tenencia/hidalgo/");
 assert.strictEqual(hrefs("calcomanía sinaloa")[0], "auto/tenencia/sinaloa/");
 assert.strictEqual(hrefs("revalidación sonora")[0], "auto/tenencia/sonora/");
+assert.strictEqual(hrefs("control vehicular san luis potosí")[0], "auto/tenencia/san-luis-potosi/");
+assert.strictEqual(hrefs("canje de placas tabasco")[0], "auto/tenencia/tabasco/");
+assert.strictEqual(hrefs("reemplacamiento yucatán")[0], "auto/tenencia/yucatan/");
+assert.ok(hrefs("placas sonora").includes("auto/tenencia/sonora/"), "Sonora sigue encontrando su página");
 assert.ok(hrefs("placas leon").includes("auto/tenencia/guanajuato/"), "León sigue llevando a Guanajuato");
 assert.ok(hrefs("tenencia").includes("auto/tenencia-y-refrendo/"), "tenencia sigue encontrando la guía general");
 assert.ok(hrefs("meses sin intereses").includes("dinero/meses-sin-intereses/"), "meses sin intereses sigue encontrando su calculadora");

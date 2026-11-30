@@ -204,9 +204,10 @@
   //           "algunos" = la cobra solo a algunos autos (los de mayor valor);
   //           "no" = no cobra tenencia, solo el pago anual de placas (refrendo, control vehicular o revalidación);
   //           "revisar" = no lo revisamos a fondo para 2026.
-  // Solo 18 estados tienen dato propio (TENENCIA_2026, abajo), revisado el 20 oct 2026 (Veracruz y Puebla, el
+  // Solo 21 estados tienen dato propio (TENENCIA_2026, abajo), revisado el 20 oct 2026 (Veracruz y Puebla, el
   // 18 nov 2026; Nuevo León, Chiapas y Michoacán, el 20 nov 2026; Oaxaca, Chihuahua y Guerrero, el 23 nov 2026;
-  // Baja California, Tamaulipas y Coahuila, el 25 nov 2026; Hidalgo, Sinaloa y Sonora, el 27 nov 2026) con al menos 2 fuentes.
+  // Baja California, Tamaulipas y Coahuila, el 25 nov 2026; Hidalgo, Sinaloa y Sonora, el 27 nov 2026; San Luis Potosí,
+  // Tabasco y Yucatán, el 30 nov 2026) con al menos 2 fuentes.
   // corto: título propio del resultado cuando el de su categoría no le queda (Guerrero cobra tenencia sin subsidio).
   // Ninguno se pudo cotejar abriendo el portal oficial (403 desde nuestra red): queda pendiente.
   // portal: "pago" = página oficial de pago o consulta de adeudo vehicular; "finanzas" = secretaría de finanzas
@@ -246,18 +247,21 @@
     { clave: "pue", nombre: "Puebla", tenencia: "si", portal: "pago", url: "https://rl.puebla.gob.mx/adeudovehicular" },
     { clave: "qro", nombre: "Querétaro", tenencia: "revisar", portal: "pago", url: "https://tenencia.queretaro.gob.mx/" },
     { clave: "qroo", nombre: "Quintana Roo", tenencia: "revisar", portal: "finanzas", url: "https://satq.qroo.gob.mx/" },
-    { clave: "slp", nombre: "San Luis Potosí", tenencia: "revisar", portal: "pago", url: "https://enlacesipel.slp.gob.mx/ControlVehicular_Liquidacion" },
+    { clave: "slp", nombre: "San Luis Potosí", tenencia: "no", portal: "pago", url: "https://enlacesipel.slp.gob.mx/ControlVehicular_Liquidacion",
+      textoPortal: "Enlace SIPEL, portal de pagos de la Secretaría de Finanzas de San Luis Potosí: entra a Control Vehicular y escribe tu placa para ver cuánto debes." },
     { clave: "sin", nombre: "Sinaloa", tenencia: "no", portal: "pago", url: "https://ciudadano.sinaloa.gob.mx/",
       textoPortal: "Ciudadano Digital, portal de pagos del Gobierno de Sinaloa: entra a Contribuciones Vehiculares y escribe tu placa para ver cuánto debes." },
     { clave: "son", nombre: "Sonora", tenencia: "no", portal: "pago", url: "https://hacienda.sonora.gob.mx/revalidacion-placas",
       textoPortal: "Revalidación de placas de la Secretaría de Hacienda de Sonora: escribe tu placa para ver cuánto debes." },
-    { clave: "tab", nombre: "Tabasco", tenencia: "revisar", portal: "finanzas", url: "https://tabasco.gob.mx/finanzas" },
+    { clave: "tab", nombre: "Tabasco", tenencia: "no", portal: "pago", url: "https://llavecanje.tabasco.gob.mx/",
+      textoPortal: "Llave Tabasco, portal del canje de placas de la Secretaría de Administración y Finanzas: escribe tu placa y los últimos seis dígitos de tu número de serie." },
     { clave: "tamps", nombre: "Tamaulipas", tenencia: "no", portal: "pago", url: "https://finanzas.tamaulipas.gob.mx/pago-de-contribuciones/control-vehicular/iniciar-tramite.php",
       textoPortal: "Pago de derechos de control vehicular de la Secretaría de Finanzas de Tamaulipas: escribe tu placa y tu número de serie para ver cuánto debes." },
     { clave: "tlax", nombre: "Tlaxcala", tenencia: "revisar", portal: "estatal", url: "https://www.tlaxcala.gob.mx/" },
     { clave: "ver", nombre: "Veracruz", tenencia: "si", portal: "pago", url: "https://www.ovh.gob.mx/",
       textoPortal: "Oficina Virtual de Hacienda (OVH) de Veracruz: escribe tu placa para ver cuánto debes." },
-    { clave: "yuc", nombre: "Yucatán", tenencia: "revisar", portal: "estatal", url: "https://www.yucatan.gob.mx/" },
+    { clave: "yuc", nombre: "Yucatán", tenencia: "no", portal: "pago", url: "https://regularizacion.yucatan.gob.mx/",
+      textoPortal: "Portal del reemplacamiento del Gobierno de Yucatán: ahí renuevas tus placas en línea. Tus adeudos los revisas en la Agencia de Administración Fiscal de Yucatán (AAFY)." },
     { clave: "zac", nombre: "Zacatecas", tenencia: "revisar", portal: "finanzas", url: "https://sefin.zacatecas.gob.mx/" }
   ];
 
@@ -388,6 +392,26 @@
       detalle: "Sonora no cobra tenencia en 2026. Lo que pagas cada año es la revalidación de tus placas, con descuento si pagas de enero a marzo, sobre todo en línea.",
       fuente: "Todo Sobre Autos (Ley de Hacienda de Sonora, 2026) y Récord (enero de 2026); revalidación 2026: N+ y El Imparcial (enero de 2026)."
     },
+    // San Luis Potosí no cobra tenencia (Secretaría de Finanzas de SLP, comunicado del 3 ene 2026, abierto el 30 nov 2026;
+    // El Congresista, 3 ene 2026; tenenciavehicular.com.mx; Rastreator, 6 abr 2026, dice que se eliminó desde 2015).
+    slp: {
+      detalle: "San Luis Potosí no cobra tenencia en 2026. Lo que pagas cada año es el control vehicular: en 2026 bajó a $1,400 y no se cobró la tarjeta de circulación, que dura tres años.",
+      fuente: "Secretaría de Finanzas de San Luis Potosí (comunicado del 3 de enero de 2026), El Congresista (3 de enero de 2026) y Rastreator (abril de 2026)."
+    },
+    // Tabasco no cobra tenencia estatal desde 2015: la Ley de Hacienda solo la conserva para adeudos de 2014 y antes (Todo
+    // Sobre Autos, 2026, arts. 83 y 85 y tercero transitorio; Rastreator, 2023). En 2026 tocó canje de placas, que sustituye
+    // al refrendo (Todo Sobre Autos; TV Azteca; Tus Buenas Noticias, 6 ene 2026).
+    tab: {
+      detalle: "Tabasco no cobra tenencia desde 2015. En 2026 no hubo refrendo: tocó el canje de placas, que incluye las placas, la tarjeta de circulación y el engomado, y se hizo del 5 de enero al 30 de abril.",
+      fuente: "Todo Sobre Autos (Ley de Hacienda de Tabasco, 2026) y Rastreator; canje de placas: Diario de Tabasco, Tus Buenas Noticias y TV Azteca (enero de 2026)."
+    },
+    // Yucatán no cobra tenencia desde 2016 (Diario de Yucatán con El Universal, 16 nov 2025; Todo Sobre Autos, 2026; Trámite MX,
+    // decreto 325/2015). En 2026 no hubo refrendo anual (calcu.mx; Todo Sobre Autos; Trámite MX no encontró decreto que lo
+    // aplique): lo que siguió fue el reemplacamiento de 2025, con plazo al 30 jun 2026 (adn40, 16 abr 2026; Yucatán a la Mano).
+    yuc: {
+      detalle: "Yucatán no cobra tenencia desde 2016, y en 2026 no hubo refrendo anual. Lo que tocó fue terminar el reemplacamiento que empezó en 2025: el plazo para hacerlo sin multa fue el 30 de junio de 2026.",
+      fuente: "Diario de Yucatán (16 de noviembre de 2025), Todo Sobre Autos (2026) y Trámite MX (2026); reemplacamiento: adn40 (16 de abril de 2026) y Yucatán a la Mano (26 de mayo de 2026)."
+    },
     mich: {
       detalle: "Michoacán no cobra tenencia en 2026. Lo que pagas cada año es el refrendo de tus placas, con 10% de descuento si pagas en enero.",
       fuente: "Todo Sobre Autos (2026), Récord (enero de 2026) y TramitaSeguro (2026); refrendo 2026: Tus Buenas Noticias y adn40."
@@ -437,9 +461,11 @@
   // página copiando la de un estado parecido y quítale el "próximamente" en auto/tenencia/index.html.
   // Revisado el 16 de noviembre de 2026 (Veracruz, Puebla y Guanajuato, el 18 de noviembre; Nuevo León, Chiapas y
   // Michoacán, el 20 de noviembre; Oaxaca, Chihuahua y Guerrero, el 23 de noviembre; Baja California, Tamaulipas y Coahuila,
-  // el 25 de noviembre; Hidalgo, Sinaloa y Sonora, el 27 de noviembre). Casi ningún portal oficial dio las cifras (403 desde
-  // nuestra red, o se abrió sin montos): cada cifra se confirmó con al menos 2 fuentes secundarias y queda pendiente de
-  // cotejar en el portal del estado. La excepción es Hidalgo: su Portal Tributario se abrió el 27 nov 2026 con los montos.
+  // el 25 de noviembre; Hidalgo, Sinaloa y Sonora, el 27 de noviembre; San Luis Potosí, Tabasco y Yucatán, el 30 de noviembre).
+  // Casi ningún portal oficial dio las cifras (403 desde nuestra red, o se abrió sin montos): cada cifra se confirmó con al
+  // menos 2 fuentes secundarias y queda pendiente de cotejar en el portal del estado. Las excepciones: el Portal Tributario de
+  // Hidalgo (27 nov 2026), el comunicado de la Secretaría de Finanzas de San Luis Potosí y los decretos 146/2025 y 210/2026
+  // de la AAFY de Yucatán (abiertos el 30 nov 2026).
   // refrendo: lo que cuesta el pago anual de placas y tarjeta (null = no encontramos el monto).
   // tope: valor del vehículo con IVA hasta el que aplica el subsidio de 100% a la tenencia (null = no hay tenencia).
   // plazo: último día para pagar a tiempo (con subsidio o sin recargos). placas: año de las placas que da el
@@ -684,7 +710,8 @@
       // Plazo sin recargos: 31 de marzo de 2026 (adn40, 19 feb 2026; Posta, 24 abr 2026; Todo Sobre Autos, art. 96).
       plazo: "2026-03-31",
       // Campaña de regularización del 13 al 17 de noviembre; los formatos se pagan hasta el 30 de noviembre de 2026
-      // (Posta, 14 nov 2026; Players of Life, 17 nov 2026).
+      // (Posta, 13 y 14 nov 2026; Players of Life, 17 nov 2026). Terminó el 30 nov 2026 sin prórroga que encontráramos
+      // (revisado el 30 nov 2026).
       regularizarHasta: "2026-11-30"
     },
     hgo: {
@@ -744,6 +771,50 @@
       // diciembre de 2026, con licencia de Sonora vigente (El Imparcial, 16 abr 2026; El Congresista, 20 may 2026).
       maxAtrasados: 5, regularizarHasta: "2026-12-31",
       tope: null, placas: null, extras: [], descuentoEnLinea: null
+    },
+    slp: {
+      slug: "san-luis-potosi", corto: "San Luis Potosí", cobraTenencia: false,
+      // Control vehicular 2026: $1,400, solo el canje anual; en 2025 fueron $2,240 y en 2026 no se cobró la tarjeta de circulación
+      // (vigencia de tres años). Secretaría de Finanzas de SLP (comunicado del 3 ene 2026, abierto el 30 nov 2026), El Congresista
+      // (3 ene 2026), adn40 (24 abr 2026), Rastreator (6 abr 2026) y tenenciavehicular.com.mx. Motos: $1,400 para las de más de
+      // $30,000, solo Rastreator (estimado). Adultos de 60 años o más, $840: solo Rastreator (no lo usamos en la calculadora).
+      refrendo: { auto: 1400, moto: 1400 }, motoEstimada: true,
+      // Plazo: primer trimestre, hasta el 31 de marzo de 2026 (Rastreator; tenenciavehicular.com.mx; adn40, 24 abr 2026, da
+      // recargos desde abril). "Ponte al Corriente 2026" terminó el 31 de marzo (adn40; tenenciavehicular.com.mx).
+      plazo: "2026-03-31",
+      // Campañas de 100% de descuento en multas y recargos (el adeudo se paga completo): del 7 al 31 de agosto (El Congresista,
+      // 10 ago 2026) y del 13 al 20 de noviembre de 2026 (Secretaría de Finanzas, 13 nov 2026). Las dos terminaron.
+      tope: null, placas: null, extras: [], descuentoEnLinea: null
+    },
+    tab: {
+      slug: "tabasco", corto: "Tabasco", cobraTenencia: false,
+      // Canje de placas 2026 (placas, tarjeta de circulación y engomado; sustituye al refrendo): en enero, con la UMA de 2025,
+      // $1,697 autos y $566 motos (Diario de Tabasco, 6 y 28 ene 2026; Diario Avance, 28 ene 2026; Tus Buenas Noticias, 6 ene
+      // 2026; TV Azteca); desde el 1 de febrero, con la UMA de 2026, $1,760 autos (Diario de Tabasco y Diario Avance, 28 ene
+      // 2026; Todo Sobre Autos: 15 UMA). Motos desde febrero: $587 (5 UMA), solo Todo Sobre Autos (estimado).
+      refrendo: { auto: 1760, moto: 587 }, motoEstimada: true, canje: true,
+      preciosPorMomento: { auto: { enero: 1697 }, moto: { enero: 566 } },
+      // Plazo del canje: del 5 de enero al jueves 30 de abril de 2026; después, recargos y actualización (TV Azteca; Todo Sobre
+      // Autos; tenenciavehicular.com.mx).
+      plazo: "2026-04-30",
+      // Incentivos "Ponte al Día Choco" (100% de multas, recargos y actualizaciones de 2025 y antes): hasta el 31 de octubre de
+      // 2026 (Gobierno de Tabasco, comunicado visto en el buscador; tenenciavehicular.com.mx con El Sol del Sureste, 9 oct 2026).
+      regularizarHasta: "2026-10-31",
+      tope: null, placas: null, extras: [], descuentoEnLinea: null
+    },
+    yuc: {
+      slug: "yucatan", corto: "Yucatán", cobraTenencia: false,
+      // Sin refrendo anual en 2026 (ver TENENCIA_2026.yuc): el pago anual es $0.
+      refrendo: { auto: 0, moto: 0 }, sinRefrendoAnual: true,
+      // Reemplacamiento (placas, tarjeta y calcomanía) para quien no cambió sus placas: $3,027 autos particulares y $915 motos
+      // con la UMA de 2026 (Todo Sobre Autos, 2 oct 2026; Yucatán a la Mano, 26 may 2026). El Heraldo de México Yucatán (8 ene
+      // 2026) da $2,919 y $883, que son los mismos montos con la UMA de 2025 (3027 × 113.14 / 117.31 = 2,919); el decreto
+      // 146/2025, art. 6, calcula con la UMA de 2025 una parte de lo de 2026 a quien sacó cita a más tardar el 31 dic 2025.
+      reemplacamiento: { auto: 3027, moto: 915 }, reemplacamientoUma2025: { auto: 2919, moto: 883 },
+      // Plazo del reemplacamiento ampliado al martes 30 de junio de 2026 por el decreto 146/2025 (adn40, 16 abr 2026; Yucatán a
+      // la Mano, 26 may 2026). Los beneficios del decreto 146/2025 valen hasta el 31 de diciembre de 2026 (decreto en aafy.yucatan.gob.mx).
+      plazo: "2026-06-30", regularizarHasta: "2026-12-31",
+      tope: null, placas: null, extras: [], descuentoEnLinea: null
     }
   };
   // Meses en los que una tarifa por modelo puede traer su propio precio de pronto pago (Nuevo León, Chihuahua).
@@ -793,8 +864,10 @@
   // beneficio, valor es el de la factura SIN IVA y no hay tenencia hasta exentoHasta; con adeudos se suma el canje de placas.
   // En Sinaloa (descuentoPorModelo) el descuento depende del modelo. En Sonora (preciosPorMomento) momento puede ser
   // "eneroLinea", "eneroVentanilla", "febreroLinea", "febreroVentanilla" o "marzoLinea", y los atrasados se cuentan hasta
-  // maxAtrasados.
-  function pagoTenencia2026(clave, { tipo = "auto", valor, alCorriente = true, momento = "aTiempo", anioPlacas, aniosAtrasados = 0, verificado = true, modelo, montoTenencia, altoValor = false } = {}) {
+  // maxAtrasados. En Tabasco (canje de placas) momento puede ser "enero" (precio con la UMA de 2025).
+  // En Yucatán no hay refrendo anual (sinRefrendoAnual): reemplacar dice si te falta cambiar tus placas: "si" (precio con la
+  // UMA de 2026) o "uma2025" (precio con la UMA de 2025); cualquier otro valor, ya las cambiaste. No hay atrasados que sumar.
+  function pagoTenencia2026(clave, { tipo = "auto", valor, alCorriente = true, momento = "aTiempo", anioPlacas, aniosAtrasados = 0, verificado = true, modelo, montoTenencia, altoValor = false, reemplacar } = {}) {
     const p = paginaTenencia(clave);
     if (!p) return null;
     const t = TIPOS_VEHICULO.includes(tipo) || (typeof tipo === "string" && Object.prototype.hasOwnProperty.call(p.refrendo, tipo)) ? tipo : "auto";
@@ -817,7 +890,7 @@
     const sinRefrendo = refrendo === null || refrendo === undefined;
     const v = acotar(valor, MAX_VALOR);
     const at = acotar(aniosAtrasados, MAX_ATRASO);
-    const atrasados = Math.floor(at.valor);
+    const atrasados = p.sinRefrendoAnual ? 0 : Math.floor(at.valor);
     let pctDescuento = 0;
     if (p.descuentosPorMes && p.descuentosPorMes[momento] !== undefined) pctDescuento = p.descuentosPorMes[momento];
     else if (p.descuentoEnLinea && momento === "descuento") pctDescuento = p.descuentoEnLinea.porcentaje;
@@ -882,11 +955,14 @@
     const tenencia = subsidio === "sinSubsidio" ? mt.valor : 0;
     const descuentoTenencia = sobreTenencia && pctDescuento ? Calc.redondear(tenencia * pctDescuento / 100) : 0;
     const tenenciaNeta = tenencia - descuentoTenencia;
-    const total = (sinRefrendo ? 0 : refrendoNeto + extras + adeudoEstimado + canjePlacas) + tenenciaNeta;
+    // Reemplacamiento pendiente (Yucatán).
+    const tablaReemplazo = p.reemplacamiento && (reemplacar === "si" ? p.reemplacamiento : reemplacar === "uma2025" ? p.reemplacamientoUma2025 : null);
+    const reemplacamiento = tablaReemplazo && tablaReemplazo[t] !== undefined ? tablaReemplazo[t] : 0;
+    const total = (sinRefrendo ? 0 : refrendoNeto + extras + adeudoEstimado + canjePlacas) + tenenciaNeta + reemplacamiento;
     return {
       clave, nombre: p.nombre, tipo: t, valor: v.valor, refrendo: sinRefrendo ? null : refrendo, sinRefrendo, extras, descuento,
       refrendoNeto, subsidio, motivos, pagasTenencia, tope, plazo, sinDescuentoPorAdeudo, exentoPorValor,
-      recargos: tarde, atrasados, aniosACobrar, adeudoEstimado, canjePlacas, tenencia, descuentoTenencia, tenenciaNeta, total,
+      recargos: tarde, atrasados, aniosACobrar, adeudoEstimado, canjePlacas, tenencia, descuentoTenencia, tenenciaNeta, reemplacamiento, total,
       recortado: v.recortado || at.recortado || mt.recortado
     };
   }

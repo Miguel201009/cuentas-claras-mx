@@ -89,11 +89,11 @@
     <p><strong>Los descuentos por pronto pago no coinciden entre fuentes.</strong> Vanguardia (1 de enero de 2026) habló de estímulos de alrededor de 44% en los primeros meses, con los que algunos pagaron cerca de $1,702; adn40 (19 de febrero de 2026) habló de 8% de descuento pagando en febrero. Como no sabemos a quién le tocó cada uno, la calculadora no los aplica.</p>
     <p class="nota">Fuentes: plazo, adn40 (19 de febrero de 2026), Posta (24 de abril de 2026) y Todo Sobre Autos (art. 96); sorteo, Uno TV (9 de enero de 2026) y Posta.</p>
 
-    <h2>Si no has pagado: regularización hasta el 30 de noviembre</h2>
-    <p>Del 13 al 17 de noviembre de 2026 hubo una campaña de regularización en módulos de todo el estado. Los formatos que se generaron esos días, en módulo o en línea, se pueden pagar <strong>hasta el lunes 30 de noviembre de 2026</strong> conservando el descuento. Players of Life dice que con esa campaña los adeudos de 2025 y años anteriores se pagaban con una cuota de <strong>$3,999</strong>, sin importar cuántos años debas; no lo encontramos en otra fuente.</p>
-    <p>También existe el programa <strong>Acércate 2026</strong>: un convenio para pagar tus adeudos en parcialidades quincenales desde $500, con 50% de descuento en gastos de ejecución. Posta dijo en julio que estaba vigente hasta el 30 de noviembre de 2026.</p>
+    <h2>Si no has pagado: la regularización terminó el 30 de noviembre</h2>
+    <p>Del 13 al 17 de noviembre de 2026 hubo una campaña de regularización en módulos de todo el estado. Con ella, los adeudos de 2025 y años anteriores se pagaban con una cuota de <strong>$3,999</strong>, sin importar cuántos años debieras (el control vehicular de 2026 iba aparte). Los formatos que se generaron esos días se podían pagar hasta el <strong>lunes 30 de noviembre de 2026</strong>. <strong>La campaña ya terminó</strong>: al 30 de noviembre no encontramos una prórroga. Si no alcanzaste, revisa en PagaFácil cuánto debes o pregunta en la Recaudación de Rentas por un convenio.</p>
+    <p>También existe el programa <strong>Acércate 2026</strong>: un convenio para pagar tus adeudos en parcialidades quincenales desde $500, con 50% de descuento en gastos de ejecución. Posta dijo en julio que estaba vigente hasta el 30 de noviembre de 2026; tampoco encontramos que se haya ampliado.</p>
     <p>El control vehicular 2027 todavía no se anuncia (revisado el 25 de noviembre de 2026).</p>
-    <p class="nota">Fuentes: campaña de noviembre, Posta (14 de noviembre de 2026) y Players of Life (17 de noviembre de 2026); Acércate 2026, Posta (23 de julio y 4 de noviembre de 2026).</p>
+    <p class="nota">Fuentes: campaña de noviembre y cuota de $3,999, Posta (13 y 14 de noviembre de 2026) y Players of Life (17 de noviembre de 2026); Acércate 2026, Posta (23 de julio y 4 de noviembre de 2026). Revisado el 30 de noviembre de 2026: no encontramos prórroga de la campaña ni de Acércate.</p>
 
     <h2>Cómo pagar, paso a paso</h2>
     <ol>
@@ -112,7 +112,7 @@
     <p>Posta dice que los que tienen la clave «Ecológico» en su tarjeta de circulación no pagan desde 2024. No lo encontramos en otra fuente: confírmalo en el portal.</p>
 
     <h2>Fuentes</h2>
-    <p class="nota">Revisadas el 25 de noviembre de 2026. Control vehicular de $2,441: Vanguardia, Uno TV, adn40 y Todo Sobre Autos. Total de $3,075: Vanguardia y Posta (Todo Sobre Autos da $3,076). Sin tenencia: Posta y Todo Sobre Autos. Plazo del 31 de marzo: adn40, Posta y Todo Sobre Autos. Descuentos por pronto pago y recargos: no coinciden. Regularización de noviembre: Posta y Players of Life ($3,999, una sola fuente). No pudimos abrir pagafacil.gob.mx desde nuestra red: confirma ahí el monto antes de pagar.</p>
+    <p class="nota">Revisadas el 25 de noviembre de 2026. Control vehicular de $2,441: Vanguardia, Uno TV, adn40 y Todo Sobre Autos. Total de $3,075: Vanguardia y Posta (Todo Sobre Autos da $3,076). Sin tenencia: Posta y Todo Sobre Autos. Plazo del 31 de marzo: adn40, Posta y Todo Sobre Autos. Descuentos por pronto pago y recargos: no coinciden. Regularización de noviembre ($3,999, terminó el 30 de noviembre): Posta y Players of Life. No pudimos abrir pagafacil.gob.mx desde nuestra red: confirma ahí el monto antes de pagar.</p>
     <p>También te puede servir: <a href="../">tenencia y refrendo en los 32 estados</a>, <a href="../nuevo-leon/">refrendo en Nuevo León</a>, <a href="../chihuahua/">revalidación en Chihuahua</a> y <a href="../../tenencia-y-refrendo/">la diferencia entre tenencia y refrendo</a>.</p>
   </section>
 
@@ -139,7 +139,7 @@ function calcular() {
   $("atr").textContent = mxn(r.adeudoEstimado);
   const msg = [];
   if (r.recargos) msg.push("Desde el 1 de abril se suman recargos cada mes (1.5% o 2% al mes, según la fuente). El portal te da el total del día.");
-  if (r.atrasados) msg.push("Los pagos atrasados los estimamos al costo de 2026, sin recargos. Si generaste tu formato en la campaña del 13 al 17 de noviembre, págalo a más tardar el 30 de noviembre de 2026.");
+  if (r.atrasados) msg.push("Los pagos atrasados los estimamos al costo de 2026, sin recargos. La campaña de regularización de noviembre terminó el 30 de noviembre de 2026: revisa en PagaFácil cuánto debes.");
   if (r.recortado) msg.push("Alguna cantidad es demasiado grande y la recortamos.");
   $("msg").textContent = msg.join(" ");
 }

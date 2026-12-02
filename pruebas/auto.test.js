@@ -730,7 +730,7 @@ prueba("cifras 2026 de San Luis Potosí, Tabasco y Yucatán", () => {
     assert.strictEqual(A.tenenciaEstado(c).corto, "No se cobra", c);
   }
   // Los estados que siguen sin revisar no cambian.
-  for (const c of ["zac", "nay", "qro"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
+  for (const c of ["zac", "nay", "tlax"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
   // San Luis Potosí: sin tenencia; control vehicular $1,400 (antes $2,240), sin tarjeta de circulación; plazo 31 de marzo.
   assert.ok(A.tenenciaEstado("slp").detalle.startsWith("San Luis Potosí no cobra tenencia en 2026"));
   assert.ok(A.tenenciaEstado("slp").detalle.includes("$1,400"));
@@ -841,6 +841,85 @@ prueba("subsidio y total a pagar", () => {
   assert.strictEqual(A.pagoTenencia2026("jal", { aniosAtrasados: 1e9 }).atrasados, 20);
   assert.strictEqual(A.pagoTenencia2026("jal", { aniosAtrasados: 1e9 }).recortado, true);
   assert.strictEqual(A.pagoTenencia2026("xx", {}), null);
+});
+
+prueba("cifras 2026 de Querétaro, Morelos y Quintana Roo", () => {
+  const qro = A.paginaTenencia("qro"), mor = A.paginaTenencia("mor"), qroo = A.paginaTenencia("qroo");
+  for (const c of ["qro", "mor", "qroo"]) {
+    assert.ok(A.tenenciaEstado(c).fuente.length > 20, c + ": fuente");
+    assert.strictEqual(A.tenenciaEstado(c).tenencia, "si", c);
+    assert.strictEqual(A.tenenciaEstado(c).corto, "Sí, con subsidio", c);
+    assert.ok(A.tenenciaEstado(c).textoPortal, c + ": texto del portal");
+  }
+  // Los estados que siguen sin revisar no cambian.
+  for (const c of ["ags", "bcs", "tlax"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
+  // Querétaro: Apoyo Tenencia 2026 hasta $800,000 depreciado sin IVA (hasta 99%); refrendo $1,056 = 9 UMA; plazo 31 de marzo.
+  assert.ok(A.tenenciaEstado("qro").detalle.startsWith("Querétaro sí cobra tenencia"));
+  assert.ok(A.tenenciaEstado("qro").detalle.includes("$800,000"));
+  assert.strictEqual(A.tenenciaEstado("qro").dominio, "tenencia.queretaro.gob.mx");
+  assert.deepStrictEqual(qro.refrendo, { auto: 1056, moto: 1056 }); assert.strictEqual(qro.motoEstimada, true);
+  assert.strictEqual(Math.round(9 * 117.31), 1056, "9 UMA de 2026");
+  assert.deepStrictEqual(qro.tope, { auto: 800000, moto: 800000 }); assert.strictEqual(qro.topeSinIva, true);
+  assert.strictEqual(qro.subsidioHasta, 99);
+  assert.strictEqual(qro.plazo, "2026-03-31"); assert.strictEqual(new Date(2026, 2, 31).getDay(), 2, "31 de marzo de 2026 es martes");
+  // Morelos: tenencia desde 2025, exenta con el refrendo a tiempo; $880 (7.5 UMA) y $469 (4 UMA); plazo 31 de mayo.
+  assert.ok(A.tenenciaEstado("mor").detalle.startsWith("Morelos sí cobra tenencia"));
+  assert.strictEqual(A.tenenciaEstado("mor").dominio, "digital.morelos.gob.mx");
+  assert.deepStrictEqual(mor.refrendo, { auto: 880, moto: 469 }); assert.strictEqual(mor.tope, null);
+  assert.strictEqual(Math.round(7.5 * 117.31), 880, "7.5 UMA de 2026");
+  assert.strictEqual(Math.round(4 * 117.31), 469, "4 UMA de 2026");
+  assert.strictEqual(mor.plazo, "2026-05-31"); assert.strictEqual(new Date(2026, 4, 31).getDay(), 0, "31 de mayo de 2026 es domingo");
+  // Quintana Roo: canje de placas con tarjeta, $1,668 y $650 en enero; desde febrero, estimado con la UMA de 2026.
+  assert.ok(A.tenenciaEstado("qroo").detalle.startsWith("Quintana Roo sí cobra tenencia"));
+  assert.strictEqual(A.tenenciaEstado("qroo").dominio, "satq.qroo.gob.mx");
+  assert.strictEqual(1527 + 141, 1668); assert.strictEqual(509 + 141, 650);
+  assert.deepStrictEqual(qroo.preciosPorMomento, { auto: { enero: 1668 }, moto: { enero: 650 } });
+  assert.deepStrictEqual(qroo.refrendo, { auto: 1729, moto: 674 }); assert.strictEqual(qroo.refrendoEstimado, true); assert.strictEqual(qroo.canje, true);
+  assert.strictEqual(Math.round(1668 * 117.31 / 113.14), 1729, "autos con la UMA de 2026");
+  assert.strictEqual(Math.round(650 * 117.31 / 113.14), 674, "motos con la UMA de 2026");
+  assert.strictEqual(qroo.tope, null); assert.strictEqual(qroo.plazo, "2026-03-31");
+  // Las páginas muestran las cifras.
+  const html = s => fs.readFileSync(path.join(__dirname, "..", "auto", "tenencia", s, "index.html"), "utf8");
+  for (const m of ["$1,056", "$528", "$800,000", "$150,000", "99%", "31 de marzo", "Recaudanet", "estimado"]) assert.ok(html("queretaro").includes(m), "Querétaro: " + m);
+  for (const m of ["$880", "$469", "7.5 UMA", "31 de mayo", "Llave MX", "2025", "$350,000"]) assert.ok(html("morelos").includes(m), "Morelos: " + m);
+  for (const m of ["$1,527", "$141", "$1,668", "$509", "$650", "$1,730", "$674", "$1,729", "31 de marzo", "SATQ", "REC", "estimado"]) assert.ok(html("quintana-roo").includes(m), "Quintana Roo: " + m);
+});
+
+prueba("Querétaro, Morelos y Quintana Roo: total a pagar", () => {
+  // Querétaro: con el apoyo pagas solo el refrendo; arriba de $800,000, con adeudos o tarde, además la tenencia del portal.
+  let r = A.pagoTenencia2026("qro", { valor: 300000 });
+  assert.strictEqual(r.subsidio, "completo"); assert.strictEqual(r.pagasTenencia, false); assert.strictEqual(r.total, 1056);
+  assert.strictEqual(A.pagoTenencia2026("qro", { valor: 800000 }).subsidio, "completo", "el tope entra");
+  r = A.pagoTenencia2026("qro", { valor: 800001 });
+  assert.strictEqual(r.subsidio, "no"); assert.deepStrictEqual(r.motivos, ["valor"]); assert.strictEqual(r.pagasTenencia, true);
+  assert.strictEqual(A.pagoTenencia2026("qro", {}).subsidio, "faltaValor");
+  r = A.pagoTenencia2026("qro", { valor: 300000, momento: "tarde", aniosAtrasados: 1 });
+  assert.deepStrictEqual(r.motivos, ["adeudos", "plazo"]); assert.strictEqual(r.recargos, true); assert.strictEqual(r.total, 2112);
+  assert.strictEqual(A.pagoTenencia2026("qro", { valor: 100000, tipo: "moto" }).total, 1056);
+  // Morelos: exento con el refrendo a tiempo y sin adeudos; sin tope de valor.
+  r = A.pagoTenencia2026("mor", {});
+  assert.strictEqual(r.subsidio, "completo"); assert.strictEqual(r.total, 880);
+  assert.strictEqual(A.pagoTenencia2026("mor", { valor: 5000000 }).subsidio, "completo", "sin tope");
+  assert.strictEqual(A.pagoTenencia2026("mor", { tipo: "moto" }).total, 469);
+  r = A.pagoTenencia2026("mor", { momento: "tarde" });
+  assert.strictEqual(r.subsidio, "no"); assert.deepStrictEqual(r.motivos, ["plazo"]); assert.strictEqual(r.pagasTenencia, true); assert.strictEqual(r.total, 880);
+  assert.deepStrictEqual(A.pagoTenencia2026("mor", { alCorriente: false }).motivos, ["adeudos"]);
+  // Quintana Roo: precio de enero con la UMA de 2025; desde febrero, el estimado de 2026; tenencia si es tarde o con adeudos.
+  r = A.pagoTenencia2026("qroo", { momento: "enero" });
+  assert.strictEqual(r.subsidio, "completo"); assert.strictEqual(r.descuento, 61); assert.strictEqual(r.total, 1668);
+  assert.strictEqual(A.pagoTenencia2026("qroo", {}).total, 1729);
+  assert.strictEqual(A.pagoTenencia2026("qroo", { tipo: "moto", momento: "enero" }).total, 650);
+  assert.strictEqual(A.pagoTenencia2026("qroo", { tipo: "moto" }).total, 674);
+  r = A.pagoTenencia2026("qroo", { momento: "tarde" });
+  assert.strictEqual(r.subsidio, "no"); assert.strictEqual(r.pagasTenencia, true); assert.strictEqual(r.descuento, 0); assert.strictEqual(r.total, 1729);
+  r = A.pagoTenencia2026("qroo", { momento: "enero", alCorriente: false });
+  assert.deepStrictEqual(r.motivos, ["adeudos"]); assert.strictEqual(r.total, 1668);
+  // El precio de enero de Quintana Roo no se cuela en otros estados.
+  assert.strictEqual(A.pagoTenencia2026("mor", { momento: "enero" }).descuento, 0);
+  assert.strictEqual(A.pagoTenencia2026("tab", { momento: "enero" }).total, 1697);
+  for (const e of [{ modelo: "x", momento: "enero", reemplacar: "si" }, { aniosAtrasados: "abc", momento: "zzz", valor: "abc" }, { aniosAtrasados: 1e9, valor: 1e30 }, { tipo: "barco", momento: "tarde" }, { momento: "hasOwnProperty" }, { tipo: "__proto__", momento: "constructor", valor: -5 }]) {
+    for (const c of ["qro", "mor", "qroo"]) finito(A.pagoTenencia2026(c, e), c + " " + JSON.stringify(e));
+  }
 });
 
 prueba("lista de los 32 estados en auto/tenencia/", () => {

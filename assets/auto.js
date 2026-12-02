@@ -204,10 +204,10 @@
   //           "algunos" = la cobra solo a algunos autos (los de mayor valor);
   //           "no" = no cobra tenencia, solo el pago anual de placas (refrendo, control vehicular o revalidación);
   //           "revisar" = no lo revisamos a fondo para 2026.
-  // Solo 21 estados tienen dato propio (TENENCIA_2026, abajo), revisado el 20 oct 2026 (Veracruz y Puebla, el
+  // Solo 24 estados tienen dato propio (TENENCIA_2026, abajo), revisado el 20 oct 2026 (Veracruz y Puebla, el
   // 18 nov 2026; Nuevo León, Chiapas y Michoacán, el 20 nov 2026; Oaxaca, Chihuahua y Guerrero, el 23 nov 2026;
   // Baja California, Tamaulipas y Coahuila, el 25 nov 2026; Hidalgo, Sinaloa y Sonora, el 27 nov 2026; San Luis Potosí,
-  // Tabasco y Yucatán, el 30 nov 2026) con al menos 2 fuentes.
+  // Tabasco y Yucatán, el 30 nov 2026; Querétaro, Morelos y Quintana Roo, el 2 dic 2026) con al menos 2 fuentes.
   // corto: título propio del resultado cuando el de su categoría no le queda (Guerrero cobra tenencia sin subsidio).
   // Ninguno se pudo cotejar abriendo el portal oficial (403 desde nuestra red): queda pendiente.
   // portal: "pago" = página oficial de pago o consulta de adeudo vehicular; "finanzas" = secretaría de finanzas
@@ -238,15 +238,18 @@
     { clave: "jal", nombre: "Jalisco", tenencia: "no", portal: "pago", url: "https://refrendo.jalisco.gob.mx/" },
     { clave: "mex", nombre: "Estado de México", tenencia: "si", portal: "pago", url: "https://tenencia.edomex.gob.mx/" },
     { clave: "mich", nombre: "Michoacán", tenencia: "no", portal: "pago", url: "https://refrendodigital.michoacan.gob.mx/" },
-    { clave: "mor", nombre: "Morelos", tenencia: "revisar", portal: "pago", url: "https://digital.morelos.gob.mx/" },
+    { clave: "mor", nombre: "Morelos", tenencia: "si", portal: "pago", url: "https://digital.morelos.gob.mx/tramitesdigitales/refrendo-anual",
+      textoPortal: "Refrendo anual vehicular en Morelos Digital, del Gobierno de Morelos: entras con tu cuenta Llave MX y escribes los datos de tu vehículo." },
     { clave: "nay", nombre: "Nayarit", tenencia: "revisar", portal: "finanzas", url: "https://hacienda.minayarit.gob.mx/tramites" },
     { clave: "nl", nombre: "Nuevo León", tenencia: "no", portal: "pago", url: "https://www.nl.gob.mx/refrendo",
       textoPortal: "Página oficial del refrendo de Nuevo León; el estado de cuenta con tu placa está en el portal del Instituto de Control Vehicular (ICV)." },
     { clave: "oax", nombre: "Oaxaca", tenencia: "si", portal: "pago", url: "https://siox.finanzasoaxaca.gob.mx/pagoTenencia",
       textoPortal: "Sistema de pago de la Secretaría de Finanzas de Oaxaca: escribe tu placa o tu número de serie para ver cuánto debes." },
     { clave: "pue", nombre: "Puebla", tenencia: "si", portal: "pago", url: "https://rl.puebla.gob.mx/adeudovehicular" },
-    { clave: "qro", nombre: "Querétaro", tenencia: "revisar", portal: "pago", url: "https://tenencia.queretaro.gob.mx/" },
-    { clave: "qroo", nombre: "Quintana Roo", tenencia: "revisar", portal: "finanzas", url: "https://satq.qroo.gob.mx/" },
+    { clave: "qro", nombre: "Querétaro", tenencia: "si", portal: "pago", url: "https://tenencia.queretaro.gob.mx/",
+      textoPortal: "Portal de tenencia de la Secretaría de Finanzas de Querétaro: escribe tu placa para sacar tu línea de captura y pagar en Recaudanet." },
+    { clave: "qroo", nombre: "Quintana Roo", tenencia: "si", portal: "finanzas", url: "https://satq.qroo.gob.mx/",
+      textoPortal: "Servicio de Administración Tributaria de Quintana Roo (SATQ): entra a Tenencia y Refrendo Vehicular; necesitas tu Registro Estatal de Contribuyentes (REC)." },
     { clave: "slp", nombre: "San Luis Potosí", tenencia: "no", portal: "pago", url: "https://enlacesipel.slp.gob.mx/ControlVehicular_Liquidacion",
       textoPortal: "Enlace SIPEL, portal de pagos de la Secretaría de Finanzas de San Luis Potosí: entra a Control Vehicular y escribe tu placa para ver cuánto debes." },
     { clave: "sin", nombre: "Sinaloa", tenencia: "no", portal: "pago", url: "https://ciudadano.sinaloa.gob.mx/",
@@ -412,6 +415,29 @@
       detalle: "Yucatán no cobra tenencia desde 2016, y en 2026 no hubo refrendo anual. Lo que tocó fue terminar el reemplacamiento que empezó en 2025: el plazo para hacerlo sin multa fue el 30 de junio de 2026.",
       fuente: "Diario de Yucatán (16 de noviembre de 2025), Todo Sobre Autos (2026) y Trámite MX (2026); reemplacamiento: adn40 (16 de abril de 2026) y Yucatán a la Mano (26 de mayo de 2026)."
     },
+    // Querétaro cobra tenencia (Ley de Hacienda, art. 31, según Todo Sobre Autos), con el programa Apoyo Tenencia 2026: hasta 99%
+    // de la tenencia para vehículos de hasta $800,000 de valor depreciado sin IVA que pagaron tenencia y refrendo de enero a marzo,
+    // al corriente (términos y condiciones de la Secretaría de Finanzas, abiertos el 2 dic 2026: el 1% restante "sujeto a
+    // disponibilidad presupuestal"). La prensa lo reporta como exención total (Posta, 10 mar 2026; adn40, 20 mar 2026; Rotativo, 7 abr 2026).
+    qro: {
+      detalle: "Querétaro sí cobra tenencia, pero con el programa Apoyo Tenencia 2026 no la pagaron (o pagaron casi nada) los vehículos con valor depreciado de hasta $800,000 sin IVA, al corriente, que pagaron tenencia y refrendo de enero a marzo de 2026. Si se te pasó la fecha, revisa en el portal cuánto debes.",
+      fuente: "Secretaría de Finanzas de Querétaro (términos y condiciones del Programa Apoyo Tenencia 2026), Posta (10 de marzo de 2026), adn40 (20 de marzo de 2026) y Rotativo (7 de abril de 2026)."
+    },
+    // Morelos volvió a la tenencia estatal en 2025 (Ley General de Hacienda, art. 7 BIS-15, según Todo Sobre Autos), pero queda exento
+    // quien paga el refrendo anual a tiempo: hasta el 31 de mayo de 2026 (adn40, 26 abr 2026; Diario de Morelos, 8 abr 2026, con la
+    // Coordinación General de Movilidad y Transportes; tenenciavehicular.com.mx). calcu.mx habla de un tope de $350,000 sin otra
+    // fuente: no lo usamos.
+    mor: {
+      detalle: "Morelos sí cobra tenencia, pero en 2026 quedó exento de ella quien pagó el refrendo anual a más tardar el 31 de mayo de 2026, sin adeudos de años anteriores. No encontramos un tope de valor confirmado. Si se te pasó la fecha, revisa en el portal cuánto debes.",
+      fuente: "adn40 (26 de abril de 2026), Diario de Morelos (8 de abril de 2026, con la Coordinación General de Movilidad y Transportes) y Todo Sobre Autos (2026)."
+    },
+    // Quintana Roo cobra tenencia (autos de hasta 9 años, según Todo Sobre Autos), con subsidio de 100% a quien hizo el canje de placas
+    // de enero a marzo de 2026 sin adeudos de control vehicular (Sol Quintana Roo, 6 dic 2025; Heraldo de México Quintana Roo, 10 dic
+    // 2025; El Zenit, 16 ene 2026; adn40, 16 feb 2026; Diario de Yucatán, 26 mar 2026).
+    qroo: {
+      detalle: "Quintana Roo sí cobra tenencia, pero con un subsidio de 100% para quien hizo el canje de placas de enero a marzo de 2026 sin adeudos de control vehicular de años anteriores. En 2026 no hubo refrendo: tocó el canje de placas. Si se te pasó la fecha, revisa en el portal cuánto debes.",
+      fuente: "Sol Quintana Roo (6 de diciembre de 2025), Heraldo de México Quintana Roo (10 de diciembre de 2025), adn40 (16 de febrero de 2026) y Diario de Yucatán (26 de marzo de 2026)."
+    },
     mich: {
       detalle: "Michoacán no cobra tenencia en 2026. Lo que pagas cada año es el refrendo de tus placas, con 10% de descuento si pagas en enero.",
       fuente: "Todo Sobre Autos (2026), Récord (enero de 2026) y TramitaSeguro (2026); refrendo 2026: Tus Buenas Noticias y adn40."
@@ -461,11 +487,12 @@
   // página copiando la de un estado parecido y quítale el "próximamente" en auto/tenencia/index.html.
   // Revisado el 16 de noviembre de 2026 (Veracruz, Puebla y Guanajuato, el 18 de noviembre; Nuevo León, Chiapas y
   // Michoacán, el 20 de noviembre; Oaxaca, Chihuahua y Guerrero, el 23 de noviembre; Baja California, Tamaulipas y Coahuila,
-  // el 25 de noviembre; Hidalgo, Sinaloa y Sonora, el 27 de noviembre; San Luis Potosí, Tabasco y Yucatán, el 30 de noviembre).
+  // el 25 de noviembre; Hidalgo, Sinaloa y Sonora, el 27 de noviembre; San Luis Potosí, Tabasco y Yucatán, el 30 de noviembre;
+  // Querétaro, Morelos y Quintana Roo, el 2 de diciembre).
   // Casi ningún portal oficial dio las cifras (403 desde nuestra red, o se abrió sin montos): cada cifra se confirmó con al
   // menos 2 fuentes secundarias y queda pendiente de cotejar en el portal del estado. Las excepciones: el Portal Tributario de
   // Hidalgo (27 nov 2026), el comunicado de la Secretaría de Finanzas de San Luis Potosí y los decretos 146/2025 y 210/2026
-  // de la AAFY de Yucatán (abiertos el 30 nov 2026).
+  // de la AAFY de Yucatán (abiertos el 30 nov 2026) y los términos del Programa Apoyo Tenencia 2026 de Querétaro (2 dic 2026).
   // refrendo: lo que cuesta el pago anual de placas y tarjeta (null = no encontramos el monto).
   // tope: valor del vehículo con IVA hasta el que aplica el subsidio de 100% a la tenencia (null = no hay tenencia).
   // plazo: último día para pagar a tiempo (con subsidio o sin recargos). placas: año de las placas que da el
@@ -815,6 +842,52 @@
       // la Mano, 26 may 2026). Los beneficios del decreto 146/2025 valen hasta el 31 de diciembre de 2026 (decreto en aafy.yucatan.gob.mx).
       plazo: "2026-06-30", regularizarHasta: "2026-12-31",
       tope: null, placas: null, extras: [], descuentoEnLinea: null
+    },
+    qro: {
+      slug: "queretaro", corto: "Querétaro", cobraTenencia: true,
+      // Refrendo (control vehicular) 2026: $1,056 = 9 UMA (Posta, 10 mar 2026; adn40, 20 mar 2026; Rotativo, 7 abr 2026, con la
+      // Secretaría de Finanzas; Todo Sobre Autos, art. 157, fr. I, de la Ley de Hacienda). Motos: $1,056, solo Todo Sobre Autos
+      // (estimado). INAPAM, jubilados, pensionados y personas con discapacidad pagan la mitad, $528 (Rotativo; Todo Sobre Autos,
+      // art. 164): no lo usamos en la calculadora.
+      refrendo: { auto: 1056, moto: 1056 }, motoEstimada: true,
+      // Apoyo Tenencia 2026 (ver TENENCIA_2026.qro): tope de $800,000 de valor depreciado SIN IVA, para autos y motos (términos y
+      // condiciones de la Secretaría de Finanzas; Posta; adn40; Rotativo). Arriba del tope se paga la diferencia.
+      tope: { auto: 800000, moto: 800000 }, topeSinIva: true, subsidioHasta: 99,
+      // Plazo: de enero a marzo, 31 de marzo de 2026 (términos y condiciones; Posta; adn40; Todo Sobre Autos). Desde el 1 de abril,
+      // tenencia completa con recargos (Rotativo).
+      plazo: "2026-03-31",
+      // Seguro de responsabilidad civil gratis para vehículos de hasta $150,000 de valor depreciado que pagaron a tiempo, vigente
+      // hasta el 31 de diciembre de 2026 (Rotativo; Todo Sobre Autos).
+      seguroGratisHasta: 150000,
+      placas: null, extras: [], descuentoEnLinea: null
+    },
+    mor: {
+      slug: "morelos", corto: "Morelos", cobraTenencia: true,
+      // Refrendo anual 2026 (tarjeta de circulación y holograma): 7.5 UMA = $880 autos y 4 UMA = $469 motos (adn40, 26 abr 2026:
+      // $879.82 y $469.24; Todo Sobre Autos, art. 84, fr. II, inciso A, de la Ley General de Hacienda; tenenciavehicular.com.mx con
+      // TV Azteca y El Heraldo de México). calcu.mx da $434 para motos: no lo usamos.
+      refrendo: { auto: 880, moto: 469 },
+      // Exento de la tenencia quien paga el refrendo a tiempo (ver TENENCIA_2026.mor), sin tope de valor confirmado.
+      tope: null,
+      // Plazo: del 1 de enero al domingo 31 de mayo de 2026 (adn40; Diario de Morelos, 8 abr 2026; Todo Sobre Autos, art. 84 BIS).
+      plazo: "2026-05-31",
+      placas: null, extras: [], descuentoEnLinea: null
+    },
+    qroo: {
+      slug: "quintana-roo", corto: "Quintana Roo", cobraTenencia: true,
+      // Canje de placas 2026 (sustituye al refrendo), con la tarjeta de circulación de $141: en enero, con la UMA de 2025, $1,527 +
+      // $141 = $1,668 autos y camionetas y $509 + $141 = $650 motos (Sol Quintana Roo, 6 dic 2025, con el SATQ; Heraldo de México
+      // Quintana Roo, 10 dic 2025 y 11 ene 2026; adn40, 16 feb 2026, $1,527 y $509 más $141). Desde febrero suben con la UMA de 2026:
+      // $1,729 autos y $674 motos, estimado (1,668 × 117.31 / 113.14 = 1,729.48; 650 × 117.31 / 113.14 = 673.96). El Heraldo de
+      // México Quintana Roo (11 ene 2026) calculó unos $1,730 y de $650 a $674.
+      refrendo: { auto: 1729, moto: 674 }, refrendoEstimado: true, canje: true,
+      preciosPorMomento: { auto: { enero: 1668 }, moto: { enero: 650 } },
+      // Subsidio de 100% a la tenencia con el canje de enero a marzo, sin adeudos (ver TENENCIA_2026.qroo), sin tope de valor.
+      tope: null,
+      // Plazo: martes 31 de marzo de 2026 (adn40, 16 feb 2026; El Zenit, 16 ene 2026; Diario de Yucatán, 26 mar 2026). Desde el 1 de
+      // abril, tenencia completa con recargos.
+      plazo: "2026-03-31",
+      placas: null, extras: [], descuentoEnLinea: null
     }
   };
   // Meses en los que una tarifa por modelo puede traer su propio precio de pronto pago (Nuevo León, Chihuahua).

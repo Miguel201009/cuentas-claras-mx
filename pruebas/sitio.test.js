@@ -39,8 +39,9 @@ for (const p of ["trabajo/sueldo-neto/", "trabajo/prima-de-antiguedad/", "trabaj
   "auto/tenencia/oaxaca/", "auto/tenencia/chihuahua/", "auto/tenencia/guerrero/",
   "auto/tenencia/baja-california/", "auto/tenencia/tamaulipas/", "auto/tenencia/coahuila/",
   "auto/tenencia/hidalgo/", "auto/tenencia/sinaloa/", "auto/tenencia/sonora/",
-  "auto/tenencia/san-luis-potosi/", "auto/tenencia/tabasco/", "auto/tenencia/yucatan/"]) assert.ok(todas.includes(p), `falta ${p}`);
-assert.strictEqual(herramientas.length, 94, "94 calculadoras y guías");
+  "auto/tenencia/san-luis-potosi/", "auto/tenencia/tabasco/", "auto/tenencia/yucatan/",
+  "auto/tenencia/queretaro/", "auto/tenencia/morelos/", "auto/tenencia/quintana-roo/"]) assert.ok(todas.includes(p), `falta ${p}`);
+assert.strictEqual(herramientas.length, 97, "97 calculadoras y guías");
 
 // ---------- Reglas para cada página ----------
 const titulos = new Map();
@@ -334,7 +335,16 @@ const casos = {
   "llave tabasco": "auto/tenencia/tabasco/",
   "reemplacamiento yucatán": "auto/tenencia/yucatan/",
   "placas mérida": "auto/tenencia/yucatan/",
-  "tenencia yucatan": "auto/tenencia/yucatan/"
+  "tenencia yucatan": "auto/tenencia/yucatan/",
+  "tenencia querétaro": "auto/tenencia/queretaro/",
+  "apoyo tenencia queretaro": "auto/tenencia/queretaro/",
+  "refrendo san juan del río": "auto/tenencia/queretaro/",
+  "refrendo morelos": "auto/tenencia/morelos/",
+  "placas cuernavaca": "auto/tenencia/morelos/",
+  "tenencia morelos": "auto/tenencia/morelos/",
+  "canje de placas quintana roo": "auto/tenencia/quintana-roo/",
+  "placas cancún": "auto/tenencia/quintana-roo/",
+  "tenencia chetumal": "auto/tenencia/quintana-roo/"
 };
 for (const [q, esperado] of Object.entries(casos)) assert.ok(hrefs(q).includes(esperado), `buscar "${q}" debe dar ${esperado}: ${hrefs(q)}`);
 assert.ok(!hrefs("ine").some(h => h.startsWith("dinero/")), "ine no muestra la sección dinero");
@@ -413,6 +423,10 @@ assert.strictEqual(hrefs("revalidación sonora")[0], "auto/tenencia/sonora/");
 assert.strictEqual(hrefs("control vehicular san luis potosí")[0], "auto/tenencia/san-luis-potosi/");
 assert.strictEqual(hrefs("canje de placas tabasco")[0], "auto/tenencia/tabasco/");
 assert.strictEqual(hrefs("reemplacamiento yucatán")[0], "auto/tenencia/yucatan/");
+assert.strictEqual(hrefs("tenencia querétaro")[0], "auto/tenencia/queretaro/");
+assert.strictEqual(hrefs("refrendo morelos")[0], "auto/tenencia/morelos/");
+assert.strictEqual(hrefs("canje de placas quintana roo")[0], "auto/tenencia/quintana-roo/");
+assert.strictEqual(hrefs("canje de placas tabasco")[0], "auto/tenencia/tabasco/", "Tabasco sigue primero con su canje");
 assert.ok(hrefs("placas sonora").includes("auto/tenencia/sonora/"), "Sonora sigue encontrando su página");
 assert.ok(hrefs("placas leon").includes("auto/tenencia/guanajuato/"), "León sigue llevando a Guanajuato");
 assert.ok(hrefs("tenencia").includes("auto/tenencia-y-refrendo/"), "tenencia sigue encontrando la guía general");

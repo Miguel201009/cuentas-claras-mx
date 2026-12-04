@@ -267,7 +267,7 @@ prueba("datos de tenencia por estado", () => {
   // Guanajuato volvió a cobrar tenencia en 2025 a los autos de mayor valor.
   assert.strictEqual(A.tenenciaEstado("gto").tenencia, "algunos");
   assert.strictEqual(A.tenenciaEstado("gto").corto, "Solo a algunos autos");
-  assert.strictEqual(A.tenenciaEstado("zac").tenencia, "revisar");
+  assert.strictEqual(A.tenenciaEstado("col").tenencia, "revisar");
   for (const c of ["ver", "pue"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "si", c);
   assert.ok(A.tenenciaEstado("ver").detalle.startsWith("Veracruz sí cobra tenencia en 2026"));
   assert.ok(A.tenenciaEstado("ver").detalle.includes("31 de marzo de 2026"));
@@ -279,7 +279,7 @@ prueba("datos de tenencia por estado", () => {
   assert.ok(A.tenenciaEstado("mex").detalle.includes("6 de abril de 2026"));
   assert.ok(A.tenenciaEstado("jal").detalle.startsWith("Jalisco no cobra tenencia en 2026"));
   assert.ok(A.tenenciaEstado("chih").detalle.startsWith("Chihuahua no cobra tenencia desde 2011"));
-  assert.ok(A.tenenciaEstado("zac").detalle.startsWith("No revisamos a fondo si Zacatecas cobra tenencia en 2026"));
+  assert.ok(A.tenenciaEstado("col").detalle.startsWith("No revisamos a fondo si Colima cobra tenencia en 2026"));
   assert.strictEqual(A.tenenciaEstado("xx"), null);
   assert.strictEqual(A.tenenciaEstado(""), null);
   // Orden por el nombre que se ve: "Estado de México" va en la E, entre Durango y Guanajuato.
@@ -309,7 +309,7 @@ prueba("cifras 2026 de Edomex, CDMX y Jalisco", () => {
   assert.strictEqual(jal.plazo, "2026-03-31");
   assert.strictEqual(new Date(2026, 2, 31).getDay(), 2, "31 de marzo de 2026 es martes (día hábil)");
   assert.strictEqual(new Date(2026, 3, 6).getDay(), 1, "6 de abril de 2026 es lunes");
-  assert.strictEqual(A.paginaTenencia("zac"), null, "Zacatecas todavía no tiene página");
+  assert.strictEqual(A.paginaTenencia("col"), null, "Colima todavía no tiene página");
   assert.strictEqual(new Date(2026, 3, 30).getDay(), 4, "30 de abril de 2026 es jueves");
   assert.strictEqual(new Date(2026, 3, 9).getDay(), 4, "9 de abril de 2026 es jueves");
   // Cada página por estado coincide con las cifras de auto.js.
@@ -730,7 +730,7 @@ prueba("cifras 2026 de San Luis Potosí, Tabasco y Yucatán", () => {
     assert.strictEqual(A.tenenciaEstado(c).corto, "No se cobra", c);
   }
   // Los estados que siguen sin revisar no cambian.
-  for (const c of ["zac", "nay", "tlax"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
+  for (const c of ["col", "nay", "tlax"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
   // San Luis Potosí: sin tenencia; control vehicular $1,400 (antes $2,240), sin tarjeta de circulación; plazo 31 de marzo.
   assert.ok(A.tenenciaEstado("slp").detalle.startsWith("San Luis Potosí no cobra tenencia en 2026"));
   assert.ok(A.tenenciaEstado("slp").detalle.includes("$1,400"));
@@ -852,7 +852,7 @@ prueba("cifras 2026 de Querétaro, Morelos y Quintana Roo", () => {
     assert.ok(A.tenenciaEstado(c).textoPortal, c + ": texto del portal");
   }
   // Los estados que siguen sin revisar no cambian.
-  for (const c of ["ags", "bcs", "tlax"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
+  for (const c of ["camp", "bcs", "tlax"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
   // Querétaro: Apoyo Tenencia 2026 hasta $800,000 depreciado sin IVA (hasta 99%); refrendo $1,056 = 9 UMA; plazo 31 de marzo.
   assert.ok(A.tenenciaEstado("qro").detalle.startsWith("Querétaro sí cobra tenencia"));
   assert.ok(A.tenenciaEstado("qro").detalle.includes("$800,000"));
@@ -919,6 +919,109 @@ prueba("Querétaro, Morelos y Quintana Roo: total a pagar", () => {
   assert.strictEqual(A.pagoTenencia2026("tab", { momento: "enero" }).total, 1697);
   for (const e of [{ modelo: "x", momento: "enero", reemplacar: "si" }, { aniosAtrasados: "abc", momento: "zzz", valor: "abc" }, { aniosAtrasados: 1e9, valor: 1e30 }, { tipo: "barco", momento: "tarde" }, { momento: "hasOwnProperty" }, { tipo: "__proto__", momento: "constructor", valor: -5 }]) {
     for (const c of ["qro", "mor", "qroo"]) finito(A.pagoTenencia2026(c, e), c + " " + JSON.stringify(e));
+  }
+});
+
+prueba("cifras 2026 de Durango, Zacatecas y Aguascalientes", () => {
+  const dgo = A.paginaTenencia("dgo"), zac = A.paginaTenencia("zac"), ags = A.paginaTenencia("ags");
+  for (const c of ["dgo", "zac", "ags"]) {
+    assert.ok(A.tenenciaEstado(c).fuente.length > 20, c + ": fuente");
+    assert.ok(A.tenenciaEstado(c).textoPortal, c + ": texto del portal");
+  }
+  // Los estados que siguen sin revisar no cambian.
+  for (const c of ["col", "camp", "tlax", "nay", "bcs"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
+  // Durango: tenencia con subsidio de 100% al corriente; refrendo 16 UMA + 40% + 1 UMA de Cruz Roja = $2,745; motos 6 UMA + 40% + 1 UMA.
+  assert.strictEqual(A.tenenciaEstado("dgo").tenencia, "si");
+  assert.strictEqual(A.tenenciaEstado("dgo").corto, "Sí, con subsidio");
+  assert.ok(A.tenenciaEstado("dgo").detalle.startsWith("Durango sí tiene tenencia"));
+  assert.strictEqual(A.tenenciaEstado("dgo").dominio, "www.pagos.durango.gob.mx");
+  assert.deepStrictEqual(dgo.refrendo, { auto: 2745, moto: 1103 }); assert.strictEqual(dgo.motoEstimada, true);
+  assert.strictEqual(Math.round(16 * 1.4 * 117.31 + 117.31), 2745, "22.4 UMA + 1 UMA de 2026");
+  assert.strictEqual(Math.round(6 * 1.4 * 117.31 + 117.31), 1103, "8.4 UMA + 1 UMA de 2026");
+  // Enero con la UMA de 2025 y 26% sobre el derecho: $1,989 y $816; Uno TV da el derecho sin Cruz Roja: $2,534 y $950.
+  assert.strictEqual(Math.round(22.4 * 113.14 * 0.74 + 113.14), 1989, "enero autos");
+  assert.strictEqual(Math.round(8.4 * 113.14 * 0.74 + 113.14), 816, "enero motos");
+  assert.strictEqual(Math.round(22.4 * 113.14), 2534); assert.strictEqual(Math.round(8.4 * 113.14), 950);
+  const pct = { febrero: 0.85, marzo: 0.9, abril: 0.95 };
+  for (const [m, f] of Object.entries(pct)) {
+    assert.strictEqual(dgo.preciosPorMomento.auto[m], Math.round(22.4 * 117.31 * f + 117.31), "autos " + m);
+    assert.strictEqual(dgo.preciosPorMomento.moto[m], Math.round(8.4 * 117.31 * f + 117.31), "motos " + m);
+  }
+  assert.strictEqual(dgo.preciosPorMomento.auto.enero, 1989); assert.strictEqual(dgo.preciosPorMomento.moto.enero, 816);
+  assert.strictEqual(dgo.tope, null); assert.strictEqual(dgo.subsidioSinPlazo, true);
+  assert.strictEqual(dgo.plazo, "2026-04-30"); assert.strictEqual(new Date(2026, 3, 30).getDay(), 4, "30 de abril de 2026 es jueves");
+  // Zacatecas: sin tenencia; control vehicular por modelo, estimado (Uno TV contra Todo Sobre Autos).
+  assert.strictEqual(A.tenenciaEstado("zac").tenencia, "no");
+  assert.strictEqual(A.tenenciaEstado("zac").corto, "No se cobra");
+  assert.ok(A.tenenciaEstado("zac").detalle.startsWith("Zacatecas no cobra tenencia en 2026"));
+  assert.strictEqual(A.tenenciaEstado("zac").dominio, "sefin.zacatecas.gob.mx");
+  assert.strictEqual(zac.cobraTenencia, false); assert.strictEqual(zac.refrendoEstimado, true);
+  assert.deepStrictEqual(zac.refrendo, { auto: 3375, moto: 946 });
+  // Precio con estímulo = monto × (1 - %), redondeado: enero 45/45/22/22/15/5 y motos 70; febrero 40/40/20/20/15/5 y motos 70.
+  const ene = [45, 45, 22, 22, 15, 5], feb = [40, 40, 20, 20, 15, 5];
+  zac.tarifas.auto.forEach((t, i) => {
+    assert.strictEqual(t.enero, Math.round(t.monto * (100 - ene[i]) / 100), "enero " + i);
+    assert.strictEqual(t.febrero, Math.round(t.monto * (100 - feb[i]) / 100), "febrero " + i);
+  });
+  for (const t of zac.tarifas.moto) assert.ok(t.enero === Math.round(t.monto * 0.3) && t.febrero === t.enero, "motos 70%");
+  assert.strictEqual(zac.plazo, "2026-03-31");
+  // Aguascalientes: sin tenencia desde 2016; $960, $864 con 10%, $845 en línea con débito (estimado); motos $480.
+  assert.strictEqual(A.tenenciaEstado("ags").tenencia, "no");
+  assert.ok(A.tenenciaEstado("ags").detalle.startsWith("Aguascalientes no cobra tenencia desde 2016"));
+  assert.strictEqual(A.tenenciaEstado("ags").dominio, "epagos.aguascalientes.gob.mx");
+  assert.deepStrictEqual(ags.refrendo, { auto: 960, moto: 480 });
+  assert.strictEqual(ags.preciosPorMomento.auto.aTiempo, 960 * 0.9); assert.strictEqual(ags.preciosPorMomento.auto.enLinea, Math.round(960 * 0.88));
+  assert.strictEqual(ags.precioEnLineaEstimado, true);
+  assert.strictEqual(ags.plazo, "2026-03-31"); assert.strictEqual(new Date(2026, 2, 31).getDay(), 2, "31 de marzo de 2026 es martes");
+  // Las páginas muestran las cifras.
+  const html = s => fs.readFileSync(path.join(__dirname, "..", "auto", "tenencia", s, "index.html"), "utf8");
+  for (const m of ["$2,745", "$1,989", "$2,351", "$2,482", "$2,485", "$2,614", "$816", "$1,103", "$2,534", "$1,380", "26%", "30 de abril", "Centro Multipago", "artículo 68", "estimado"]) assert.ok(html("durango").includes(m), "Durango: " + m);
+  for (const m of ["$3,375", "$2,909", "$2,535", "$1,698", "$946", "$837", "$3,361", "$1,396", "70%", "15 de febrero", "31 de marzo", "Portal Tributario", "estimad"]) assert.ok(html("zacatecas").includes(m), "Zacatecas: " + m);
+  for (const m of ["$960", "$864", "$845", "$847", "$480", "2016", "31 de marzo", "SEFI", "Aguascalientes Digital", "estimado"]) assert.ok(html("aguascalientes").includes(m), "Aguascalientes: " + m);
+});
+
+prueba("Durango, Zacatecas y Aguascalientes: total a pagar", () => {
+  // Durango: precio publicado por mes; desde mayo, $2,745; el subsidio a la tenencia solo se pierde por adeudos.
+  let r = A.pagoTenencia2026("dgo", { momento: "enero" });
+  assert.strictEqual(r.subsidio, "completo"); assert.strictEqual(r.descuento, 756); assert.strictEqual(r.total, 1989);
+  assert.strictEqual(A.pagoTenencia2026("dgo", { momento: "febrero" }).total, 2351);
+  assert.strictEqual(A.pagoTenencia2026("dgo", { momento: "abril" }).total, 2614);
+  assert.strictEqual(A.pagoTenencia2026("dgo", { tipo: "moto", momento: "enero" }).total, 816);
+  r = A.pagoTenencia2026("dgo", { momento: "tarde" });
+  assert.strictEqual(r.subsidio, "completo", "pagar tarde no quita el subsidio"); assert.strictEqual(r.recargos, true); assert.strictEqual(r.total, 2745);
+  r = A.pagoTenencia2026("dgo", { momento: "enero", aniosAtrasados: 1 });
+  assert.strictEqual(r.subsidio, "no"); assert.deepStrictEqual(r.motivos, ["adeudos"]); assert.strictEqual(r.pagasTenencia, true);
+  assert.strictEqual(r.total, 1989 + 2745);
+  assert.strictEqual(A.pagoTenencia2026("dgo", { valor: 5000000 }).subsidio, "completo", "sin tope");
+  // Zacatecas: tarifa por modelo con el estímulo del mes.
+  r = A.pagoTenencia2026("zac", { modelo: 2018, momento: "enero" });
+  assert.strictEqual(r.subsidio, "noAplica"); assert.strictEqual(r.refrendo, 2535); assert.strictEqual(r.total, 1977);
+  assert.strictEqual(A.pagoTenencia2026("zac", { modelo: 2010, momento: "enero" }).total, 934);
+  assert.strictEqual(A.pagoTenencia2026("zac", { modelo: 2016, momento: "febrero" }).total, 1521);
+  assert.strictEqual(A.pagoTenencia2026("zac", { modelo: 2021, momento: "enero" }).total, 2269);
+  assert.strictEqual(A.pagoTenencia2026("zac", { modelo: 2022, momento: "febrero" }).total, 2869);
+  assert.strictEqual(A.pagoTenencia2026("zac", { modelo: 2025, momento: "enero" }).total, 3206);
+  assert.strictEqual(A.pagoTenencia2026("zac", { momento: "enero" }).total, 3206, "sin modelo, la de los más nuevos");
+  assert.strictEqual(A.pagoTenencia2026("zac", { tipo: "moto", modelo: 2020, momento: "febrero" }).total, 284);
+  assert.strictEqual(A.pagoTenencia2026("zac", { tipo: "moto", modelo: 2010, momento: "enero" }).total, 251);
+  r = A.pagoTenencia2026("zac", { modelo: 2018, momento: "marzo" });
+  assert.strictEqual(r.descuento, 0); assert.strictEqual(r.recargos, false); assert.strictEqual(r.total, 2535);
+  r = A.pagoTenencia2026("zac", { modelo: 2018, momento: "tarde", aniosAtrasados: 2 });
+  assert.strictEqual(r.recargos, true); assert.strictEqual(r.total, 2535 * 3);
+  // Aguascalientes: $864 de enero a marzo, $845 en línea con débito, $960 desde abril; motos $480.
+  r = A.pagoTenencia2026("ags", {});
+  assert.strictEqual(r.subsidio, "noAplica"); assert.strictEqual(r.descuento, 96); assert.strictEqual(r.total, 864);
+  assert.strictEqual(A.pagoTenencia2026("ags", { momento: "enLinea" }).total, 845);
+  r = A.pagoTenencia2026("ags", { momento: "tarde" });
+  assert.strictEqual(r.recargos, true); assert.strictEqual(r.descuento, 0); assert.strictEqual(r.total, 960);
+  assert.strictEqual(A.pagoTenencia2026("ags", { tipo: "moto" }).total, 480);
+  assert.strictEqual(A.pagoTenencia2026("ags", { aniosAtrasados: 1 }).total, 864 + 960);
+  // Los precios de Durango y Aguascalientes no se cuelan en otros estados.
+  assert.strictEqual(A.pagoTenencia2026("mor", { momento: "enLinea" }).descuento, 0);
+  assert.strictEqual(A.pagoTenencia2026("mor", { momento: "abril" }).descuento, 0);
+  assert.deepStrictEqual(A.pagoTenencia2026("mor", { momento: "tarde" }).motivos, ["plazo"], "Morelos sigue perdiendo el subsidio por pagar tarde");
+  for (const e of [{ modelo: "x", momento: "enero" }, { aniosAtrasados: "abc", momento: "zzz", valor: "abc" }, { aniosAtrasados: 1e9, valor: 1e30, modelo: 1e9 }, { tipo: "barco", momento: "tarde" }, { momento: "hasOwnProperty" }, { tipo: "__proto__", momento: "constructor", modelo: -5 }]) {
+    for (const c of ["dgo", "zac", "ags"]) finito(A.pagoTenencia2026(c, e), c + " " + JSON.stringify(e));
   }
 });
 

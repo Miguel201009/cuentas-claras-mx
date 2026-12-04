@@ -28,8 +28,10 @@ cerca(p.total, 13333.33, "ISSSTE: 40 días");
 assert.strictEqual(p.partes.length, 2);
 cerca(p.partes[0].monto, 6666.67, "ISSSTE primera parte (noviembre)");
 cerca(p.partes[1].monto, 6666.67, "ISSSTE segunda parte (4 de diciembre)");
-// La segunda parte de 2026 se esperaba el 27 de noviembre y se movió al 4 de diciembre (Infobae, Vanguardia y N+, nov 2026).
+// La segunda parte de 2026 se esperaba el 27 de noviembre y se movió al 4 de diciembre (Infobae, Vanguardia y N+, nov 2026);
+// el ISSSTE lo confirmó en su comunicado del 26 de noviembre de 2026.
 assert.ok(/noviembre/.test(p.partes[0].cuando) && /4 de diciembre/.test(p.partes[1].cuando));
+assert.ok(/confirmado por el ISSSTE/.test(p.partes[1].cuando));
 // Invalidez: al menos 30 días (art. 142 LSS). Riesgo de trabajo: 15 días (art. 58 fr. IV LSS).
 p = T.aguinaldoPension({ pensionMensual: 10000, tipo: "imssInvalidez" });
 cerca(p.total, 10000, "invalidez");

@@ -204,10 +204,11 @@
   //           "algunos" = la cobra solo a algunos autos (los de mayor valor);
   //           "no" = no cobra tenencia, solo el pago anual de placas (refrendo, control vehicular o revalidación);
   //           "revisar" = no lo revisamos a fondo para 2026.
-  // Solo 24 estados tienen dato propio (TENENCIA_2026, abajo), revisado el 20 oct 2026 (Veracruz y Puebla, el
+  // Solo 27 estados tienen dato propio (TENENCIA_2026, abajo), revisado el 20 oct 2026 (Veracruz y Puebla, el
   // 18 nov 2026; Nuevo León, Chiapas y Michoacán, el 20 nov 2026; Oaxaca, Chihuahua y Guerrero, el 23 nov 2026;
   // Baja California, Tamaulipas y Coahuila, el 25 nov 2026; Hidalgo, Sinaloa y Sonora, el 27 nov 2026; San Luis Potosí,
-  // Tabasco y Yucatán, el 30 nov 2026; Querétaro, Morelos y Quintana Roo, el 2 dic 2026) con al menos 2 fuentes.
+  // Tabasco y Yucatán, el 30 nov 2026; Querétaro, Morelos y Quintana Roo, el 2 dic 2026; Durango, Zacatecas y
+  // Aguascalientes, el 4 dic 2026) con al menos 2 fuentes.
   // corto: título propio del resultado cuando el de su categoría no le queda (Guerrero cobra tenencia sin subsidio).
   // Ninguno se pudo cotejar abriendo el portal oficial (403 desde nuestra red): queda pendiente.
   // portal: "pago" = página oficial de pago o consulta de adeudo vehicular; "finanzas" = secretaría de finanzas
@@ -216,7 +217,8 @@
   // Enlaces: páginas .gob.mx que el buscador mostró indexadas en 2026 (oct 2026). Desde nuestra red no se
   // pudieron abrir (403 o falla de DNS): siguen pendientes de abrirse a mano.
   const ESTADOS = [
-    { clave: "ags", nombre: "Aguascalientes", tenencia: "revisar", portal: "pago", url: "https://epagos.aguascalientes.gob.mx/controlvehicular" },
+    { clave: "ags", nombre: "Aguascalientes", tenencia: "no", portal: "pago", url: "https://epagos.aguascalientes.gob.mx/controlvehicular",
+      textoPortal: "Portal de pago de control vehicular de la Secretaría de Finanzas de Aguascalientes (SEFI): escribe tu placa para ver si debes algo y pagar en línea." },
     { clave: "bc", nombre: "Baja California", tenencia: "algunos", portal: "pago", url: "https://refrendo.bajacalifornia.gob.mx/",
       textoPortal: "Portal oficial del refrendo de Baja California: desde 2026 el refrendo se paga solo en línea, en la Ventanilla BC." },
     { clave: "bcs", nombre: "Baja California Sur", tenencia: "revisar", portal: "finanzas", url: "https://finanzas.bcs.gob.mx/" },
@@ -228,7 +230,8 @@
     { clave: "coah", nombre: "Coahuila", tenencia: "no", portal: "pago", url: "https://www.pagafacil.gob.mx/",
       textoPortal: "PagaFácil, portal de pagos del Gobierno de Coahuila: entra a Control Vehicular y escribe tu placa para ver cuánto debes." },
     { clave: "col", nombre: "Colima", tenencia: "revisar", portal: "pago", url: "https://www.col.gob.mx/finanzas/contenido/MTAyNjg=" },
-    { clave: "dgo", nombre: "Durango", tenencia: "revisar", portal: "pago", url: "https://www.pagos.durango.gob.mx/" },
+    { clave: "dgo", nombre: "Durango", tenencia: "si", portal: "pago", url: "https://www.pagos.durango.gob.mx/",
+      textoPortal: "Portal de pagos del Gobierno de Durango: entra a Vehicular, Refrendo, y escribe los datos de tu vehículo para ver cuánto pagas." },
     { clave: "gto", nombre: "Guanajuato", tenencia: "algunos", portal: "pago", url: "https://refrendo.guanajuato.gob.mx/" },
     { clave: "gro", nombre: "Guerrero", tenencia: "si", portal: "pago", url: "https://esefina.ingresos-guerrero.gob.mx/Tenencia/ModuloExterno/",
       corto: "Sí, con descuento por pronto pago",
@@ -265,7 +268,8 @@
       textoPortal: "Oficina Virtual de Hacienda (OVH) de Veracruz: escribe tu placa para ver cuánto debes." },
     { clave: "yuc", nombre: "Yucatán", tenencia: "no", portal: "pago", url: "https://regularizacion.yucatan.gob.mx/",
       textoPortal: "Portal del reemplacamiento del Gobierno de Yucatán: ahí renuevas tus placas en línea. Tus adeudos los revisas en la Agencia de Administración Fiscal de Yucatán (AAFY)." },
-    { clave: "zac", nombre: "Zacatecas", tenencia: "revisar", portal: "finanzas", url: "https://sefin.zacatecas.gob.mx/" }
+    { clave: "zac", nombre: "Zacatecas", tenencia: "no", portal: "finanzas", url: "https://sefin.zacatecas.gob.mx/",
+      textoPortal: "Secretaría de Finanzas de Zacatecas: entra al Portal Tributario, saca tu presupuesto vehicular con tu placa y paga el control vehicular." }
   ];
 
   const TEXTO_PORTAL = {
@@ -438,6 +442,25 @@
       detalle: "Quintana Roo sí cobra tenencia, pero con un subsidio de 100% para quien hizo el canje de placas de enero a marzo de 2026 sin adeudos de control vehicular de años anteriores. En 2026 no hubo refrendo: tocó el canje de placas. Si se te pasó la fecha, revisa en el portal cuánto debes.",
       fuente: "Sol Quintana Roo (6 de diciembre de 2025), Heraldo de México Quintana Roo (10 de diciembre de 2025), adn40 (16 de febrero de 2026) y Diario de Yucatán (26 de marzo de 2026)."
     },
+    // Durango cobra tenencia, pero la subsidia al 100% a quien está al corriente en la tenencia y en los derechos del vehículo
+    // (Ley de Ingresos 2026, art. 9, apartado A, y Ley de Hacienda, art. 68, abiertas en congresodurango.gob.mx el 4 dic 2026;
+    // Posta, 3 dic 2025; El Siglo de Durango, 1 ene 2026; Todo Sobre Autos, 2026). Los autos nuevos, solo si se compraron en Durango.
+    dgo: {
+      detalle: "Durango sí tiene tenencia en su ley, pero en 2026 la subsidió al 100% a quien estaba al corriente en la tenencia y en los derechos de su vehículo, con sus datos al día en el Registro Estatal Vehicular (los autos nuevos, solo si se compraron en Durango). Lo que pagas cada año es el refrendo, con descuento de enero a abril.",
+      fuente: "Ley de Ingresos del Estado de Durango 2026 (art. 9) y Ley de Hacienda del Estado de Durango (art. 68), Posta (3 de diciembre de 2025), El Siglo de Durango (1 de enero de 2026) y Todo Sobre Autos (2026)."
+    },
+    // Zacatecas no cobra tenencia en 2026: el impuesto sigue en la Ley de Hacienda, pero su cobro está suspendido (Todo Sobre Autos,
+    // 2026); calcu.mx y tenenciavehicular.com.mx también dicen que no se cobra. Lo que se paga es el derecho de control vehicular.
+    zac: {
+      detalle: "Zacatecas no cobra tenencia en 2026: el impuesto sigue en la ley, pero su cobro está suspendido. Lo que pagas cada año es el control vehicular, que depende del modelo, con estímulos en los primeros meses del año.",
+      fuente: "Todo Sobre Autos (Ley de Hacienda de Zacatecas, 2026), calcu.mx y tenenciavehicular.com.mx; estímulos de 2026: Secretaría de Finanzas de Zacatecas e Imagen Zacatecas."
+    },
+    // Aguascalientes no cobra tenencia desde el 1 de enero de 2016 (Todo Sobre Autos, con la reforma publicada el 31 dic 2014;
+    // Rastreator, 23 mar 2026). Lo que se paga es el control vehicular.
+    ags: {
+      detalle: "Aguascalientes no cobra tenencia desde 2016. Lo que pagas cada año es el control vehicular: $960 en 2026, con 10% de descuento si pagas de enero a marzo.",
+      fuente: "Todo Sobre Autos (2026) y Rastreator (23 de marzo de 2026); control vehicular 2026: Metropolitano Aguascalientes, Tus Buenas Noticias y La Pluma Centro Norte."
+    },
     mich: {
       detalle: "Michoacán no cobra tenencia en 2026. Lo que pagas cada año es el refrendo de tus placas, con 10% de descuento si pagas en enero.",
       fuente: "Todo Sobre Autos (2026), Récord (enero de 2026) y TramitaSeguro (2026); refrendo 2026: Tus Buenas Noticias y adn40."
@@ -488,11 +511,13 @@
   // Revisado el 16 de noviembre de 2026 (Veracruz, Puebla y Guanajuato, el 18 de noviembre; Nuevo León, Chiapas y
   // Michoacán, el 20 de noviembre; Oaxaca, Chihuahua y Guerrero, el 23 de noviembre; Baja California, Tamaulipas y Coahuila,
   // el 25 de noviembre; Hidalgo, Sinaloa y Sonora, el 27 de noviembre; San Luis Potosí, Tabasco y Yucatán, el 30 de noviembre;
-  // Querétaro, Morelos y Quintana Roo, el 2 de diciembre).
+  // Querétaro, Morelos y Quintana Roo, el 2 de diciembre; Durango, Zacatecas y Aguascalientes, el 4 de diciembre).
   // Casi ningún portal oficial dio las cifras (403 desde nuestra red, o se abrió sin montos): cada cifra se confirmó con al
   // menos 2 fuentes secundarias y queda pendiente de cotejar en el portal del estado. Las excepciones: el Portal Tributario de
   // Hidalgo (27 nov 2026), el comunicado de la Secretaría de Finanzas de San Luis Potosí y los decretos 146/2025 y 210/2026
-  // de la AAFY de Yucatán (abiertos el 30 nov 2026) y los términos del Programa Apoyo Tenencia 2026 de Querétaro (2 dic 2026).
+  // de la AAFY de Yucatán (abiertos el 30 nov 2026), los términos del Programa Apoyo Tenencia 2026 de Querétaro (2 dic 2026),
+  // la Ley de Ingresos 2026 y la Ley de Hacienda de Durango, el comunicado de febrero de la Secretaría de Finanzas de Zacatecas y
+  // el portal de pago de Aguascalientes (4 dic 2026).
   // refrendo: lo que cuesta el pago anual de placas y tarjeta (null = no encontramos el monto).
   // tope: valor del vehículo con IVA hasta el que aplica el subsidio de 100% a la tenencia (null = no hay tenencia).
   // plazo: último día para pagar a tiempo (con subsidio o sin recargos). placas: año de las placas que da el
@@ -888,6 +913,75 @@
       // abril, tenencia completa con recargos.
       plazo: "2026-03-31",
       placas: null, extras: [], descuentoEnLinea: null
+    },
+    dgo: {
+      slug: "durango", corto: "Durango", cobraTenencia: true,
+      // Refrendo 2026: 16 UMA más 40% (22.4 UMA) por el derecho, más 1 UMA de Cruz Roja y Protección Civil: $2,745 autos; motos, 6 UMA
+      // más 40% más 1 UMA: $1,103 (Todo Sobre Autos, arts. 130 A, fr. II, y 147 de la Ley de Hacienda). Los $2,745 también: Posta (1 feb y
+      // 3 may 2026). Uno TV (7 ene 2026) da $2,534 y $950 sin la Cruz Roja y con la UMA de 2025 (22.4 y 8.4 UMA × $113.14): cuadra.
+      // Motos $1,103: solo Todo Sobre Autos, aunque cuadra con los $816 de enero (El Siglo de Durango; calcu.mx): estimado.
+      refrendo: { auto: 2745, moto: 1103 }, motoEstimada: true,
+      // Subsidio por pronto pago sobre el derecho, no sobre la Cruz Roja (Ley de Ingresos 2026, art. 9, apartado B, fr. I): 26% hasta el
+      // 31 ene, 15% en febrero, 10% en marzo y 5% en abril. Precios: enero $1,989 con la UMA de 2025 (El Siglo de Durango, 1 ene 2026;
+      // Posta, 1 ene 2026; Meganoticias, 5 ene 2026; calcu.mx; Posta, 3 dic 2025, daba $1,980); febrero $2,351 (Posta, 1 feb 2026; Todo
+      // Sobre Autos, $2,350.80); marzo $2,482 (Todo Sobre Autos, $2,482.20; Posta, 3 mar 2026, da $2,485); abril $2,614 (Todo Sobre
+      // Autos, $2,613.60; estimado, una sola fuente). Motos: enero $816 (El Siglo de Durango; calcu.mx); febrero a abril, estimados con
+      // la misma regla (8.4 UMA de 2026 con el descuento del mes, más 1 UMA).
+      preciosPorMomento: { auto: { enero: 1989, febrero: 2351, marzo: 2482, abril: 2614 }, moto: { enero: 816, febrero: 955, marzo: 1004, abril: 1053 } },
+      // Subsidio de 100% a la tenencia para quien está al corriente (ver TENENCIA_2026.dgo), sin tope de valor. Lo pierde quien debe
+      // tenencia o derechos de años anteriores; no encontramos que se pierda por pagar el refrendo después de abril (subsidioSinPlazo).
+      tope: null, subsidioSinPlazo: true,
+      // Último día con descuento: jueves 30 de abril de 2026 (Ley de Ingresos 2026, art. 9). La Ley de Hacienda (art. 48) pide pagar la
+      // tenencia en los primeros tres meses; desde mayo el refrendo cuesta $2,745 (Posta, 3 may 2026).
+      plazo: "2026-04-30",
+      placas: null, extras: [], descuentoEnLinea: null
+    },
+    zac: {
+      slug: "zacatecas", corto: "Zacatecas", cobraTenencia: false,
+      // Control vehicular 2026 por modelo, sin estímulo (Uno TV, 7 ene 2026; las mismas cifras en tenenciavehicular.com.mx y calcu.mx, y
+      // Meganoticias, 18 feb 2025, daba $3,375 y $1,698 en 2025): autos 2021 a 2025, de $2,909 a $3,375; 2016 a 2020, $2,535; 2015 y
+      // anteriores, $1,698; motos 2016 a 2025, $946, y 2015 y anteriores, $837. Todo Sobre Autos (2026) da otras: $3,361 (2024 o más
+      // nuevos), $3,231 (2022 y 2023), $2,895 (2017 a 2021) y motos $1,396. No coinciden: todo el cálculo de Zacatecas es estimado.
+      // Del rango de 2021 a 2025 usamos $2,909 para 2021 y $3,375 para 2022 en adelante (estimado).
+      refrendo: { auto: 3375, moto: 946 }, refrendoEstimado: true,
+      // Estímulo sobre el control vehicular, según el modelo (Secretaría de Finanzas de Zacatecas, comunicado de febrero de 2026; Imagen
+      // Zacatecas, 1 ene 2026; Líder Zacatecas, 31 ene 2026): enero, ampliado al 15 de febrero: 5% (2023 a 2025), 15% (2022), 22% (2017
+      // a 2021), hasta 45% más 10% adicional (2016 y anteriores) y 70% motos; del 16 al 28 de febrero: 5% (2023), 15% (2022), 20%
+      // (2017 a 2021), hasta 40% más 10% (2016 y anteriores) y 70% motos. Usamos el 45% y el 40% sin el 10% adicional (no sabemos a
+      // quién le toca) y el 5% también para 2024 y más nuevos. Hubo estímulo en marzo, pero no encontramos los porcentajes.
+      // Precio con el estímulo de cada mes, en pesos redondeados (enero = hasta el 15 de febrero).
+      tarifas: {
+        auto: [
+          { hasta: 2015, monto: 1698, enero: 934, febrero: 1019 },
+          { hasta: 2016, monto: 2535, enero: 1394, febrero: 1521 },
+          { hasta: 2020, monto: 2535, enero: 1977, febrero: 2028 },
+          { hasta: 2021, monto: 2909, enero: 2269, febrero: 2327 },
+          { hasta: 2022, monto: 3375, enero: 2869, febrero: 2869 },
+          { monto: 3375, enero: 3206, febrero: 3206 }
+        ],
+        moto: [
+          { hasta: 2015, monto: 837, enero: 251, febrero: 251 },
+          { monto: 946, enero: 284, febrero: 284 }
+        ]
+      },
+      // Se paga en los primeros tres meses; después, recargos de 2.07% al mes (Todo Sobre Autos, Ley de Ingresos 2026, art. 11; una
+      // sola fuente) y actualización. tenenciavehicular.com.mx también da el 31 de marzo.
+      plazo: "2026-03-31",
+      tope: null, placas: null, extras: [], descuentoEnLinea: null
+    },
+    ags: {
+      slug: "aguascalientes", corto: "Aguascalientes", cobraTenencia: false,
+      // Control vehicular 2026: $960 (Metropolitano Aguascalientes, 14 nov 2025, con la iniciativa de Ley de Ingresos; Tus Buenas Noticias,
+      // 6 ene 2026; La Pluma Centro Norte, 13 ene 2026, con el secretario de Finanzas; Rastreator, 23 mar 2026; Uno TV, 7 ene 2026; Todo
+      // Sobre Autos). Motos: 50% de estímulo de enero a marzo, $480 (Metropolitano; Rastreator; Todo Sobre Autos; Tus Buenas Noticias).
+      refrendo: { auto: 960, moto: 480 },
+      // 10% de descuento de enero a marzo: $864 (las mismas fuentes). 2% más con tarjeta de débito en el portal, la app Aguascalientes
+      // Digital o el chat del 070: $845 según Metropolitano (12% de $960) y $847 según Rastreator (2% sobre $864): estimado, usamos $845.
+      preciosPorMomento: { auto: { aTiempo: 864, enLinea: 845 }, moto: {} }, precioEnLineaEstimado: true,
+      // Se paga de enero a marzo (Ley de Ingresos 2026, art. 43, citado en el portal de pago de la SEFI, abierto el 4 dic 2026; La Pluma;
+      // Todo Sobre Autos). Después, multa de 80% a 90% del derecho según Todo Sobre Autos (una sola fuente).
+      plazo: "2026-03-31",
+      tope: null, placas: null, extras: [], descuentoEnLinea: null
     }
   };
   // Meses en los que una tarifa por modelo puede traer su propio precio de pronto pago (Nuevo León, Chihuahua).
@@ -940,6 +1034,9 @@
   // maxAtrasados. En Tabasco (canje de placas) momento puede ser "enero" (precio con la UMA de 2025).
   // En Yucatán no hay refrendo anual (sinRefrendoAnual): reemplacar dice si te falta cambiar tus placas: "si" (precio con la
   // UMA de 2026) o "uma2025" (precio con la UMA de 2025); cualquier otro valor, ya las cambiaste. No hay atrasados que sumar.
+  // En Durango (preciosPorMomento) momento puede ser "enero", "febrero", "marzo" o "abril"; el subsidio a la tenencia solo se pierde
+  // por adeudos (subsidioSinPlazo). En Zacatecas (tarifas por modelo) momento puede ser "enero" (hasta el 15 de febrero) o "febrero".
+  // En Aguascalientes momento puede ser "aTiempo" (de enero a marzo, en ventanilla) o "enLinea" (con tarjeta de débito).
   function pagoTenencia2026(clave, { tipo = "auto", valor, alCorriente = true, momento = "aTiempo", anioPlacas, aniosAtrasados = 0, verificado = true, modelo, montoTenencia, altoValor = false, reemplacar } = {}) {
     const p = paginaTenencia(clave);
     if (!p) return null;
@@ -1000,7 +1097,7 @@
         if (!p.soloPorValor) {
           if (!alCorriente || atrasados > 0) motivos.push("adeudos");
           if (p.pideVerificacion && !verificado) motivos.push("verificacion");
-          if (tarde) motivos.push("plazo");
+          if (tarde && !p.subsidioSinPlazo) motivos.push("plazo");
         }
         let pct = 100;
         if (p.placas && anioPlacas !== undefined && anioPlacas !== "") {

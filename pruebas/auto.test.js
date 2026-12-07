@@ -730,7 +730,7 @@ prueba("cifras 2026 de San Luis Potosí, Tabasco y Yucatán", () => {
     assert.strictEqual(A.tenenciaEstado(c).corto, "No se cobra", c);
   }
   // Los estados que siguen sin revisar no cambian.
-  for (const c of ["col", "nay", "tlax"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
+  for (const c of ["col", "bcs"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
   // San Luis Potosí: sin tenencia; control vehicular $1,400 (antes $2,240), sin tarjeta de circulación; plazo 31 de marzo.
   assert.ok(A.tenenciaEstado("slp").detalle.startsWith("San Luis Potosí no cobra tenencia en 2026"));
   assert.ok(A.tenenciaEstado("slp").detalle.includes("$1,400"));
@@ -852,7 +852,7 @@ prueba("cifras 2026 de Querétaro, Morelos y Quintana Roo", () => {
     assert.ok(A.tenenciaEstado(c).textoPortal, c + ": texto del portal");
   }
   // Los estados que siguen sin revisar no cambian.
-  for (const c of ["camp", "bcs", "tlax"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
+  for (const c of ["col", "bcs"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
   // Querétaro: Apoyo Tenencia 2026 hasta $800,000 depreciado sin IVA (hasta 99%); refrendo $1,056 = 9 UMA; plazo 31 de marzo.
   assert.ok(A.tenenciaEstado("qro").detalle.startsWith("Querétaro sí cobra tenencia"));
   assert.ok(A.tenenciaEstado("qro").detalle.includes("$800,000"));
@@ -929,7 +929,7 @@ prueba("cifras 2026 de Durango, Zacatecas y Aguascalientes", () => {
     assert.ok(A.tenenciaEstado(c).textoPortal, c + ": texto del portal");
   }
   // Los estados que siguen sin revisar no cambian.
-  for (const c of ["col", "camp", "tlax", "nay", "bcs"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
+  for (const c of ["col", "bcs"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
   // Durango: tenencia con subsidio de 100% al corriente; refrendo 16 UMA + 40% + 1 UMA de Cruz Roja = $2,745; motos 6 UMA + 40% + 1 UMA.
   assert.strictEqual(A.tenenciaEstado("dgo").tenencia, "si");
   assert.strictEqual(A.tenenciaEstado("dgo").corto, "Sí, con subsidio");
@@ -1022,6 +1022,84 @@ prueba("Durango, Zacatecas y Aguascalientes: total a pagar", () => {
   assert.deepStrictEqual(A.pagoTenencia2026("mor", { momento: "tarde" }).motivos, ["plazo"], "Morelos sigue perdiendo el subsidio por pagar tarde");
   for (const e of [{ modelo: "x", momento: "enero" }, { aniosAtrasados: "abc", momento: "zzz", valor: "abc" }, { aniosAtrasados: 1e9, valor: 1e30, modelo: 1e9 }, { tipo: "barco", momento: "tarde" }, { momento: "hasOwnProperty" }, { tipo: "__proto__", momento: "constructor", modelo: -5 }]) {
     for (const c of ["dgo", "zac", "ags"]) finito(A.pagoTenencia2026(c, e), c + " " + JSON.stringify(e));
+  }
+});
+
+prueba("cifras 2026 de Nayarit, Tlaxcala y Campeche", () => {
+  const nay = A.paginaTenencia("nay"), tlax = A.paginaTenencia("tlax"), camp = A.paginaTenencia("camp");
+  for (const c of ["nay", "tlax", "camp"]) {
+    assert.ok(A.tenenciaEstado(c).fuente.length > 20, c + ": fuente");
+    assert.ok(A.tenenciaEstado(c).textoPortal, c + ": texto del portal");
+    assert.ok(A.tenenciaEstado(c).dominio.endsWith(".gob.mx"), c + ": portal oficial");
+  }
+  // Los estados que siguen sin revisar no cambian.
+  for (const c of ["col", "bcs"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
+  assert.strictEqual(A.paginaTenencia("bcs"), null, "Baja California Sur todavía no tiene página");
+  // Nayarit: sin tenencia (derogada el 12 nov 2016); reemplacamiento $2,408 y $1,571 con 15% hasta el 31 dic 2026.
+  assert.strictEqual(A.tenenciaEstado("nay").tenencia, "no");
+  assert.ok(A.tenenciaEstado("nay").detalle.startsWith("Nayarit no cobra tenencia"));
+  assert.strictEqual(A.tenenciaEstado("nay").dominio, "hacienda.minayarit.gob.mx");
+  assert.deepStrictEqual(nay.refrendo, { auto: 2830, moto: 1845 }); assert.strictEqual(nay.refrendoEstimado, true);
+  assert.deepStrictEqual(nay.preciosPorMomento, { auto: { aTiempo: 2408 }, moto: { aTiempo: 1571 } });
+  assert.ok(Math.abs(2830 * 0.85 - 2408) < 5 && Math.abs(1845 * 0.85 - 1571) < 5, "el 15% cuadra con el precio sin descuento estimado");
+  assert.strictEqual(nay.plazo, "2026-12-31"); assert.strictEqual(new Date(2026, 11, 31).getDay(), 4, "31 de diciembre de 2026 es jueves");
+  // Tlaxcala: tenencia con tasa de 0% hasta $550,000 (Ley de Ingresos 2026, art. 27); refrendo 4 UMA y 1 UMA.
+  assert.strictEqual(A.tenenciaEstado("tlax").tenencia, "algunos");
+  assert.strictEqual(A.tenenciaEstado("tlax").corto, "Solo a algunos autos");
+  assert.ok(A.tenenciaEstado("tlax").detalle.startsWith("Tlaxcala cobra tenencia solo a los vehículos de más de $550,000"));
+  assert.strictEqual(A.tenenciaEstado("tlax").dominio, "tlaxcallan.sefintlax.gob.mx");
+  assert.deepStrictEqual(tlax.refrendo, { auto: 469, moto: 117 });
+  assert.strictEqual(Math.round(4 * 117.31), 469); assert.strictEqual(Math.round(117.31), 117);
+  // En enero: 4 × $113.14 = $452.56, que el gobierno publicó como $452 (sin centavos), y 1 × $113.14 = $113.
+  assert.strictEqual(Math.floor(4 * 113.14), 452); assert.strictEqual(Math.floor(113.14), 113);
+  assert.deepStrictEqual(tlax.preciosPorMomento, { auto: { enero: 452 }, moto: { enero: 113 } });
+  assert.deepStrictEqual(tlax.tope, { auto: 550000, moto: 550000 }); assert.strictEqual(tlax.topeSinIva, true); assert.strictEqual(tlax.soloPorValor, true);
+  assert.strictEqual(tlax.plazo, "2026-03-31"); assert.strictEqual(tlax.plazoEstimado, true);
+  // Campeche: sin tenencia desde 2016; canje 13.5 UMA y 4.5 UMA: $1,530 y $510 en enero, $1,584 y $528 desde febrero.
+  assert.strictEqual(A.tenenciaEstado("camp").tenencia, "no");
+  assert.ok(A.tenenciaEstado("camp").detalle.startsWith("Campeche no cobra tenencia desde 2016"));
+  assert.strictEqual(A.tenenciaEstado("camp").dominio, "seafi.campeche.gob.mx");
+  assert.deepStrictEqual(camp.refrendo, { auto: 1584, moto: 528 });
+  assert.strictEqual(Math.round(13.5 * 117.31), 1584); assert.strictEqual(Math.round(4.5 * 117.31), 528);
+  assert.ok(Math.abs(13.5 * 113.14 - 1530) < 5 && Math.abs(4.5 * 113.14 - 510) < 2, "enero con la UMA de 2025");
+  assert.deepStrictEqual(camp.preciosPorMomento, { auto: { enero: 1530 }, moto: { enero: 510 } });
+  assert.strictEqual(camp.plazo, "2026-03-31"); assert.strictEqual(camp.sinMultaHasta, "2026-04-30");
+  // Las páginas muestran las cifras.
+  const html = s => fs.readFileSync(path.join(__dirname, "..", "auto", "tenencia", s, "index.html"), "utf8");
+  for (const m of ["$2,408", "$1,571", "$2,830", "$1,845", "$2,959", "$2,346", "15%", "31 de diciembre", "2016", "Ventanilla Única", "estimado"]) assert.ok(html("nayarit").includes(m), "Nayarit: " + m);
+  for (const m of ["$469", "$452", "$117", "$113", "$550,000", "$175,000", "31 de marzo", "31 de mayo", "INAPAM", "Tlaxcallan", "estimado"]) assert.ok(html("tlaxcala").includes(m), "Tlaxcala: " + m);
+  for (const m of ["$1,530", "$1,584", "$510", "$528", "13.5 UMA", "31 de marzo", "30 de abril", "$1,173", "$4,692", "2016", "SEAFI"]) assert.ok(html("campeche").includes(m), "Campeche: " + m);
+});
+
+prueba("Nayarit, Tlaxcala y Campeche: total a pagar", () => {
+  // Nayarit: $2,408 con descuento hasta el 31 dic 2026; desde 2027, precio sin descuento (estimado).
+  let r = A.pagoTenencia2026("nay", {});
+  assert.strictEqual(r.subsidio, "noAplica"); assert.strictEqual(r.descuento, 422); assert.strictEqual(r.total, 2408); assert.strictEqual(r.recargos, false);
+  assert.strictEqual(A.pagoTenencia2026("nay", { tipo: "moto" }).total, 1571);
+  r = A.pagoTenencia2026("nay", { momento: "tarde" });
+  assert.strictEqual(r.recargos, true); assert.strictEqual(r.descuento, 0); assert.strictEqual(r.total, 2830);
+  // Tlaxcala: solo cuenta el valor para la tenencia; refrendo $452 en enero y $469 después.
+  r = A.pagoTenencia2026("tlax", { valor: 300000, momento: "enero" });
+  assert.strictEqual(r.subsidio, "completo"); assert.strictEqual(r.descuento, 17); assert.strictEqual(r.total, 452);
+  assert.strictEqual(A.pagoTenencia2026("tlax", { valor: 550000 }).subsidio, "completo", "hasta $550,000, tasa de 0%");
+  r = A.pagoTenencia2026("tlax", { valor: 600000 });
+  assert.strictEqual(r.subsidio, "no"); assert.deepStrictEqual(r.motivos, ["valor"]); assert.strictEqual(r.pagasTenencia, true); assert.strictEqual(r.total, 469);
+  r = A.pagoTenencia2026("tlax", { valor: 300000, momento: "tarde", aniosAtrasados: 2 });
+  assert.strictEqual(r.subsidio, "completo", "pagar tarde no cambia la tasa de 0%"); assert.strictEqual(r.recargos, true); assert.strictEqual(r.total, 469 * 3);
+  assert.strictEqual(A.pagoTenencia2026("tlax", {}).subsidio, "faltaValor");
+  assert.strictEqual(A.pagoTenencia2026("tlax", { tipo: "moto", valor: 40000, momento: "enero" }).total, 113);
+  // Campeche: canje $1,530 en enero y $1,584 desde febrero; motos $510 y $528.
+  r = A.pagoTenencia2026("camp", { momento: "enero" });
+  assert.strictEqual(r.subsidio, "noAplica"); assert.strictEqual(r.descuento, 54); assert.strictEqual(r.total, 1530);
+  assert.strictEqual(A.pagoTenencia2026("camp", {}).total, 1584);
+  assert.strictEqual(A.pagoTenencia2026("camp", { tipo: "moto", momento: "enero" }).total, 510);
+  r = A.pagoTenencia2026("camp", { momento: "tarde" });
+  assert.strictEqual(r.recargos, true); assert.strictEqual(r.total, 1584);
+  // Los precios nuevos no se cuelan en otros estados.
+  assert.strictEqual(A.pagoTenencia2026("ags", { momento: "enero" }).descuento, 0);
+  assert.strictEqual(A.pagoTenencia2026("gto", { valor: 530000 }).subsidio, "no", "Guanajuato sigue con su tope de $522,000");
+  for (const e of [{ valor: "x", momento: "enero" }, { aniosAtrasados: "abc", momento: "zzz", valor: "abc" }, { aniosAtrasados: 1e9, valor: 1e30, modelo: 1e9 }, { tipo: "barco", momento: "tarde" }, { momento: "hasOwnProperty" }, { tipo: "__proto__", momento: "constructor", modelo: -5 }]) {
+    for (const c of ["nay", "tlax", "camp"]) finito(A.pagoTenencia2026(c, e), c + " " + JSON.stringify(e));
   }
 });
 

@@ -45,7 +45,18 @@ assert.strictEqual(D.descuentoReal({ precioAntes: 1e20, precioOferta: 5 }).recor
 
 // ---------- Salario mínimo ----------
 assert.deepStrictEqual(C.DATOS.salarioMinimo, { general: 315.04, frontera: 440.87 }, "salario mínimo 2026");
-assert.strictEqual(T.DATOS.salarioMinimo.publicado2027, false, "el de 2027 aún no se anuncia (21 oct 2026)");
+// Salario mínimo 2027: anunciado el 7 dic 2026 (10.5% y 5%); rige desde el 1 ene 2027, así que Calc.DATOS sigue con el de 2026.
+assert.strictEqual(T.DATOS.salarioMinimo.publicado2027, true, "el de 2027 se anunció el 7 dic 2026");
+const a27 = T.DATOS.salarioMinimo.anuncio2027;
+assert.strictEqual(a27.general, 348.12); assert.strictEqual(a27.frontera, 462.91); assert.strictEqual(a27.vigenteDesde, "2027-01-01");
+assert.strictEqual(Math.round(315.04 * 1.105 * 100) / 100, 348.12, "315.04 + 10.5%");
+assert.strictEqual(Math.round(440.87 * 1.05 * 100) / 100, 462.91, "440.87 + 5%");
+cerca(T.salarioMinimoPeriodos({ diario: a27.general }).mesPromedio, 10588.65, "348.12 x 365 / 12");
+cerca(T.salarioMinimoPeriodos({ zona: "frontera", diario: a27.frontera }).mesPromedio, 14080.18, "462.91 x 365 / 12");
+{
+  const pag = require("fs").readFileSync(require("path").join(__dirname, "..", "trabajo", "salario-minimo-2027", "index.html"), "utf8");
+  for (const m of ["$348.12", "$462.91", "10.5%", "$10,588.65", "a partir del 1 de enero"]) assert.ok(pag.includes(m), "salario mínimo 2027: " + m);
+}
 r = T.salarioMinimoPeriodos({});
 assert.strictEqual(r.diario, 315.04);
 cerca(r.semana, 2205.28, "315.04 x 7");

@@ -81,8 +81,8 @@
         // parte se esperaba el viernes 27 nov 2026 (Expansión 16 nov, Informador 9 nov e Infobae 10 nov 2026), pero ese día
         // llegó solo la pensión de diciembre y la segunda parte se movió al viernes 4 dic 2026 (Infobae 28 nov, Vanguardia
         // 27 nov y N+ 28 nov 2026). El ISSSTE lo confirmó en su comunicado de prensa del 26 nov 2026 (gob.mx/issste; también Excélsior
-        // 26 nov y TV Azteca 27 nov). Revisado el 4 dic 2026.
-        issste: { dias: 40, partes: [{ cuando: "primera quincena de noviembre de 2026", parte: 0.5 }, { cuando: "viernes 4 de diciembre de 2026 (confirmado por el ISSSTE; se esperaba el 27 de noviembre)", parte: 0.5 }] },
+        // 26 nov y TV Azteca 27 nov) y se depositó ese día (ViveUSA y El Debate, 4 dic 2026). Revisado el 7 dic 2026.
+        issste: { dias: 40, partes: [{ cuando: "primera quincena de noviembre de 2026", parte: 0.5 }, { cuando: "viernes 4 de diciembre de 2026 (ya se depositó; se esperaba el 27 de noviembre)", parte: 0.5 }] },
         // IMSS, invalidez (LSS 1997): no menos de 30 días de la pensión (art. 142 LSS).
         imssInvalidez: { dias: 30, minimo: true, partes: [{ cuando: "pregunta a quien te paga la pensión", parte: 1 }] },
         // IMSS, riesgo de trabajo: incapacidad permanente total, o parcial de más de 50%: 15 días (art. 58 fr. IV LSS).
@@ -95,11 +95,12 @@
     },
     // Salario mínimo. Los valores vigentes viven en Calc.DATOS.salarioMinimo (2026: 315.04 general y 440.87 en la zona
     // libre de la frontera norte; EY, Por Esto, Fox Sports, ViveUSA). El de 2027 lo fija la CONASAMI en diciembre de 2026
-    // y rige desde el 1 ene 2027: mientras no se anuncie, publicado2027 es false y la página solo muestra escenarios.
-    // AL ANUNCIARSE: poner publicado2027: true, las cifras en anuncio2027 y actualizar Calc.DATOS (anio y salarioMinimo).
+    // y rige desde el 1 ene 2027. Anunciado el 7 dic 2026: 10.5% general ($348.12) y 5% en la frontera ($462.91), según
+    // Bloomberg Línea, El Heraldo de México y Grupo Marmor (7 dic 2026); falta la resolución en el DOF.
+    // EL 1 ENE 2027: pasar estas cifras a Calc.DATOS (anio y salarioMinimo) y agregar 2027 a los historiales.
     salarioMinimo: {
-      publicado2027: false,
-      anuncio2027: { general: 0, frontera: 0, fecha: "" },
+      publicado2027: true,
+      anuncio2027: { general: 348.12, frontera: 462.91, aumentoGeneral: 10.5, aumentoFrontera: 5, fecha: "2026-12-07", vigenteDesde: "2027-01-01" },
       // Escenarios de prensa, NO oficiales: 12% y 13% (Fox Sports, 15 oct 2026, "escenarios hipotéticos").
       escenarios: [12, 13],
       // Meta del gobierno: que el salario mínimo alcance para 2.5 canastas básicas en 2030 (Uno TV, ViveUSA).

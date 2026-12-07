@@ -204,11 +204,11 @@
   //           "algunos" = la cobra solo a algunos autos (los de mayor valor);
   //           "no" = no cobra tenencia, solo el pago anual de placas (refrendo, control vehicular o revalidación);
   //           "revisar" = no lo revisamos a fondo para 2026.
-  // Solo 27 estados tienen dato propio (TENENCIA_2026, abajo), revisado el 20 oct 2026 (Veracruz y Puebla, el
+  // Solo 30 estados tienen dato propio (TENENCIA_2026, abajo), revisado el 20 oct 2026 (Veracruz y Puebla, el
   // 18 nov 2026; Nuevo León, Chiapas y Michoacán, el 20 nov 2026; Oaxaca, Chihuahua y Guerrero, el 23 nov 2026;
   // Baja California, Tamaulipas y Coahuila, el 25 nov 2026; Hidalgo, Sinaloa y Sonora, el 27 nov 2026; San Luis Potosí,
   // Tabasco y Yucatán, el 30 nov 2026; Querétaro, Morelos y Quintana Roo, el 2 dic 2026; Durango, Zacatecas y
-  // Aguascalientes, el 4 dic 2026) con al menos 2 fuentes.
+  // Aguascalientes, el 4 dic 2026; Nayarit, Tlaxcala y Campeche, el 7 dic 2026) con al menos 2 fuentes.
   // corto: título propio del resultado cuando el de su categoría no le queda (Guerrero cobra tenencia sin subsidio).
   // Ninguno se pudo cotejar abriendo el portal oficial (403 desde nuestra red): queda pendiente.
   // portal: "pago" = página oficial de pago o consulta de adeudo vehicular; "finanzas" = secretaría de finanzas
@@ -222,7 +222,8 @@
     { clave: "bc", nombre: "Baja California", tenencia: "algunos", portal: "pago", url: "https://refrendo.bajacalifornia.gob.mx/",
       textoPortal: "Portal oficial del refrendo de Baja California: desde 2026 el refrendo se paga solo en línea, en la Ventanilla BC." },
     { clave: "bcs", nombre: "Baja California Sur", tenencia: "revisar", portal: "finanzas", url: "https://finanzas.bcs.gob.mx/" },
-    { clave: "camp", nombre: "Campeche", tenencia: "revisar", portal: "finanzas", url: "https://seafi.campeche.gob.mx/" },
+    { clave: "camp", nombre: "Campeche", tenencia: "no", portal: "finanzas", url: "https://seafi.campeche.gob.mx/",
+      textoPortal: "Secretaría de Administración y Finanzas (SEAFI) de Campeche: entra a Pago Vehicular para pagar en línea, o a Presupuesto Vehicular para ver cuánto debes." },
     { clave: "chis", nombre: "Chiapas", tenencia: "no", portal: "pago", url: "https://soluciones.finanzaschiapas.gob.mx/liquidacion_vehicular/default.aspx" },
     { clave: "chih", nombre: "Chihuahua", tenencia: "no", portal: "pago", url: "https://ipagos.chihuahua.gob.mx/" },
     { clave: "cdmx", nombre: "Ciudad de México", tenencia: "si", portal: "finanzas", url: "https://www.finanzas.cdmx.gob.mx/servicios/servicios-de-control-vehicular",
@@ -243,7 +244,8 @@
     { clave: "mich", nombre: "Michoacán", tenencia: "no", portal: "pago", url: "https://refrendodigital.michoacan.gob.mx/" },
     { clave: "mor", nombre: "Morelos", tenencia: "si", portal: "pago", url: "https://digital.morelos.gob.mx/tramitesdigitales/refrendo-anual",
       textoPortal: "Refrendo anual vehicular en Morelos Digital, del Gobierno de Morelos: entras con tu cuenta Llave MX y escribes los datos de tu vehículo." },
-    { clave: "nay", nombre: "Nayarit", tenencia: "revisar", portal: "finanzas", url: "https://hacienda.minayarit.gob.mx/tramites" },
+    { clave: "nay", nombre: "Nayarit", tenencia: "no", portal: "pago", url: "https://hacienda.minayarit.gob.mx/pagos/consulta-de-adeudos/vehiculo-4",
+      textoPortal: "Ventanilla Única de la Secretaría de Administración y Finanzas de Nayarit: elige Refrendo Vehicular (o Refrendo Motocicletas) y escribe tu placa para ver cuánto debes." },
     { clave: "nl", nombre: "Nuevo León", tenencia: "no", portal: "pago", url: "https://www.nl.gob.mx/refrendo",
       textoPortal: "Página oficial del refrendo de Nuevo León; el estado de cuenta con tu placa está en el portal del Instituto de Control Vehicular (ICV)." },
     { clave: "oax", nombre: "Oaxaca", tenencia: "si", portal: "pago", url: "https://siox.finanzasoaxaca.gob.mx/pagoTenencia",
@@ -263,7 +265,8 @@
       textoPortal: "Llave Tabasco, portal del canje de placas de la Secretaría de Administración y Finanzas: escribe tu placa y los últimos seis dígitos de tu número de serie." },
     { clave: "tamps", nombre: "Tamaulipas", tenencia: "no", portal: "pago", url: "https://finanzas.tamaulipas.gob.mx/pago-de-contribuciones/control-vehicular/iniciar-tramite.php",
       textoPortal: "Pago de derechos de control vehicular de la Secretaría de Finanzas de Tamaulipas: escribe tu placa y tu número de serie para ver cuánto debes." },
-    { clave: "tlax", nombre: "Tlaxcala", tenencia: "revisar", portal: "estatal", url: "https://www.tlaxcala.gob.mx/" },
+    { clave: "tlax", nombre: "Tlaxcala", tenencia: "algunos", portal: "pago", url: "https://tlaxcallan.sefintlax.gob.mx/",
+      textoPortal: "Oficina Virtual Tlaxcallan de la Secretaría de Finanzas de Tlaxcala: en Refrendo y Tenencia escribe tu NIV y tu placa para ver cuánto debes." },
     { clave: "ver", nombre: "Veracruz", tenencia: "si", portal: "pago", url: "https://www.ovh.gob.mx/",
       textoPortal: "Oficina Virtual de Hacienda (OVH) de Veracruz: escribe tu placa para ver cuánto debes." },
     { clave: "yuc", nombre: "Yucatán", tenencia: "no", portal: "pago", url: "https://regularizacion.yucatan.gob.mx/",
@@ -461,6 +464,26 @@
       detalle: "Aguascalientes no cobra tenencia desde 2016. Lo que pagas cada año es el control vehicular: $960 en 2026, con 10% de descuento si pagas de enero a marzo.",
       fuente: "Todo Sobre Autos (2026) y Rastreator (23 de marzo de 2026); control vehicular 2026: Metropolitano Aguascalientes, Tus Buenas Noticias y La Pluma Centro Norte."
     },
+    // Nayarit no cobra tenencia: el capítulo del impuesto estatal en la Ley de Hacienda (arts. 31 a 54) está "DEROGADO, P.O. 12 DE
+    // NOVIEMBRE DE 2016" (Ley de Hacienda del Estado de Nayarit, abierta en congresonayarit.gob.mx el 7 dic 2026; Cartrade; Todo Sobre
+    // Autos y tenenciavehicular.com.mx, 2026). calcu.mx dice que hay tenencia con subsidio hasta $400,000: no coincide con la ley.
+    nay: {
+      detalle: "Nayarit no cobra tenencia: el impuesto se derogó en 2016. En 2026 tocó el reemplacamiento (canje total de placas), que incluye las placas, la tarjeta de circulación, el engomado y la verificación, con 15% de descuento hasta el 31 de diciembre de 2026.",
+      fuente: "Ley de Hacienda del Estado de Nayarit (capítulo de tenencia derogado el 12 de noviembre de 2016), Todo Sobre Autos y tenenciavehicular.com.mx; reemplacamiento: adn40 (6 de abril y 24 de junio de 2026), Meganoticias (14 de octubre de 2026) y Tribuna de la Bahía (24 de noviembre de 2026)."
+    },
+    // Tlaxcala tiene tenencia, pero con tasa de 0% para vehículos con valor total de hasta $550,000 y exención para híbridos y eléctricos
+    // en 2026 (Ley de Ingresos del Estado de Tlaxcala 2026, arts. 27 y 28, abierta en congresodetlaxcala.gob.mx el 7 dic 2026; Todo Sobre
+    // Autos, 2026, que dice que el valor es sin IVA). Rastreator y calcu.mx dan un tope de $175,000, que no coincide con la ley.
+    tlax: {
+      detalle: "Tlaxcala cobra tenencia solo a los vehículos de más de $550,000: hasta ese valor la tasa es de 0% en 2026, y los híbridos y eléctricos están exentos. Arriba de $550,000 se paga sobre la diferencia. Lo que pagan todos cada año es el refrendo: $452 en enero y $469 desde febrero.",
+      fuente: "Ley de Ingresos del Estado de Tlaxcala 2026 (artículos 27 y 28) y Todo Sobre Autos (2026); refrendo: agencia de noticias del Gobierno de Tlaxcala (8 de enero de 2026), adn40 (26 de febrero de 2026), Escenario Tlaxcala y Rastreator."
+    },
+    // Campeche no cobra tenencia desde el 1 de enero de 2016 (Todo Sobre Autos, con el Decreto 4 de la LXII Legislatura;
+    // tenenciavehicular.com.mx; calcu.mx). En 2026 tocó el canje de placas, que sustituye al refrendo (Todo Sobre Autos; Por Esto).
+    camp: {
+      detalle: "Campeche no cobra tenencia desde 2016. En 2026 no hubo refrendo: tocó el canje de placas, que se pagó del 1 de enero al 31 de marzo ($1,530 en enero y $1,584 desde febrero para autos).",
+      fuente: "Todo Sobre Autos (Ley de Hacienda de Campeche, 2026), tenenciavehicular.com.mx y calcu.mx; canje de placas: Por Esto (5 de enero y 1 de mayo de 2026), Todo Sobre Autos y La Jornada Maya (18 de abril de 2026)."
+    },
     mich: {
       detalle: "Michoacán no cobra tenencia en 2026. Lo que pagas cada año es el refrendo de tus placas, con 10% de descuento si pagas en enero.",
       fuente: "Todo Sobre Autos (2026), Récord (enero de 2026) y TramitaSeguro (2026); refrendo 2026: Tus Buenas Noticias y adn40."
@@ -511,13 +534,15 @@
   // Revisado el 16 de noviembre de 2026 (Veracruz, Puebla y Guanajuato, el 18 de noviembre; Nuevo León, Chiapas y
   // Michoacán, el 20 de noviembre; Oaxaca, Chihuahua y Guerrero, el 23 de noviembre; Baja California, Tamaulipas y Coahuila,
   // el 25 de noviembre; Hidalgo, Sinaloa y Sonora, el 27 de noviembre; San Luis Potosí, Tabasco y Yucatán, el 30 de noviembre;
-  // Querétaro, Morelos y Quintana Roo, el 2 de diciembre; Durango, Zacatecas y Aguascalientes, el 4 de diciembre).
+  // Querétaro, Morelos y Quintana Roo, el 2 de diciembre; Durango, Zacatecas y Aguascalientes, el 4 de diciembre; Nayarit,
+  // Tlaxcala y Campeche, el 7 de diciembre).
   // Casi ningún portal oficial dio las cifras (403 desde nuestra red, o se abrió sin montos): cada cifra se confirmó con al
   // menos 2 fuentes secundarias y queda pendiente de cotejar en el portal del estado. Las excepciones: el Portal Tributario de
   // Hidalgo (27 nov 2026), el comunicado de la Secretaría de Finanzas de San Luis Potosí y los decretos 146/2025 y 210/2026
   // de la AAFY de Yucatán (abiertos el 30 nov 2026), los términos del Programa Apoyo Tenencia 2026 de Querétaro (2 dic 2026),
   // la Ley de Ingresos 2026 y la Ley de Hacienda de Durango, el comunicado de febrero de la Secretaría de Finanzas de Zacatecas y
-  // el portal de pago de Aguascalientes (4 dic 2026).
+  // el portal de pago de Aguascalientes (4 dic 2026), la Ley de Hacienda de Nayarit, la Ley de Ingresos 2026 de Tlaxcala y la página
+  // de la SEAFI de Campeche (7 dic 2026).
   // refrendo: lo que cuesta el pago anual de placas y tarjeta (null = no encontramos el monto).
   // tope: valor del vehículo con IVA hasta el que aplica el subsidio de 100% a la tenencia (null = no hay tenencia).
   // plazo: último día para pagar a tiempo (con subsidio o sin recargos). placas: año de las placas que da el
@@ -982,6 +1007,54 @@
       // Todo Sobre Autos). Después, multa de 80% a 90% del derecho según Todo Sobre Autos (una sola fuente).
       plazo: "2026-03-31",
       tope: null, placas: null, extras: [], descuentoEnLinea: null
+    },
+    nay: {
+      slug: "nayarit", corto: "Nayarit", cobraTenencia: false,
+      // Reemplacamiento 2026 (canje total de placas; incluye placas, tarjeta de circulación, engomado y verificación; sustituye al
+      // refrendo). Con 15% de descuento: $2,408 autos y $1,571 motos y remolques (adn40, 6 abr y 24 jun 2026; Meganoticias, 14 oct 2026,
+      // autos; Todo Sobre Autos; tenenciavehicular.com.mx). Sin descuento: $2,830 autos y $1,845 motos según Todo Sobre Autos; Uno TV (14
+      // ene 2026) y adn40 (24 jun 2026) dicen "alrededor de $2,800"; Meganoticias (14 oct 2026) da $2,959 para autos. No coinciden:
+      // precio sin descuento estimado; motos sin descuento, una sola fuente.
+      refrendo: { auto: 2830, moto: 1845 }, refrendoEstimado: true, canje: true,
+      preciosPorMomento: { auto: { aTiempo: 2408 }, moto: { aTiempo: 1571 } },
+      // Descuento de 15% del 1 de enero al 31 de marzo (Diario de Nayarit, 9 ene 2026; Uno TV), ampliado al 30 de junio (adn40, 6 abr
+      // 2026; Tribuna de la Bahía; Periódico Avance) y después al jueves 31 de diciembre de 2026, con 100% de recargos y 50% de la multa
+      // del canje de 2022 (Tribuna de la Bahía, 24 nov 2026, con la Secretaría de Administración y Finanzas; Meganoticias, 14 oct 2026;
+      // El Heraldo de México, 25 nov 2026). Desde enero de 2027, multas (Meganoticias habla de $2,346: una sola fuente).
+      plazo: "2026-12-31",
+      tope: null, placas: null, extras: [], descuentoEnLinea: null
+    },
+    tlax: {
+      slug: "tlaxcala", corto: "Tlaxcala", cobraTenencia: true,
+      // Refrendo 2026: 4 UMA autos y 1 UMA motos (Código Financiero, art. 153, según Todo Sobre Autos). En enero, con la UMA de 2025:
+      // $452 autos (agencia de noticias del Gobierno de Tlaxcala, 8 ene 2026: "se mantiene en 452 pesos"; adn40, 26 feb 2026; Escenario
+      // Tlaxcala, 12 ene 2026: $452.56; tenenciavehicular.com.mx) y $113 motos (Escenario Tlaxcala: $113.14; calcu.mx). Desde febrero,
+      // con la UMA de 2026: $469 y $117 (Todo Sobre Autos; Rastreator, $469.24 y $113.10).
+      refrendo: { auto: 469, moto: 117 },
+      preciosPorMomento: { auto: { enero: 452 }, moto: { enero: 113 } },
+      // Tenencia con tasa de 0% hasta $550,000 de valor total (Ley de Ingresos 2026, art. 27; sin IVA según Todo Sobre Autos). Arriba, se
+      // paga sobre la diferencia; el monto lo da el portal. Solo cuenta el valor (la ley no pide pagar a tiempo para la tasa de 0%).
+      tope: { auto: 550000, moto: 550000 }, topeSinIva: true, soloPorValor: true,
+      // Plazo disputado: los tres primeros meses, martes 31 de marzo de 2026 (Todo Sobre Autos; Rastreator), o el 31 de mayo (Escenario
+      // Tlaxcala; tenenciavehicular.com.mx; calcu.mx). Usamos el 31 de marzo (estimado). Adeudos: hasta el 30 de abril se podían pagar solo
+      // los dos últimos años, sin multas ni recargos (Ley de Ingresos 2026, arts. 26 y 33). Después, sanción de 6 UMA por año en autos y
+      // 2 UMA en motos según Todo Sobre Autos (una sola fuente).
+      plazo: "2026-03-31", plazoEstimado: true,
+      placas: null, extras: [], descuentoEnLinea: null
+    },
+    camp: {
+      slug: "campeche", corto: "Campeche", cobraTenencia: false,
+      // Canje de placas 2026 (sustituye al refrendo; placas y tarjeta de circulación): 13.5 UMA autos y 4.5 UMA motos. En enero, con la
+      // UMA de 2025: $1,530 y $510 (Por Esto, 5 ene 2026, con la SEAFI; Todo Sobre Autos). Desde el 1 de febrero, con la UMA de 2026:
+      // $1,584 y $528 (Todo Sobre Autos; tenenciavehicular.com.mx, $1,583.63 y $527.84; Por Esto, 1 may 2026: "de $1,500 a $1,600").
+      refrendo: { auto: 1584, moto: 528 }, canje: true,
+      preciosPorMomento: { auto: { enero: 1530 }, moto: { enero: 510 } },
+      // Plazo: martes 31 de marzo de 2026 (Todo Sobre Autos; tenenciavehicular.com.mx; Por Esto, 1 may 2026; La Jornada Maya, 18 abr
+      // 2026). Prórroga solo de las multas de tránsito: al 15 de abril y luego al 30 de abril (La Denuncia, 16 abr 2026, con la
+      // Secretaría de Protección y Seguridad Ciudadana; La Jornada Maya, 18 abr 2026); los recargos sí corren desde abril. Multa por
+      // circular sin placas vigentes: 10 a 40 UMA, de $1,173 a $4,692 (Todo Sobre Autos; Por Esto, 1 may 2026: unos $1,173).
+      plazo: "2026-03-31", sinMultaHasta: "2026-04-30",
+      tope: null, placas: null, extras: [], descuentoEnLinea: null
     }
   };
   // Meses en los que una tarifa por modelo puede traer su propio precio de pronto pago (Nuevo León, Chihuahua).
@@ -1037,6 +1110,8 @@
   // En Durango (preciosPorMomento) momento puede ser "enero", "febrero", "marzo" o "abril"; el subsidio a la tenencia solo se pierde
   // por adeudos (subsidioSinPlazo). En Zacatecas (tarifas por modelo) momento puede ser "enero" (hasta el 15 de febrero) o "febrero".
   // En Aguascalientes momento puede ser "aTiempo" (de enero a marzo, en ventanilla) o "enLinea" (con tarjeta de débito).
+  // En Nayarit "aTiempo" es con el 15% de descuento (hasta el 31 de diciembre de 2026). En Tlaxcala y Campeche momento puede ser
+  // "enero" (precio con la UMA de 2025); en Tlaxcala la tenencia solo depende del valor (tasa de 0% hasta el tope).
   function pagoTenencia2026(clave, { tipo = "auto", valor, alCorriente = true, momento = "aTiempo", anioPlacas, aniosAtrasados = 0, verificado = true, modelo, montoTenencia, altoValor = false, reemplacar } = {}) {
     const p = paginaTenencia(clave);
     if (!p) return null;

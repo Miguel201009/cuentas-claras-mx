@@ -203,12 +203,13 @@
   // tenencia: "si" = cobra tenencia estatal, con un subsidio que la deja en $0 a muchos autos;
   //           "algunos" = la cobra solo a algunos autos (los de mayor valor);
   //           "no" = no cobra tenencia, solo el pago anual de placas (refrendo, control vehicular o revalidación);
-  //           "revisar" = no lo revisamos a fondo para 2026.
-  // Solo 30 estados tienen dato propio (TENENCIA_2026, abajo), revisado el 20 oct 2026 (Veracruz y Puebla, el
+  //           "revisar" = no lo revisamos a fondo para 2026 (desde el 9 dic 2026 ningún estado está en "revisar").
+  // Los 32 estados tienen dato propio (TENENCIA_2026, abajo), revisado el 20 oct 2026 (Veracruz y Puebla, el
   // 18 nov 2026; Nuevo León, Chiapas y Michoacán, el 20 nov 2026; Oaxaca, Chihuahua y Guerrero, el 23 nov 2026;
   // Baja California, Tamaulipas y Coahuila, el 25 nov 2026; Hidalgo, Sinaloa y Sonora, el 27 nov 2026; San Luis Potosí,
   // Tabasco y Yucatán, el 30 nov 2026; Querétaro, Morelos y Quintana Roo, el 2 dic 2026; Durango, Zacatecas y
-  // Aguascalientes, el 4 dic 2026; Nayarit, Tlaxcala y Campeche, el 7 dic 2026) con al menos 2 fuentes.
+  // Aguascalientes, el 4 dic 2026; Nayarit, Tlaxcala y Campeche, el 7 dic 2026; Baja California Sur y Colima, el 9 dic 2026) con
+  // al menos 2 fuentes.
   // corto: título propio del resultado cuando el de su categoría no le queda (Guerrero cobra tenencia sin subsidio).
   // Ninguno se pudo cotejar abriendo el portal oficial (403 desde nuestra red): queda pendiente.
   // portal: "pago" = página oficial de pago o consulta de adeudo vehicular; "finanzas" = secretaría de finanzas
@@ -221,7 +222,8 @@
       textoPortal: "Portal de pago de control vehicular de la Secretaría de Finanzas de Aguascalientes (SEFI): escribe tu placa para ver si debes algo y pagar en línea." },
     { clave: "bc", nombre: "Baja California", tenencia: "algunos", portal: "pago", url: "https://refrendo.bajacalifornia.gob.mx/",
       textoPortal: "Portal oficial del refrendo de Baja California: desde 2026 el refrendo se paga solo en línea, en la Ventanilla BC." },
-    { clave: "bcs", nombre: "Baja California Sur", tenencia: "revisar", portal: "finanzas", url: "https://finanzas.bcs.gob.mx/" },
+    { clave: "bcs", nombre: "Baja California Sur", tenencia: "no", portal: "finanzas", url: "https://finanzas.bcs.gob.mx/",
+      textoPortal: "Secretaría de Finanzas y Administración de Baja California Sur: busca el pago de derechos vehiculares (revalidación o revista) y escribe tu placa para ver cuánto debes." },
     { clave: "camp", nombre: "Campeche", tenencia: "no", portal: "finanzas", url: "https://seafi.campeche.gob.mx/",
       textoPortal: "Secretaría de Administración y Finanzas (SEAFI) de Campeche: entra a Pago Vehicular para pagar en línea, o a Presupuesto Vehicular para ver cuánto debes." },
     { clave: "chis", nombre: "Chiapas", tenencia: "no", portal: "pago", url: "https://soluciones.finanzaschiapas.gob.mx/liquidacion_vehicular/default.aspx" },
@@ -230,7 +232,8 @@
       textoPortal: "Secretaría de Administración y Finanzas de la Ciudad de México: busca “tenencia” o “refrendo”." },
     { clave: "coah", nombre: "Coahuila", tenencia: "no", portal: "pago", url: "https://www.pagafacil.gob.mx/",
       textoPortal: "PagaFácil, portal de pagos del Gobierno de Coahuila: entra a Control Vehicular y escribe tu placa para ver cuánto debes." },
-    { clave: "col", nombre: "Colima", tenencia: "revisar", portal: "pago", url: "https://www.col.gob.mx/finanzas/contenido/MTAyNjg=" },
+    { clave: "col", nombre: "Colima", tenencia: "si", portal: "pago", url: "https://www.col.gob.mx/finanzas/contenido/MTAyNjg=",
+      textoPortal: "Pago de tenencia y calcomanía vehicular del Gobierno de Colima: escribe tu placa y los últimos 4 dígitos del número de serie para ver cuánto debes y pagar en línea." },
     { clave: "dgo", nombre: "Durango", tenencia: "si", portal: "pago", url: "https://www.pagos.durango.gob.mx/",
       textoPortal: "Portal de pagos del Gobierno de Durango: entra a Vehicular, Refrendo, y escribe los datos de tu vehículo para ver cuánto pagas." },
     { clave: "gto", nombre: "Guanajuato", tenencia: "algunos", portal: "pago", url: "https://refrendo.guanajuato.gob.mx/" },
@@ -484,6 +487,20 @@
       detalle: "Campeche no cobra tenencia desde 2016. En 2026 no hubo refrendo: tocó el canje de placas, que se pagó del 1 de enero al 31 de marzo ($1,530 en enero y $1,584 desde febrero para autos).",
       fuente: "Todo Sobre Autos (Ley de Hacienda de Campeche, 2026), tenenciavehicular.com.mx y calcu.mx; canje de placas: Por Esto (5 de enero y 1 de mayo de 2026), Todo Sobre Autos y La Jornada Maya (18 de abril de 2026)."
     },
+    // Baja California Sur no cobra tenencia estatal: Posta (9 ene 2026) dice que no rige desde 2015, Récord (ene 2026) la pone entre
+    // los estados que la quitaron en 2012 y Tramitaseguro (nov 2025) dice que no se cobra. Coinciden en que no se cobra; el año, no.
+    // Lo que se paga es la revalidación (o "revista") vehicular: Ley de Derechos y Productos de BCS, art. 27, fr. I, numeral 8.
+    bcs: {
+      detalle: "Baja California Sur no cobra tenencia estatal. Lo que pagas cada año es la revalidación vehicular (también le dicen revista), en los primeros cuatro meses del año: en 2025 fue de $581 para autos y en 2026 estimamos unos $603.",
+      fuente: "Posta (9 de enero de 2026), Récord (enero de 2026) y Tramitaseguro (2025); revalidación: Ley de Derechos y Productos de Baja California Sur (art. 27) y tarifas de derechos estatales 2025 de la Secretaría de Finanzas y Administración."
+    },
+    // Colima sí tiene tenencia (Ley de Hacienda, arts. 41 V a 41 Z BIS 15), con subsidio de 100% a quien no tiene adeudos de 2025 y
+    // anteriores y paga en los primeros tres meses (Ley de Ingresos 2026, art. 11, fr. II, según Todo Sobre Autos; Ahorra Seguros, 23 jun
+    // 2026). Kavak (ago 2026) dice que el subsidio es solo para autos de hasta $300,000: no coincide con las otras dos fuentes.
+    col: {
+      detalle: "Colima sí cobra tenencia, pero en 2026 la subsidió al 100% a quien no tenía adeudos de años anteriores y pagó la calcomanía fiscal vehicular a más tardar el 31 de marzo. Los autos comprados en 2026 tenían el subsidio si se registraban dentro de los 60 días siguientes a la compra. Si se te pasó la fecha, revisa en el portal cuánto debes.",
+      fuente: "Todo Sobre Autos (Ley de Hacienda y Ley de Ingresos 2026 de Colima) y Ahorra Seguros (23 de junio de 2026); calcomanía: Uno TV (7 de enero de 2026), Todo Sobre Autos y Ahorra Seguros."
+    },
     mich: {
       detalle: "Michoacán no cobra tenencia en 2026. Lo que pagas cada año es el refrendo de tus placas, con 10% de descuento si pagas en enero.",
       fuente: "Todo Sobre Autos (2026), Récord (enero de 2026) y TramitaSeguro (2026); refrendo 2026: Tus Buenas Noticias y adn40."
@@ -535,14 +552,15 @@
   // Michoacán, el 20 de noviembre; Oaxaca, Chihuahua y Guerrero, el 23 de noviembre; Baja California, Tamaulipas y Coahuila,
   // el 25 de noviembre; Hidalgo, Sinaloa y Sonora, el 27 de noviembre; San Luis Potosí, Tabasco y Yucatán, el 30 de noviembre;
   // Querétaro, Morelos y Quintana Roo, el 2 de diciembre; Durango, Zacatecas y Aguascalientes, el 4 de diciembre; Nayarit,
-  // Tlaxcala y Campeche, el 7 de diciembre).
+  // Tlaxcala y Campeche, el 7 de diciembre; Baja California Sur y Colima, el 9 de diciembre). Con eso están los 32 estados.
   // Casi ningún portal oficial dio las cifras (403 desde nuestra red, o se abrió sin montos): cada cifra se confirmó con al
   // menos 2 fuentes secundarias y queda pendiente de cotejar en el portal del estado. Las excepciones: el Portal Tributario de
   // Hidalgo (27 nov 2026), el comunicado de la Secretaría de Finanzas de San Luis Potosí y los decretos 146/2025 y 210/2026
   // de la AAFY de Yucatán (abiertos el 30 nov 2026), los términos del Programa Apoyo Tenencia 2026 de Querétaro (2 dic 2026),
   // la Ley de Ingresos 2026 y la Ley de Hacienda de Durango, el comunicado de febrero de la Secretaría de Finanzas de Zacatecas y
   // el portal de pago de Aguascalientes (4 dic 2026), la Ley de Hacienda de Nayarit, la Ley de Ingresos 2026 de Tlaxcala y la página
-  // de la SEAFI de Campeche (7 dic 2026).
+  // de la SEAFI de Campeche (7 dic 2026), y las tarifas de derechos 2025 y la Ley de Derechos y Productos de Baja California Sur y la página
+  // de pago de Colima (9 dic 2026).
   // refrendo: lo que cuesta el pago anual de placas y tarjeta (null = no encontramos el monto).
   // tope: valor del vehículo con IVA hasta el que aplica el subsidio de 100% a la tenencia (null = no hay tenencia).
   // plazo: último día para pagar a tiempo (con subsidio o sin recargos). placas: año de las placas que da el
@@ -1055,6 +1073,37 @@
       // circular sin placas vigentes: 10 a 40 UMA, de $1,173 a $4,692 (Todo Sobre Autos; Por Esto, 1 may 2026: unos $1,173).
       plazo: "2026-03-31", sinMultaHasta: "2026-04-30",
       tope: null, placas: null, extras: [], descuentoEnLinea: null
+    },
+    bcs: {
+      slug: "baja-california-sur", corto: "BCS", cobraTenencia: false,
+      // Revalidación (revista) vehicular: Ley de Derechos y Productos, art. 27, fr. I, numeral 8 (base de $375 autos, $469 camiones y
+      // camionetas, $282 motos), que se actualiza cada 1 de enero con el INPC (art. 1). Tarifas de derechos estatales 2025 de la
+      // Secretaría de Finanzas y Administración (factor 1.0454): $581 autos, $724 camiones, camionetas y pick-up, y $436 motos. No
+      // encontramos la tarifa oficial de 2026: la estimamos con la inflación de noviembre de 2025 (3.8%): $603, $752 y $453 (estimado).
+      // La prensa no coincide: Uno TV (7 ene 2026) da $556, $693 y $417 (las cifras de 2024: $581 / 1.0454 = $556) y Posta (7 y 8 ene
+      // 2026) da $695, $832 y $555.90.
+      refrendo: { auto: 603, moto: 453, camioneta: 752 }, refrendoEstimado: true,
+      refrendo2025: { auto: 581, moto: 436, camioneta: 724 },
+      // Se paga en los primeros cuatro meses del año (art. 27 de la Ley de Derechos y Productos; las tarifas 2025; Ecoportal, "de enero
+      // hasta abril"): jueves 30 de abril de 2026. Tramitaseguro (nov 2025) habla de 10%, 5% y 5% de descuento de enero a marzo y 50% a
+      // jubilados y adultos mayores con INAPAM: una sola fuente, no lo sumamos al cálculo.
+      plazo: "2026-04-30",
+      tope: null, placas: null, extras: [], descuentoEnLinea: null
+    },
+    col: {
+      slug: "colima", corto: "Colima", cobraTenencia: true,
+      // Calcomanía fiscal vehicular (holograma, el refrendo de Colima): 12 UMA, igual para autos y motos (Ley de Hacienda, art. 53, fr.
+      // IV). Desde febrero, con la UMA de 2026: $1,408 (Todo Sobre Autos, $1,407.72; Ahorra Seguros, 23 jun 2026, $1,407.72). En enero,
+      // con la UMA de 2025: $1,358 (Uno TV, 7 ene 2026, "1 mil 358"; Todo Sobre Autos, $1,357.68).
+      refrendo: { auto: 1408, moto: 1408 },
+      preciosPorMomento: { auto: { enero: 1358 }, moto: { enero: 1358 } },
+      // Subsidio de 100% a la tenencia sin tope de valor para quien no tiene adeudos y paga en los primeros tres meses (Todo Sobre Autos,
+      // Ley de Ingresos 2026, art. 11, fr. II; Ahorra Seguros). Kavak da un tope de $300,000 que no coincide: no lo usamos.
+      // Plazo: martes 31 de marzo de 2026 (Ley de Hacienda, art. 53, fr. IV, según Todo Sobre Autos; Ahorra Seguros: "de enero a marzo").
+      // 50% de la calcomanía ($704) a jubilados, pensionados, personas con discapacidad y adultas mayores en un vehículo particular
+      // (Todo Sobre Autos, arts. 53 y 55 B; la Ley de Ingresos 2026, publicada el 18 dic 2025, trae el renglón de ese descuento).
+      plazo: "2026-03-31",
+      tope: null, placas: null, extras: [], descuentoEnLinea: null
     }
   };
   // Meses en los que una tarifa por modelo puede traer su propio precio de pronto pago (Nuevo León, Chihuahua).
@@ -1112,6 +1161,7 @@
   // En Aguascalientes momento puede ser "aTiempo" (de enero a marzo, en ventanilla) o "enLinea" (con tarjeta de débito).
   // En Nayarit "aTiempo" es con el 15% de descuento (hasta el 31 de diciembre de 2026). En Tlaxcala y Campeche momento puede ser
   // "enero" (precio con la UMA de 2025); en Tlaxcala la tenencia solo depende del valor (tasa de 0% hasta el tope).
+  // En Baja California Sur tipo también puede ser "camioneta" (camiones, camionetas y pick-up). En Colima momento puede ser "enero".
   function pagoTenencia2026(clave, { tipo = "auto", valor, alCorriente = true, momento = "aTiempo", anioPlacas, aniosAtrasados = 0, verificado = true, modelo, montoTenencia, altoValor = false, reemplacar } = {}) {
     const p = paginaTenencia(clave);
     if (!p) return null;

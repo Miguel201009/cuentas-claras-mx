@@ -42,8 +42,9 @@ for (const p of ["trabajo/sueldo-neto/", "trabajo/prima-de-antiguedad/", "trabaj
   "auto/tenencia/san-luis-potosi/", "auto/tenencia/tabasco/", "auto/tenencia/yucatan/",
   "auto/tenencia/queretaro/", "auto/tenencia/morelos/", "auto/tenencia/quintana-roo/",
   "auto/tenencia/durango/", "auto/tenencia/zacatecas/", "auto/tenencia/aguascalientes/",
-  "auto/tenencia/nayarit/", "auto/tenencia/tlaxcala/", "auto/tenencia/campeche/"]) assert.ok(todas.includes(p), `falta ${p}`);
-assert.strictEqual(herramientas.length, 103, "103 calculadoras y guías");
+  "auto/tenencia/nayarit/", "auto/tenencia/tlaxcala/", "auto/tenencia/campeche/",
+  "auto/tenencia/baja-california-sur/", "auto/tenencia/colima/", "tramites/licencia/", "tramites/licencia/estado-de-mexico/"]) assert.ok(todas.includes(p), `falta ${p}`);
+assert.strictEqual(herramientas.length, 107, "107 calculadoras y guías");
 
 // ---------- Reglas para cada página ----------
 const titulos = new Map();
@@ -364,7 +365,18 @@ const casos = {
   "tenencia tlaxcala": "auto/tenencia/tlaxcala/",
   "canje de placas campeche": "auto/tenencia/campeche/",
   "placas ciudad del carmen": "auto/tenencia/campeche/",
-  "tenencia campeche": "auto/tenencia/campeche/"
+  "tenencia campeche": "auto/tenencia/campeche/",
+  "revista vehicular bcs": "auto/tenencia/baja-california-sur/",
+  "revalidación baja california sur": "auto/tenencia/baja-california-sur/",
+  "placas la paz": "auto/tenencia/baja-california-sur/",
+  "tenencia colima": "auto/tenencia/colima/",
+  "calcomanía colima": "auto/tenencia/colima/",
+  "placas manzanillo": "auto/tenencia/colima/",
+  "licencia de conducir edomex": "tramites/licencia/estado-de-mexico/",
+  "licencia estado de méxico": "tramites/licencia/estado-de-mexico/",
+  "licencia chofer edomex": "tramites/licencia/estado-de-mexico/",
+  "costo licencia por estado": "tramites/licencia/",
+  "licencia de manejo": "tramites/licencia-de-manejo/"
 };
 for (const [q, esperado] of Object.entries(casos)) assert.ok(hrefs(q).includes(esperado), `buscar "${q}" debe dar ${esperado}: ${hrefs(q)}`);
 assert.ok(!hrefs("ine").some(h => h.startsWith("dinero/")), "ine no muestra la sección dinero");
@@ -453,6 +465,13 @@ assert.strictEqual(hrefs("reemplacamiento nayarit")[0], "auto/tenencia/nayarit/"
 assert.strictEqual(hrefs("refrendo tlaxcala")[0], "auto/tenencia/tlaxcala/");
 assert.strictEqual(hrefs("canje de placas campeche")[0], "auto/tenencia/campeche/");
 assert.strictEqual(hrefs("canje de placas tabasco")[0], "auto/tenencia/tabasco/", "Tabasco sigue primero con su canje");
+assert.strictEqual(hrefs("revista vehicular baja california sur")[0], "auto/tenencia/baja-california-sur/");
+assert.strictEqual(hrefs("tenencia colima")[0], "auto/tenencia/colima/");
+assert.strictEqual(hrefs("refrendo baja california")[0], "auto/tenencia/baja-california/", "Baja California sigue primero con su refrendo");
+// Por estado: licencia de manejo
+assert.strictEqual(hrefs("licencia de conducir edomex")[0], "tramites/licencia/estado-de-mexico/");
+assert.strictEqual(hrefs("licencia edomex")[0], "tramites/licencia/estado-de-mexico/");
+assert.ok(hrefs("licencia de manejo").includes("tramites/licencia-de-manejo/"), "la guía general sigue apareciendo");
 assert.ok(hrefs("placas sonora").includes("auto/tenencia/sonora/"), "Sonora sigue encontrando su página");
 assert.ok(hrefs("placas leon").includes("auto/tenencia/guanajuato/"), "León sigue llevando a Guanajuato");
 assert.ok(hrefs("tenencia").includes("auto/tenencia-y-refrendo/"), "tenencia sigue encontrando la guía general");

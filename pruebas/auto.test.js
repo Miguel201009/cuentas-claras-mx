@@ -267,7 +267,7 @@ prueba("datos de tenencia por estado", () => {
   // Guanajuato volvió a cobrar tenencia en 2025 a los autos de mayor valor.
   assert.strictEqual(A.tenenciaEstado("gto").tenencia, "algunos");
   assert.strictEqual(A.tenenciaEstado("gto").corto, "Solo a algunos autos");
-  assert.strictEqual(A.tenenciaEstado("col").tenencia, "revisar");
+  assert.strictEqual(A.tenenciaEstado("col").tenencia, "si");
   for (const c of ["ver", "pue"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "si", c);
   assert.ok(A.tenenciaEstado("ver").detalle.startsWith("Veracruz sí cobra tenencia en 2026"));
   assert.ok(A.tenenciaEstado("ver").detalle.includes("31 de marzo de 2026"));
@@ -279,7 +279,9 @@ prueba("datos de tenencia por estado", () => {
   assert.ok(A.tenenciaEstado("mex").detalle.includes("6 de abril de 2026"));
   assert.ok(A.tenenciaEstado("jal").detalle.startsWith("Jalisco no cobra tenencia en 2026"));
   assert.ok(A.tenenciaEstado("chih").detalle.startsWith("Chihuahua no cobra tenencia desde 2011"));
-  assert.ok(A.tenenciaEstado("col").detalle.startsWith("No revisamos a fondo si Colima cobra tenencia en 2026"));
+  assert.ok(A.tenenciaEstado("col").detalle.startsWith("Colima sí cobra tenencia"));
+  // Desde el 9 dic 2026 ya revisamos los 32 estados: ninguno queda en "revisar".
+  for (const e of A.ESTADOS) assert.notStrictEqual(e.tenencia, "revisar", e.nombre);
   assert.strictEqual(A.tenenciaEstado("xx"), null);
   assert.strictEqual(A.tenenciaEstado(""), null);
   // Orden por el nombre que se ve: "Estado de México" va en la E, entre Durango y Guanajuato.
@@ -309,7 +311,7 @@ prueba("cifras 2026 de Edomex, CDMX y Jalisco", () => {
   assert.strictEqual(jal.plazo, "2026-03-31");
   assert.strictEqual(new Date(2026, 2, 31).getDay(), 2, "31 de marzo de 2026 es martes (día hábil)");
   assert.strictEqual(new Date(2026, 3, 6).getDay(), 1, "6 de abril de 2026 es lunes");
-  assert.strictEqual(A.paginaTenencia("col"), null, "Colima todavía no tiene página");
+  assert.strictEqual(A.paginaTenencia("xx"), null, "una clave que no existe no tiene página");
   assert.strictEqual(new Date(2026, 3, 30).getDay(), 4, "30 de abril de 2026 es jueves");
   assert.strictEqual(new Date(2026, 3, 9).getDay(), 4, "9 de abril de 2026 es jueves");
   // Cada página por estado coincide con las cifras de auto.js.
@@ -729,8 +731,8 @@ prueba("cifras 2026 de San Luis Potosí, Tabasco y Yucatán", () => {
     assert.strictEqual(A.tenenciaEstado(c).tenencia, "no", c);
     assert.strictEqual(A.tenenciaEstado(c).corto, "No se cobra", c);
   }
-  // Los estados que siguen sin revisar no cambian.
-  for (const c of ["col", "bcs"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
+  // Ya no queda ningún estado sin revisar.
+  for (const e of A.ESTADOS) assert.notStrictEqual(e.tenencia, "revisar", e.nombre);
   // San Luis Potosí: sin tenencia; control vehicular $1,400 (antes $2,240), sin tarjeta de circulación; plazo 31 de marzo.
   assert.ok(A.tenenciaEstado("slp").detalle.startsWith("San Luis Potosí no cobra tenencia en 2026"));
   assert.ok(A.tenenciaEstado("slp").detalle.includes("$1,400"));
@@ -851,8 +853,8 @@ prueba("cifras 2026 de Querétaro, Morelos y Quintana Roo", () => {
     assert.strictEqual(A.tenenciaEstado(c).corto, "Sí, con subsidio", c);
     assert.ok(A.tenenciaEstado(c).textoPortal, c + ": texto del portal");
   }
-  // Los estados que siguen sin revisar no cambian.
-  for (const c of ["col", "bcs"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
+  // Ya no queda ningún estado sin revisar.
+  for (const e of A.ESTADOS) assert.notStrictEqual(e.tenencia, "revisar", e.nombre);
   // Querétaro: Apoyo Tenencia 2026 hasta $800,000 depreciado sin IVA (hasta 99%); refrendo $1,056 = 9 UMA; plazo 31 de marzo.
   assert.ok(A.tenenciaEstado("qro").detalle.startsWith("Querétaro sí cobra tenencia"));
   assert.ok(A.tenenciaEstado("qro").detalle.includes("$800,000"));
@@ -928,8 +930,8 @@ prueba("cifras 2026 de Durango, Zacatecas y Aguascalientes", () => {
     assert.ok(A.tenenciaEstado(c).fuente.length > 20, c + ": fuente");
     assert.ok(A.tenenciaEstado(c).textoPortal, c + ": texto del portal");
   }
-  // Los estados que siguen sin revisar no cambian.
-  for (const c of ["col", "bcs"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
+  // Ya no queda ningún estado sin revisar.
+  for (const e of A.ESTADOS) assert.notStrictEqual(e.tenencia, "revisar", e.nombre);
   // Durango: tenencia con subsidio de 100% al corriente; refrendo 16 UMA + 40% + 1 UMA de Cruz Roja = $2,745; motos 6 UMA + 40% + 1 UMA.
   assert.strictEqual(A.tenenciaEstado("dgo").tenencia, "si");
   assert.strictEqual(A.tenenciaEstado("dgo").corto, "Sí, con subsidio");
@@ -1032,9 +1034,9 @@ prueba("cifras 2026 de Nayarit, Tlaxcala y Campeche", () => {
     assert.ok(A.tenenciaEstado(c).textoPortal, c + ": texto del portal");
     assert.ok(A.tenenciaEstado(c).dominio.endsWith(".gob.mx"), c + ": portal oficial");
   }
-  // Los estados que siguen sin revisar no cambian.
-  for (const c of ["col", "bcs"]) assert.strictEqual(A.tenenciaEstado(c).tenencia, "revisar", c);
-  assert.strictEqual(A.paginaTenencia("bcs"), null, "Baja California Sur todavía no tiene página");
+  // Ya no queda ningún estado sin revisar.
+  for (const e of A.ESTADOS) assert.notStrictEqual(e.tenencia, "revisar", e.nombre);
+  assert.strictEqual(A.paginaTenencia("zz"), null, "una clave inventada no tiene página");
   // Nayarit: sin tenencia (derogada el 12 nov 2016); reemplacamiento $2,408 y $1,571 con 15% hasta el 31 dic 2026.
   assert.strictEqual(A.tenenciaEstado("nay").tenencia, "no");
   assert.ok(A.tenenciaEstado("nay").detalle.startsWith("Nayarit no cobra tenencia"));
@@ -1103,6 +1105,67 @@ prueba("Nayarit, Tlaxcala y Campeche: total a pagar", () => {
   }
 });
 
+prueba("cifras 2026 de Baja California Sur y Colima", () => {
+  const bcs = A.paginaTenencia("bcs"), col = A.paginaTenencia("col");
+  for (const c of ["bcs", "col"]) {
+    assert.ok(A.tenenciaEstado(c).fuente.length > 20, c + ": fuente");
+    assert.ok(A.tenenciaEstado(c).textoPortal, c + ": texto del portal");
+    assert.ok(A.tenenciaEstado(c).dominio.endsWith(".gob.mx"), c + ": portal oficial");
+  }
+  // Baja California Sur: sin tenencia; revalidación 2025 oficial $581, $724 y $436 (factor 1.0454); 2026 estimada con 3.8%.
+  assert.strictEqual(A.tenenciaEstado("bcs").tenencia, "no");
+  assert.ok(A.tenenciaEstado("bcs").detalle.startsWith("Baja California Sur no cobra tenencia"));
+  assert.strictEqual(A.tenenciaEstado("bcs").dominio, "finanzas.bcs.gob.mx");
+  assert.deepStrictEqual(bcs.refrendo2025, { auto: 581, moto: 436, camioneta: 724 });
+  assert.deepStrictEqual(bcs.refrendo, { auto: 603, moto: 453, camioneta: 752 }); assert.strictEqual(bcs.refrendoEstimado, true);
+  for (const t of ["auto", "moto", "camioneta"]) assert.ok(Math.abs(bcs.refrendo2025[t] * 1.038 - bcs.refrendo[t]) < 1, t + ": 2025 por la inflación");
+  // Las cifras de Uno TV ($556, $693, $417) son las de 2024: las de 2025 entre 1.0454.
+  assert.deepStrictEqual([581, 724, 436].map(x => Math.round(x / 1.0454)), [556, 693, 417]);
+  assert.strictEqual(bcs.plazo, "2026-04-30"); assert.strictEqual(new Date(2026, 3, 30).getDay(), 4, "30 de abril de 2026 es jueves");
+  assert.strictEqual(bcs.cobraTenencia, false);
+  // Colima: tenencia con subsidio de 100% sin tope; calcomanía 12 UMA: $1,358 en enero y $1,408 desde febrero.
+  assert.strictEqual(A.tenenciaEstado("col").tenencia, "si");
+  assert.strictEqual(A.tenenciaEstado("col").corto, "Sí, con subsidio");
+  assert.strictEqual(A.tenenciaEstado("col").dominio, "www.col.gob.mx");
+  assert.deepStrictEqual(col.refrendo, { auto: 1408, moto: 1408 });
+  assert.strictEqual(Math.round(12 * 117.31), 1408); assert.strictEqual(Math.round(12 * 113.14), 1358);
+  assert.deepStrictEqual(col.preciosPorMomento, { auto: { enero: 1358 }, moto: { enero: 1358 } });
+  assert.strictEqual(col.tope, null, "sin tope de valor confirmado"); assert.strictEqual(col.cobraTenencia, true);
+  assert.strictEqual(col.plazo, "2026-03-31");
+  // Las páginas muestran las cifras y las fuentes que no coinciden.
+  const html = s => fs.readFileSync(path.join(__dirname, "..", "auto", "tenencia", s, "index.html"), "utf8");
+  for (const m of ["$581", "$724", "$436", "$603", "$752", "$453", "$556", "$695", "1.0454", "30 de abril", "estimado", "una sola fuente", "Ley de Derechos y Productos"]) assert.ok(html("baja-california-sur").includes(m), "BCS: " + m);
+  for (const m of ["$1,358", "$1,408", "$704", "12 UMA", "31 de marzo", "$300,000", "60 días", "últimos 4 dígitos", "Kavak"]) assert.ok(html("colima").includes(m), "Colima: " + m);
+});
+
+prueba("Baja California Sur y Colima: total a pagar", () => {
+  // Baja California Sur: sin tenencia ni descuentos en el cálculo; camionetas con su propia tarifa.
+  let r = A.pagoTenencia2026("bcs", {});
+  assert.strictEqual(r.subsidio, "noAplica"); assert.strictEqual(r.descuento, 0); assert.strictEqual(r.total, 603); assert.strictEqual(r.recargos, false);
+  assert.strictEqual(A.pagoTenencia2026("bcs", { tipo: "camioneta" }).total, 752);
+  assert.strictEqual(A.pagoTenencia2026("bcs", { tipo: "moto" }).total, 453);
+  r = A.pagoTenencia2026("bcs", { momento: "tarde", aniosAtrasados: 2 });
+  assert.strictEqual(r.recargos, true); assert.strictEqual(r.total, 603 * 3);
+  assert.strictEqual(A.pagoTenencia2026("bcs", { momento: "enero" }).descuento, 0, "sin descuento de enero confirmado");
+  // Colima: $1,358 en enero, $1,408 en febrero y marzo; sin subsidio con adeudos o después del 31 de marzo.
+  r = A.pagoTenencia2026("col", { momento: "enero" });
+  assert.strictEqual(r.subsidio, "completo"); assert.strictEqual(r.descuento, 50); assert.strictEqual(r.total, 1358);
+  r = A.pagoTenencia2026("col", {});
+  assert.strictEqual(r.subsidio, "completo"); assert.strictEqual(r.total, 1408); assert.strictEqual(r.pagasTenencia, false);
+  assert.strictEqual(A.pagoTenencia2026("col", { tipo: "moto", momento: "enero" }).total, 1358);
+  r = A.pagoTenencia2026("col", { momento: "tarde" });
+  assert.strictEqual(r.subsidio, "no"); assert.deepStrictEqual(r.motivos, ["plazo"]); assert.strictEqual(r.pagasTenencia, true); assert.strictEqual(r.total, 1408);
+  r = A.pagoTenencia2026("col", { alCorriente: false, aniosAtrasados: 1 });
+  assert.deepStrictEqual(r.motivos, ["adeudos"]); assert.strictEqual(r.total, 1408 * 2);
+  assert.strictEqual(A.pagoTenencia2026("col", { valor: 900000 }).subsidio, "completo", "sin tope de valor");
+  // Los precios nuevos no se cuelan en otros estados.
+  assert.strictEqual(A.pagoTenencia2026("camp", { tipo: "camioneta" }).total, 1584, "camioneta solo existe en BCS");
+  assert.strictEqual(A.pagoTenencia2026("pue", { momento: "enero" }).descuento, 0);
+  for (const e of [{ valor: "x", momento: "enero" }, { aniosAtrasados: "abc", momento: "zzz", valor: "abc" }, { aniosAtrasados: 1e9, valor: 1e30, modelo: 1e9 }, { tipo: "barco", momento: "tarde" }, { momento: "hasOwnProperty" }, { tipo: "__proto__", momento: "constructor", modelo: -5 }, { tipo: "refrendo2025" }]) {
+    for (const c of ["bcs", "col"]) finito(A.pagoTenencia2026(c, e), c + " " + JSON.stringify(e));
+  }
+});
+
 prueba("lista de los 32 estados en auto/tenencia/", () => {
   const lista = A.estadosTenencia();
   assert.strictEqual(lista.length, 32);
@@ -1116,6 +1179,11 @@ prueba("lista de los 32 estados en auto/tenencia/", () => {
     if (e.lista) assert.ok(hub.includes('<a href="' + e.slug + '/">' + e.nombre + "</a>"), "enlace a " + e.slug);
     else assert.ok(hub.includes("<li>" + e.nombre + ' <span class="nota">(próximamente)</span></li>'), e.nombre + " próximamente");
   }
+  // Desde el 9 dic 2026 los 32 estados tienen página y la lista ya no dice "próximamente".
+  assert.ok(lista.every(e => e.lista), "todos los estados tienen página");
+  assert.strictEqual(Object.keys(A.PAGINAS_TENENCIA).length, 32);
+  assert.ok(!/pr[oó]ximamente/i.test(hub), "la lista ya no dice próximamente");
+  for (const e of A.ESTADOS) assert.ok(fs.existsSync(path.join(__dirname, "..", "auto", "tenencia", A.paginaTenencia(e.clave).slug, "index.html")), e.nombre + ": página");
 });
 
 console.log(`auto.test.js: ${pruebas} pruebas pasaron`);

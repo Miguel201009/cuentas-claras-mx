@@ -43,8 +43,9 @@ for (const p of ["trabajo/sueldo-neto/", "trabajo/prima-de-antiguedad/", "trabaj
   "auto/tenencia/queretaro/", "auto/tenencia/morelos/", "auto/tenencia/quintana-roo/",
   "auto/tenencia/durango/", "auto/tenencia/zacatecas/", "auto/tenencia/aguascalientes/",
   "auto/tenencia/nayarit/", "auto/tenencia/tlaxcala/", "auto/tenencia/campeche/",
-  "auto/tenencia/baja-california-sur/", "auto/tenencia/colima/", "tramites/licencia/", "tramites/licencia/estado-de-mexico/"]) assert.ok(todas.includes(p), `falta ${p}`);
-assert.strictEqual(herramientas.length, 107, "107 calculadoras y guías");
+  "auto/tenencia/baja-california-sur/", "auto/tenencia/colima/", "tramites/licencia/", "tramites/licencia/estado-de-mexico/",
+  "tramites/licencia/ciudad-de-mexico/", "tramites/licencia/jalisco/", "tramites/licencia/veracruz/"]) assert.ok(todas.includes(p), `falta ${p}`);
+assert.strictEqual(herramientas.length, 110, "110 calculadoras y guías");
 
 // ---------- Reglas para cada página ----------
 const titulos = new Map();
@@ -375,6 +376,16 @@ const casos = {
   "licencia de conducir edomex": "tramites/licencia/estado-de-mexico/",
   "licencia estado de méxico": "tramites/licencia/estado-de-mexico/",
   "licencia chofer edomex": "tramites/licencia/estado-de-mexico/",
+  "licencia de conducir cdmx": "tramites/licencia/ciudad-de-mexico/",
+  "licencia permanente cdmx": "tramites/licencia/ciudad-de-mexico/",
+  "licencia ciudad de méxico": "tramites/licencia/ciudad-de-mexico/",
+  "licencia moto cdmx": "tramites/licencia/ciudad-de-mexico/",
+  "licencia de conducir jalisco": "tramites/licencia/jalisco/",
+  "licencia guadalajara": "tramites/licencia/jalisco/",
+  "renovar licencia jalisco": "tramites/licencia/jalisco/",
+  "licencia de conducir veracruz": "tramites/licencia/veracruz/",
+  "licencia xalapa": "tramites/licencia/veracruz/",
+  "canje licencia veracruz": "tramites/licencia/veracruz/",
   "costo licencia por estado": "tramites/licencia/",
   "licencia de manejo": "tramites/licencia-de-manejo/"
 };
@@ -471,6 +482,12 @@ assert.strictEqual(hrefs("refrendo baja california")[0], "auto/tenencia/baja-cal
 // Por estado: licencia de manejo
 assert.strictEqual(hrefs("licencia de conducir edomex")[0], "tramites/licencia/estado-de-mexico/");
 assert.strictEqual(hrefs("licencia edomex")[0], "tramites/licencia/estado-de-mexico/");
+assert.strictEqual(hrefs("licencia de conducir cdmx")[0], "tramites/licencia/ciudad-de-mexico/");
+assert.strictEqual(hrefs("licencia permanente cdmx")[0], "tramites/licencia/ciudad-de-mexico/");
+assert.strictEqual(hrefs("licencia de conducir jalisco")[0], "tramites/licencia/jalisco/");
+assert.strictEqual(hrefs("licencia de conducir veracruz")[0], "tramites/licencia/veracruz/");
+assert.ok(hrefs("tenencia jalisco").includes("auto/tenencia/jalisco/"), "la tenencia de Jalisco sigue apareciendo");
+assert.ok(hrefs("tenencia veracruz").includes("auto/tenencia/veracruz/"), "la tenencia de Veracruz sigue apareciendo");
 assert.ok(hrefs("licencia de manejo").includes("tramites/licencia-de-manejo/"), "la guía general sigue apareciendo");
 assert.ok(hrefs("placas sonora").includes("auto/tenencia/sonora/"), "Sonora sigue encontrando su página");
 assert.ok(hrefs("placas leon").includes("auto/tenencia/guanajuato/"), "León sigue llevando a Guanajuato");

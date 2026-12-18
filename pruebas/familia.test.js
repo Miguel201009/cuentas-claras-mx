@@ -463,8 +463,10 @@ for (const h of ["../pension-bienestar-adultos-mayores/", "../pension-mujeres-bi
 }
 for (const [n, h] of [["adultos", pam], ["mujeres", pmu], ["benito", pbj], ["rita", prc]]) {
   assert.ok(h.includes('href="../becas/"'), `${n} enlaza a becas`);
-  // Las becas aún esperan sus fechas de noviembre y diciembre; las pensiones ya tienen calendario oficial (26 oct 2026)
-  if (n === "benito" || n === "rita") assert.ok(/no se ha anunciado|no se han anunciado|no ha anunciado|no han anunciado/i.test(h), `${n}: dice qué fechas faltan por anunciar`);
+  // Las becas ya tienen su calendario de diciembre de la Coordinación Nacional de Becas (Récord y Expansión, 8 al 15 dic 2026);
+  // las pensiones tienen el calendario oficial de noviembre (26 oct 2026) y siguen sin el de enero de 2027.
+  if (n === "benito") assert.ok(/del 7 al 14 de diciembre/.test(h) && /Lunes 14 de diciembre/.test(h) && /Julio León/.test(h), "benito: calendario de diciembre");
+  else if (n === "rita") assert.ok(/del martes 15 al miércoles 23 de diciembre/.test(h) && /Julio León/.test(h), "rita: calendario de diciembre");
   else assert.ok(/3 al (viernes )?27 de noviembre/.test(h) && /oficial/.test(h), `${n}: calendario oficial de noviembre`);
 }
 

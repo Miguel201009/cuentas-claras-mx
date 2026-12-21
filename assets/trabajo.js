@@ -96,7 +96,7 @@
     // Salario mínimo. Los valores vigentes viven en Calc.DATOS.salarioMinimo (2026: 315.04 general y 440.87 en la zona
     // libre de la frontera norte; EY, Por Esto, Fox Sports, ViveUSA). El de 2027 lo fija la CONASAMI en diciembre de 2026
     // y rige desde el 1 ene 2027. Anunciado el 7 dic 2026: 10.5% general ($348.12) y 5% en la frontera ($462.91), según
-    // Bloomberg Línea, El Heraldo de México y Grupo Marmor (7 dic 2026); falta la resolución en el DOF.
+    // Bloomberg Línea, El Heraldo de México y Grupo Marmor (7 dic 2026); resolución publicada en el DOF el 21 dic 2026 (dof.gob.mx y sidof.segob.gob.mx), mismas cifras.
     // EL 1 ENE 2027: pasar estas cifras a Calc.DATOS (anio y salarioMinimo) y agregar 2027 a los historiales.
     salarioMinimo: {
       publicado2027: true,

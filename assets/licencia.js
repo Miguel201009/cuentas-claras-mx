@@ -114,6 +114,74 @@
       },
       costos2025: { C: { nueva: 1931, canje: 966 }, D: { nueva: 1380, canje: 828 }, B: { nueva: 2207, canje: 1104 }, A: { nueva: 2345, canje: 1242 } },
       permanente: true, duplicado: null, curso: 286
+    },
+    // Puebla (revisado el 21 dic 2026). Ley de Ingresos 2026 del estado: automovilista, motociclista o chofer particular $895
+    // por 3 años y $1,385 por 5; permiso para conducir (auto o moto) $560 por 6 meses: La Jornada de Oriente (21 dic 2025),
+    // A Tiempo (17 nov 2025, iniciativa), Publimetro Puebla (5 ene 2026), adn40 (8 abr y 7 jun 2026), Grupo Hoy (25 sep 2026),
+    // Tu Momento (19 nov 2026) y Escuela de Manejo (16 dic 2026). Chofer de transporte mercantil $1,695 por 3 años: La Jornada,
+    // A Tiempo, Publimetro, adn40 y Grupo Hoy. Chofer de transporte público y mercantil: $2,210 según La Jornada (3 años), A
+    // Tiempo y Tu Momento; $1,210 según Publimetro y adn40: disputado, estimado. Duplicado $555 (particular) y $735 (público o
+    // mercantil): La Jornada y A Tiempo; Tu Momento da $555. Duplicado de la permanente (ya no se expide) $1,555: La Jornada,
+    // A Tiempo, Publimetro y adn40. Examen teórico $165 por intento: A Tiempo, adn40, Tu Momento y Escuela de Manejo. 2025:
+    // $1,015 y $1,485 (A Tiempo, una sola fuente; Publimetro dice que subió 4%), solo en el texto. Citas: citasenlinea.puebla.gob.mx
+    // (abierta el 21 dic 2026: primera vez, renovación, reposición, duplicado y permisos de 16 a 18 años y aprendices).
+    pue: {
+      slug: "puebla", corto: "Puebla", revisado: "2026-12-21",
+      dependencia: "Secretaría de Movilidad y Transporte de Puebla (SMT)",
+      url: "https://ventanilladigital.puebla.gob.mx/",
+      citas: "https://citasenlinea.puebla.gob.mx/",
+      tipos: {
+        particular: { nombre: "Automovilista, motociclista o chofer particular", costos: { 3: 895, 5: 1385 } },
+        mercantil: { nombre: "Chofer de transporte mercantil", costos: { 3: 1695 }, duplicado: 735 },
+        publico: { nombre: "Chofer de transporte público y mercantil", costos: { 3: 2210 }, duplicado: 735, estimado: true },
+        permiso: { nombre: "Permiso para conducir (16 a 18 años o aprendices)", costos: { "6m": 560 }, duplicado: 0 }
+      },
+      permanente: false, duplicado: 555, duplicadoPermanente: 1555, examen: 165
+    },
+    // Guanajuato (revisado el 21 dic 2026). Ley de Ingresos 2026, vigente desde el 1 ene 2026: tipo A (automovilista) $936,
+    // $1,189 y $1,420 por 2, 3 y 5 años: Periódico Correo (6 ene 2026), TV Guanajuato (26 dic 2025), Ahorra Seguros, Cultura
+    // Colectiva (31 jul 2026) y Todo Sobre Autos (20 nov 2026). Tipo D (moto) $481, $661 y $954: Correo, TV Guanajuato y Ahorra
+    // Seguros. Tipo C (carga) $1,001 (Correo, TV Guanajuato; Ahorra Seguros da $1,000: estimado), $1,200 y $1,550. Tipo B
+    // (transporte público) igual que la A según Correo y Ahorra Seguros; Cultura Colectiva no lo confirma: estimado. Permiso
+    // de menores: auto $936 y moto $481 (Correo, Todo Sobre Autos). Reposición $298: TV Guanajuato, Cultura Colectiva y Todo Sobre
+    // Autos. 2025 de la A: unos $780, $991 y $1,198 (TV Guanajuato, una sola fuente), solo en el texto. Sin licencia permanente
+    // (Todo Sobre Autos). La página oficial de costos (seguridad.guanajuato.gob.mx) muestra la lista de enero de 2026 como imagen,
+    // que no pudimos leer.
+    gto: {
+      slug: "guanajuato", corto: "Guanajuato", revisado: "2026-12-21",
+      dependencia: "Secretaría de Seguridad y Paz de Guanajuato (Dirección de Licencias)",
+      url: "https://seguridad.guanajuato.gob.mx/licencias_conducir/costos_licencias/",
+      citas: "https://licenciadeconducir.guanajuato.gob.mx/",
+      etiquetas: { unica: "Permiso de menor" },
+      tipos: {
+        A: { nombre: "Tipo A: automovilista", costos: { 2: 936, 3: 1189, 5: 1420 } },
+        D: { nombre: "Tipo D: motociclista", costos: { 2: 481, 3: 661, 5: 954 } },
+        C: { nombre: "Tipo C: carga", costos: { 2: 1001, 3: 1200, 5: 1550 }, estimado: ["2"] },
+        B: { nombre: "Tipo B: transporte público", costos: { 2: 936, 3: 1189, 5: 1420 }, estimado: true },
+        permisoA: { nombre: "Permiso para menores: auto", costos: { unica: 936 }, duplicado: 0 },
+        permisoD: { nombre: "Permiso para menores: moto", costos: { unica: 481 }, duplicado: 0 }
+      },
+      permanente: false, duplicado: 298
+    },
+    // Nuevo León (revisado el 21 dic 2026). La Ley que regula la expedición de licencias cobra en cuotas (UMA de 2026,
+    // $117.31): 8 cuotas ($938) por 3 años y 12 ($1,408) por 5, igual la primera vez que al renovar: Infobae (27 may 2026),
+    // Cultura Colectiva (31 jul 2026), Todo Sobre Autos (31 oct 2026) y Tu Momento (19 nov 2026). Las fuentes dan una sola tarifa;
+    // solo Tu Momento dice que chofer y motociclista tienen las mismas vigencias, por eso esos dos tipos van como estimados.
+    // Reposición $938 (8 cuotas): solo Todo Sobre Autos, en el texto. 70% de descuento una vez para policías, tránsitos,
+    // bomberos, rescatistas y protección civil (Cultura Colectiva). Sin licencia permanente (Infobae, Todo Sobre Autos).
+    // Renovación en línea en icvnl.gob.mx con entrega en delegación (Infobae; Cultura Colectiva; la página del ICV, abierta el
+    // 21 dic 2026); Tu Momento la encontró en mantenimiento el 19 nov 2026.
+    nl: {
+      slug: "nuevo-leon", corto: "Nuevo León", revisado: "2026-12-21",
+      dependencia: "Instituto de Control Vehicular de Nuevo León (ICV)",
+      url: "https://www.icvnl.gob.mx/Licencia",
+      citas: "https://www.icvnl.gob.mx/Licencia",
+      tipos: {
+        auto: { nombre: "Automovilista", costos: { 3: 938, 5: 1408 } },
+        chofer: { nombre: "Chofer", costos: { 3: 938, 5: 1408 }, estimado: true },
+        moto: { nombre: "Motociclista", costos: { 3: 938, 5: 1408 }, estimado: true }
+      },
+      permanente: false, duplicado: null, cuotas: { 3: 8, 5: 12 }
     }
   };
 

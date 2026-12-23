@@ -182,6 +182,96 @@
         moto: { nombre: "Motociclista", costos: { 3: 938, 5: 1408 }, estimado: true }
       },
       permanente: false, duplicado: null, cuotas: { 3: 8, 5: 12 }
+    },
+    // Chiapas (revisado el 23 dic 2026). La página oficial de costos de la Subsecretaría de Ingresos
+    // (ingresos.finanzaschiapas.gob.mx/servicios/licencia-costos.asp, «Costos de Licencia para Conducir 2026», actualizada el
+    // 6 ene 2026 y abierta el 23 dic 2026) da, con el 6% adicional: nueva automovilista $864 (1 año, solo extranjeros), $1,272,
+    // $1,330, $1,738 y $2,088 (2 a 5 años); motociclista $631, $747, $864, $922 y $1,214; chofer $981, $1,505, $1,855, $2,438 y
+    // $3,021; canje automovilista $922, $1,214, $1,330 y $1,738; motociclista $572, $689, $864 y $922; chofer $1,214, $1,330,
+    // $1,622 y $1,972; menores de 16 a 18 años (automovilista, 1 año) $864; reposición $456 (de 2 a 5 años) y de la permanente
+    // $1,272, $981 y $747; examen $159. Coinciden: automovilista nueva, UnoTV (25 may 2026), Todo Sobre Autos (29 sep 2026),
+    // Tramita Seguro (feb 2026) y adn40 (12 may 2026, también 1 año $864 y moto de 1 a 4 años); moto nueva de 2 a 5 años, Todo
+    // Sobre Autos (7 nov 2026) y Tramita Seguro; chofer nueva de 2, 3 y 5 años, Tramita Seguro; canje automovilista, Todo Sobre
+    // Autos y Tramita Seguro (2, 3 y 5 años); canje moto de 2, 3 y 5 años, Tramita Seguro; menores $864, adn40, Todo Sobre
+    // Autos y Tramita Seguro; reposición $456, Todo Sobre Autos; examen $159, adn40, Tramita Seguro y Cultura Colectiva (Todo
+    // Sobre Autos da $150). Solo la página oficial: chofer nueva de 1 y 4 años, canje de chofer y canje de moto de 4 años:
+    // estimados. Cada tarifa de 2026 es la de 2025 más $106 (chofer de 1 año, $107). 2025: Posta (13 feb 2025) y Tus Buenas Noticias (26 feb 2025)
+    // (automovilista de 1 año: Posta da $874 y Tus Buenas Noticias $758; no se usa). Cultura Colectiva (31 jul 2026) da
+    // otras tarifas viejas ($980 por 3 años): no se usan. La página oficial no habla de citas.
+    chis: {
+      slug: "chiapas", corto: "Chiapas", revisado: "2026-12-23",
+      dependencia: "Secretaría de Hacienda de Chiapas (Subsecretaría de Ingresos)",
+      url: "https://www.ingresos.finanzaschiapas.gob.mx/servicios/licencia-costos.asp",
+      citas: "https://www.ingresos.finanzaschiapas.gob.mx/servicios/licencia-ubic.asp",
+      requisitos: "https://www.ingresos.finanzaschiapas.gob.mx/servicios/licencia-req.asp",
+      tipos: {
+        auto: { nombre: "Automovilista: primera vez", costos: { 1: 864, 2: 1272, 3: 1330, 4: 1738, 5: 2088 } },
+        autoCanje: { nombre: "Automovilista: canje (renovación)", costos: { 2: 922, 3: 1214, 4: 1330, 5: 1738 } },
+        moto: { nombre: "Motociclista: primera vez", costos: { 1: 631, 2: 747, 3: 864, 4: 922, 5: 1214 } },
+        motoCanje: { nombre: "Motociclista: canje (renovación)", costos: { 2: 572, 3: 689, 4: 864, 5: 922 }, estimado: ["4"] },
+        chofer: { nombre: "Chofer: primera vez", costos: { 1: 981, 2: 1505, 3: 1855, 4: 2438, 5: 3021 }, estimado: ["1", "4"] },
+        choferCanje: { nombre: "Chofer: canje (renovación)", costos: { 2: 1214, 3: 1330, 4: 1622, 5: 1972 }, estimado: true },
+        permisoMenor: { nombre: "Menores de 16 a 18 años (automovilista)", costos: { 1: 864 }, duplicado: 0 }
+      },
+      costos2025: {
+        auto: { 2: 1166, 3: 1224, 4: 1632, 5: 1982 }, autoCanje: { 2: 816, 3: 1108, 4: 1224, 5: 1632 },
+        moto: { 1: 525, 2: 641, 3: 758, 4: 816, 5: 1108 }, motoCanje: { 2: 466, 3: 583, 4: 758, 5: 816 },
+        chofer: { 1: 874, 2: 1399, 3: 1749, 4: 2332, 5: 2915 }, choferCanje: { 2: 1108, 3: 1224, 4: 1516, 5: 1866 }
+      },
+      permanente: false, duplicado: 456, duplicadoPermanente: { auto: 981, moto: 747, chofer: 1272 }, examen: 159
+    },
+    // Michoacán (revisado el 23 dic 2026). La página de licencias del Gobierno de Michoacán (michoacan.gob.mx/tramites/licencias,
+    // Ley de Ingresos 2026, abierta el 23 dic 2026) da: automovilista $1,216, $1,780 y $2,059 por 2, 4 y 5 años y $2,887
+    // permanente; chofer $1,628, $2,486 y $2,833; motociclista $735, $966 y $1,291 y $2,138 permanente; operador de transporte
+    // público y especializado $2,070 (3 años) y $2,540 (5); operador de maquinaria $1,628 y $2,299; permiso de 16 y 17 años
+    // (hasta 1 año, la prórroga cuesta igual) $604 auto y $469 moto; reposición $515; examen de conocimientos $129 y médico $143.
+    // Coinciden: automovilista, UnoTV (25 may 2026), adn40 (7 jul 2026), Cultura Colectiva (31 jul 2026), Tramita Seguro (feb
+    // 2026), Todo Sobre Autos (29 sep 2026) y TV Azteca (14 jun 2026); chofer, Cultura Colectiva y Tramita Seguro; moto, Todo
+    // Sobre Autos (7 nov 2026); permisos $604 y $469, TV Azteca (Todo Sobre Autos da $604); reposición $515, Todo Sobre Autos.
+    // Transporte público: solo la página oficial: estimado. Exámenes: Todo Sobre Autos, Cultura Colectiva y Tramita Seguro dan
+    // $134 y $148: disputado. Igual la primera vez que al renovar (Todo Sobre Autos). Multa por renovar tarde: 5, 7 y 10 UMA
+    // desde el sexto día hábil (página oficial; Todo Sobre Autos). La página del SATMICH no cargó la tabla de costos.
+    mich: {
+      slug: "michoacan", corto: "Michoacán", revisado: "2026-12-23",
+      dependencia: "Secretaría de Finanzas y Administración de Michoacán (SATMICH)",
+      url: "https://michoacan.gob.mx/tramites/licencias/",
+      citas: "https://satmich.michoacan.gob.mx/tramites/vehicular/licencias",
+      tipos: {
+        auto: { nombre: "Automovilista", costos: { 2: 1216, 4: 1780, 5: 2059, permanente: 2887 } },
+        moto: { nombre: "Motociclista", costos: { 2: 735, 4: 966, 5: 1291, permanente: 2138 } },
+        chofer: { nombre: "Chofer", costos: { 2: 1628, 4: 2486, 5: 2833 } },
+        publico: { nombre: "Operador de transporte público y especializado", costos: { 3: 2070, 5: 2540 }, estimado: true },
+        permisoAuto: { nombre: "Permiso de 16 y 17 años: auto", costos: { 1: 604 }, duplicado: 0 },
+        permisoMoto: { nombre: "Permiso de 16 y 17 años: moto", costos: { 1: 469 }, duplicado: 0 }
+      },
+      permanente: true, duplicado: 515, examenes: { conocimientos: 129, medico: 143 }, examenesOtros: { conocimientos: 134, medico: 148 }
+    },
+    // Oaxaca (revisado el 23 dic 2026). Ley Estatal de Derechos: cuotas en UMA más 12% (Todo Sobre Autos, 5 oct 2026). Tipo B
+    // (automovilista particular) $788, $1,051 y $1,445 por 2, 3 y 5 años, y tipo A (motociclista) $657, $920 y $1,051: adn40 (20
+    // jun 2026), Todo Sobre Autos (5 oct y 7 nov 2026) y Cultura Colectiva (31 jul 2026); UnoTV (25 may 2026) da los del tipo B.
+    // Permanente (solo A y B) $3,285: adn40 (14 y 20 jun 2026), Todo Sobre Autos, Cultura Colectiva y UnoTV. F y G (personas con
+    // discapacidad y adultos mayores) $699, $855 y $1,088 (adn40; Todo Sobre Autos da $699, $854 y $1,088): 3 años estimado.
+    // C $920, $1,183 y $1,577; D $1,051, $1,314 y $1,839; E $1,183, $1,445 y $1,839: solo adn40, estimados (Cultura Colectiva no
+    // los confirmó; Ahorra Seguros, 18 dic 2026, da otra tabla con las letras cambiadas), aunque cuadran con UMA por 1.12 (7, 9 y
+    // 12; 8, 10 y 14; 9, 11 y 14 UMA). Reposición $525 (Cultura Colectiva,
+    // Ahorra Seguros; Todo Sobre Autos da $526) y de la permanente $1,971 (adn40, Todo Sobre Autos, Cultura Colectiva, Ahorra
+    // Seguros). Igual la primera vez que al renovar (Todo Sobre Autos). Renovación en la app de la SEMOVI para A y B (adn40;
+    // Ahorra Seguros). La página de requisitos de la SEMOVI (abierta el 23 dic 2026) tiene los costos en imagen, de 2024.
+    oax: {
+      slug: "oaxaca", corto: "Oaxaca", revisado: "2026-12-23",
+      dependencia: "Secretaría de Movilidad de Oaxaca (SEMOVI)",
+      url: "https://www.oaxaca.gob.mx/semovi/requisitos/",
+      citas: "https://citas.semovioaxaca.gob.mx/",
+      examenUrl: "https://examen.dle.semovioaxaca.gob.mx/examen",
+      tipos: {
+        B: { nombre: "Tipo B: automovilista particular", costos: { 2: 788, 3: 1051, 5: 1445, permanente: 3285 } },
+        A: { nombre: "Tipo A: motociclista", costos: { 2: 657, 3: 920, 5: 1051, permanente: 3285 } },
+        C: { nombre: "Tipo C: transporte público (con concesión)", costos: { 2: 920, 3: 1183, 5: 1577 }, estimado: true },
+        D: { nombre: "Tipo D: transporte público o de carga", costos: { 2: 1051, 3: 1314, 5: 1839 }, estimado: true },
+        E: { nombre: "Tipo E: servicio especial o de emergencia", costos: { 2: 1183, 3: 1445, 5: 1839 }, estimado: true },
+        FG: { nombre: "Tipos F y G: personas con discapacidad y adultos mayores", costos: { 2: 699, 3: 855, 5: 1088 }, estimado: ["3"] }
+      },
+      permanente: true, duplicado: 525, duplicadoPermanente: 1971, cuotas: { B: { 2: 6, 3: 8, 5: 11, permanente: 25 }, A: { 2: 5, 3: 7, 5: 8, permanente: 25 }, C: { 2: 7, 3: 9, 5: 12 }, D: { 2: 8, 3: 10, 5: 14 }, E: { 2: 9, 3: 11, 5: 14 } }
     }
   };
 

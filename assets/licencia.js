@@ -272,6 +272,85 @@
         FG: { nombre: "Tipos F y G: personas con discapacidad y adultos mayores", costos: { 2: 699, 3: 855, 5: 1088 }, estimado: ["3"] }
       },
       permanente: true, duplicado: 525, duplicadoPermanente: 1971, cuotas: { B: { 2: 6, 3: 8, 5: 11, permanente: 25 }, A: { 2: 5, 3: 7, 5: 8, permanente: 25 }, C: { 2: 7, 3: 9, 5: 12 }, D: { 2: 8, 3: 10, 5: 14 }, E: { 2: 9, 3: 11, 5: 14 } }
+    },
+    // Chihuahua (revisado el 25 dic 2026). Tarifas de la Ley Estatal de Derechos vigentes desde febrero de 2026, lo mismo al
+    // renovar que la primera vez (la primera vez se suma el examen). Automovilista particular $559, $1,402 y $1,878 por 1, 3 y 6
+    // años: UnoTV (25 may 2026), Tramita Seguro (feb 2026), Ahorra Seguros (21 dic 2026) y Todo Sobre Autos (verificado el 30 sep
+    // 2026; da $836, $1,679 y $2,155 la primera vez, que son esos más el examen de $277). Cultura Colectiva (31 jul 2026) da $550,
+    // $1,401 y $1,881: no se usa. Chofer particular $571, $1,454 y $1,952 y motociclista $404, $751 y $947: Tramita Seguro y Ahorra
+    // Seguros. Servicio público de 6 años, carga $2,546 y pasajeros $2,933: solo Ahorra Seguros: estimados. Menores de 16 y 17 años
+    // $890 por 1 año (Todo Sobre Autos; Tramita Seguro da $559): estimado. Examen teórico-práctico $277 (Todo Sobre Autos; en 2025,
+    // $257 según Cultura Colectiva y $268 según TV Azteca): estimado. Sin permanente (vigencia máxima 6 años) y sin precio oficial de
+    // reposición. La página de la SSPE (abierta el 25 dic 2026) publica los costos en una imagen del 31 ago 2026 que no se pudo abrir.
+    chih: {
+      slug: "chihuahua", corto: "Chihuahua", revisado: "2026-12-25",
+      dependencia: "Secretaría de Seguridad Pública del Estado de Chihuahua (SSPE)",
+      url: "https://sspe.chihuahua.gob.mx/licencias/",
+      citas: "https://citassspe.chihuahua.gob.mx/info",
+      pagos: "https://ipagos.chihuahua.gob.mx/",
+      tipos: {
+        auto: { nombre: "Automovilista particular", costos: { 1: 559, 3: 1402, 6: 1878 } },
+        chofer: { nombre: "Chofer particular", costos: { 1: 571, 3: 1454, 6: 1952 } },
+        moto: { nombre: "Motociclista", costos: { 1: 404, 3: 751, 6: 947 } },
+        carga: { nombre: "Chofer de servicio público de carga", costos: { 6: 2546 }, estimado: true },
+        pasajeros: { nombre: "Chofer de servicio público de pasajeros", costos: { 6: 2933 }, estimado: true },
+        menor: { nombre: "Menores de 16 y 17 años", costos: { 1: 890 }, estimado: true }
+      },
+      permanente: false, duplicado: null, examen: 277, examenOtros: [257, 268]
+    },
+    // Guerrero (revisado el 25 dic 2026). No hay una tarifa única: la licencia la dan la Secretaría de Finanzas y Administración
+    // (Tránsito del Estado, en Chilpancingo, Acapulco e Iguala) y los tránsitos municipales, cada uno con su Ley de Ingresos; desde
+    // el acuerdo del 9 sep 2025 (Periódico Oficial 72) las municipales valen en todo el estado solo si siguen el formato estatal. Las
+    // fuentes no coinciden en el costo del automovilista de 3 y 5 años: Ahorra Seguros (22 dic 2026) $416.45 y $598.28; UnoTV (25 may
+    // 2026) $410 y $660; adn40 (11 abr 2026) $480 y $690 (el doble de $240 y $345 con Tarjeta Dorada); Tramita Seguro (feb 2026) y
+    // Mexicenter (jul 2026) $515 o $878 y $583; Azteca Guerrero (3 ago 2026) $550.85 y $605.83 la primera vez y $450.23 y $505.21 al
+    // renovar. La Ley de Ingresos 2026 de Atoyac de Álvarez (Congreso de Guerrero) cobra $318.27 y $477.40. La calculadora usa la
+    // tabla de Ahorra Seguros (la más reciente y completa): todo estimado. Tarjeta Dorada (60 años o más): 50% (adn40 y Mexicenter).
+    gro: {
+      slug: "guerrero", corto: "Guerrero", revisado: "2026-12-25",
+      dependencia: "Secretaría de Finanzas y Administración de Guerrero (Tránsito del Estado) y tránsitos municipales",
+      url: "https://www.guerrero.gob.mx/",
+      citas: "https://licencias.guerrero.gob.mx/",
+      acuerdo: "https://www.guerrero.gob.mx/wp-content/uploads/2025/09/ADVALREGRECOLICPER.pdf",
+      leyAtoyac: "https://www.congresogro.gob.mx/legislacion/leyes-ingresos/2026/ley-numero-355-de-ingresos-para-el-municipio-atoyac-de-alvarez-del-estado-de-guerrero-para-el-ejercicio-fiscal-2026-c6645.pdf",
+      etiquetas: { unica: "Hasta 30 días" },
+      tipos: {
+        auto: { nombre: "Automovilista", costos: { 3: 416.45, 5: 598.28 }, estimado: true },
+        moto: { nombre: "Motociclista", costos: { 3: 249.87, 5: 328.47 }, estimado: true },
+        chofer: { nombre: "Chofer", costos: { 3: 560.74, 5: 771.9 }, estimado: true },
+        menor: { nombre: "Permiso de menores", costos: { "6m": 811.79 }, estimado: true, duplicado: 0 },
+        provisional: { nombre: "Licencia provisional", costos: { unica: 207.84 }, estimado: true, duplicado: 0 }
+      },
+      permanente: false, duplicado: 287.41, duplicadoPorVigencia: { 3: 287.41, 5: 389.47 }, examenMedico: 175.97, descuentoTarjetaDorada: 0.5,
+      // Automovilista de 3 y 5 años según cada fuente (para la tabla de la página).
+      fuentesAuto: {
+        "Ahorra Seguros": [416.45, 598.28], "UnoTV": [410, 660], "adn40": [480, 690], "Tramita Seguro": [515, 583],
+        "Azteca Guerrero (primera vez)": [550.85, 605.83], "Azteca Guerrero (renovación)": [450.23, 505.21], "Atoyac de Álvarez (ley municipal)": [318.27, 477.4]
+      }
+    },
+    // Baja California (revisado el 25 dic 2026). Registro Estatal de Trámites y Servicios (retys.bajacalifornia.gob.mx, ficha 661,
+    // "actualizado el 01/diciembre/2026", copia del 23 dic 2026) y Ahorra Seguros (18 dic 2026) coinciden en la expedición con
+    // tarifas de diciembre de 2026: automovilista o motociclista $1,134.72 y $1,512.96 por 3 y 5 años, chofer C $1,294.82 y $1,726.43,
+    // chofer A, B y D $2,135.02, menores de 16 a 18 años $837.97 y provisional hasta 9 meses $972.07. Los montos se actualizan durante
+    // el año: en junio eran $1,120.10 y $1,493.46 (adn40, 14 y 20 jun 2026) y Todo Sobre Autos (1 oct 2026) da $1,096 y $1,461.
+    // Revalidación $1,007.19 y $1,342.92, chofer C $1,167.29 y $1,556.40: solo Ahorra Seguros (Todo Sobre Autos da $972 y $1,297 con
+    // la misma proporción): estimados. Menores de 1 año (Todo Sobre Autos). Reposición $837 (Todo Sobre Autos) y actualización de la
+    // permanente cada 5 años $828.64 (UnoTV, 29 dic 2025): sin dato de diciembre, fuera de la calculadora. Ya no hay permanentes
+    // nuevas. La licencia de 6 años (adn40 y El Cronista, mayo 2026) no aparece en la ficha oficial de diciembre: en disputa.
+    bc: {
+      slug: "baja-california", corto: "Baja California", revisado: "2026-12-25",
+      dependencia: "Secretaría de Hacienda de Baja California (Recaudación de Rentas)",
+      url: "https://retys.bajacalifornia.gob.mx/Portal/TyS/661",
+      citas: "https://citas.ebajacalifornia.gob.mx/",
+      tipos: {
+        auto: { nombre: "Automovilista o motociclista: expedición", costos: { 3: 1134.72, 5: 1512.96 } },
+        autoRev: { nombre: "Automovilista o motociclista: revalidación", costos: { 3: 1007.19, 5: 1342.92 }, estimado: true },
+        choferC: { nombre: "Chofer tipo C: expedición", costos: { 3: 1294.82, 5: 1726.43 } },
+        choferCRev: { nombre: "Chofer tipo C: revalidación", costos: { 3: 1167.29, 5: 1556.4 }, estimado: true },
+        menor: { nombre: "Menores de 16 y 17 años (auto o moto)", costos: { 1: 837.97 } }
+      },
+      permanente: false, duplicado: null, choferABD: 2135.02, provisional: 972.07, reposicion: 837, actualizacionPermanente: 828.64,
+      junio: { auto: { 3: 1120.1, 5: 1493.46 }, choferC: { 3: 1278.13, 5: 1704.18 }, menor: { 1: 827.17 } }
     }
   };
 

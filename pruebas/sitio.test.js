@@ -47,8 +47,9 @@ for (const p of ["trabajo/sueldo-neto/", "trabajo/prima-de-antiguedad/", "trabaj
   "tramites/licencia/ciudad-de-mexico/", "tramites/licencia/jalisco/", "tramites/licencia/veracruz/",
   "tramites/licencia/puebla/", "tramites/licencia/guanajuato/", "tramites/licencia/nuevo-leon/",
   "tramites/licencia/chiapas/", "tramites/licencia/michoacan/", "tramites/licencia/oaxaca/",
-  "tramites/licencia/chihuahua/", "tramites/licencia/guerrero/", "tramites/licencia/baja-california/"]) assert.ok(todas.includes(p), `falta ${p}`);
-assert.strictEqual(herramientas.length, 119, "119 calculadoras y guías");
+  "tramites/licencia/chihuahua/", "tramites/licencia/guerrero/", "tramites/licencia/baja-california/",
+  "tramites/licencia/tamaulipas/", "tramites/licencia/coahuila/", "tramites/licencia/hidalgo/"]) assert.ok(todas.includes(p), `falta ${p}`);
+assert.strictEqual(herramientas.length, 122, "122 calculadoras y guías");
 
 // ---------- Reglas para cada página ----------
 const titulos = new Map();
@@ -416,6 +417,15 @@ const casos = {
   "licencia de conducir baja california": "tramites/licencia/baja-california/",
   "licencia tijuana": "tramites/licencia/baja-california/",
   "revalidacion licencia mexicali": "tramites/licencia/baja-california/",
+  "licencia de conducir tamaulipas": "tramites/licencia/tamaulipas/",
+  "licencia reynosa": "tramites/licencia/tamaulipas/",
+  "licencia permanente tamaulipas": "tramites/licencia/tamaulipas/",
+  "licencia de conducir coahuila": "tramites/licencia/coahuila/",
+  "licencia saltillo": "tramites/licencia/coahuila/",
+  "licencia mera mera": "tramites/licencia/coahuila/",
+  "licencia de conducir hidalgo": "tramites/licencia/hidalgo/",
+  "licencia pachuca": "tramites/licencia/hidalgo/",
+  "licencia circula seguro": "tramites/licencia/hidalgo/",
   "costo licencia por estado": "tramites/licencia/",
   "licencia de manejo": "tramites/licencia-de-manejo/"
 };
@@ -525,6 +535,12 @@ assert.strictEqual(hrefs("licencia de conducir oaxaca")[0], "tramites/licencia/o
 assert.strictEqual(hrefs("licencia de conducir chihuahua")[0], "tramites/licencia/chihuahua/");
 assert.strictEqual(hrefs("licencia de conducir guerrero")[0], "tramites/licencia/guerrero/");
 assert.strictEqual(hrefs("licencia de conducir baja california")[0], "tramites/licencia/baja-california/");
+assert.strictEqual(hrefs("licencia de conducir tamaulipas")[0], "tramites/licencia/tamaulipas/");
+assert.strictEqual(hrefs("licencia de conducir coahuila")[0], "tramites/licencia/coahuila/");
+assert.strictEqual(hrefs("licencia de conducir hidalgo")[0], "tramites/licencia/hidalgo/");
+assert.ok(hrefs("tenencia tamaulipas").includes("auto/tenencia/tamaulipas/"), "la tenencia de Tamaulipas sigue apareciendo");
+assert.ok(hrefs("tenencia coahuila").includes("auto/tenencia/coahuila/"), "la tenencia de Coahuila sigue apareciendo");
+assert.ok(hrefs("tenencia hidalgo").includes("auto/tenencia/hidalgo/"), "la tenencia de Hidalgo sigue apareciendo");
 assert.ok(hrefs("tenencia chihuahua").includes("auto/tenencia/chihuahua/"), "la tenencia de Chihuahua sigue apareciendo");
 assert.ok(hrefs("refrendo guerrero").includes("auto/tenencia/guerrero/"), "el refrendo de Guerrero sigue apareciendo");
 assert.ok(hrefs("tenencia baja california").includes("auto/tenencia/baja-california/"), "la tenencia de Baja California sigue apareciendo");

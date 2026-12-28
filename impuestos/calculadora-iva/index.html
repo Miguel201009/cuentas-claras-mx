@@ -75,7 +75,7 @@
       <li><strong>16%</strong> es la tasa general en todo el país (artículo 1 de la Ley del IVA).</li>
       <li><strong>8%</strong> no es una tasa de la ley: es un estímulo fiscal que da un crédito de la mitad del IVA en la <strong>región fronteriza norte</strong> (municipios de Baja California, Sonora, Chihuahua, Coahuila, Nuevo León y Tamaulipas) y en la <strong>región fronteriza sur</strong>. Lo prorrogó un decreto publicado el 31 de diciembre de 2025, <strong>hasta el 31 de diciembre de 2026</strong>.</li>
       <li>Solo lo puede cobrar quien tiene su domicilio o sucursal en esos municipios y está en el padrón de beneficiarios del SAT, con su opinión de cumplimiento al día. Si compras en la frontera a alguien que no está en el padrón, te cobra 16%.</li>
-      <li>Para 2027 todavía no se publica una nueva prórroga (26 de octubre de 2026). Si se publica, actualizaremos esta página.</li>
+      <li><strong>Para 2027:</strong> el 11 de diciembre de 2026 la presidenta dijo que ya firmó el decreto para mantener el 8% de IVA (y el ISR de 20%) en la región fronteriza norte durante 2027 (Infobae y Vanguardia, 11 de diciembre de 2026). Al 28 de diciembre no encontramos el decreto publicado en el DOF, así que todavía no se conocen su vigencia exacta ni si incluye la región sur. Lo actualizaremos cuando se publique.</li>
     </ul>
 
     <h2>Lo que no lleva IVA de 16%</h2>
@@ -94,7 +94,7 @@
     <p>No: los descuentos se aplican al precio, que ya trae el IVA incluido. Revisa los consejos en la <a href="../../dinero/buen-fin/">guía del Buen Fin</a>.</p>
 
     <h2>Fuentes</h2>
-    <p class="nota">Revisadas el 26 de octubre de 2026. Tasa general de 16%: artículo 1 de la Ley del IVA; tasa 0% y exenciones: artículos 2-A, 9, 15 y 20 de la misma ley (como en nuestras páginas de préstamos y luz). Estímulo de 8% en la región fronteriza, prórroga al 31 de diciembre de 2026 (DOF del 31 de diciembre de 2025, edición vespertina) y requisitos: DFK México (Flash Fiscal 2, enero de 2026), TLC Asociados y Punto Norte (2 de enero de 2026). No pudimos abrir sat.gob.mx ni el DOF desde nuestra red: confirma ahí antes de facturar.</p>
+    <p class="nota">Revisadas el 26 de octubre de 2026; prórroga para 2027 revisada el 28 de diciembre de 2026 (firmada el 11 de diciembre según Infobae y Vanguardia; sin publicar en el DOF al 28 de diciembre). Tasa general de 16%: artículo 1 de la Ley del IVA; tasa 0% y exenciones: artículos 2-A, 9, 15 y 20 de la misma ley (como en nuestras páginas de préstamos y luz). Estímulo de 8% en la región fronteriza, prórroga al 31 de diciembre de 2026 (DOF del 31 de diciembre de 2025, edición vespertina) y requisitos: DFK México (Flash Fiscal 2, enero de 2026), TLC Asociados y Punto Norte (2 de enero de 2026). No pudimos abrir sat.gob.mx ni el DOF desde nuestra red: confirma ahí antes de facturar.</p>
     <ul>
       <li><a href="https://www.sat.gob.mx/" rel="noopener">Servicio de Administración Tributaria</a> (sat.gob.mx).</li>
     </ul>
@@ -122,7 +122,7 @@ function calcular() {
   $("r-total").textContent = mxn(r.total);
   const msg = [];
   if (!r.monto) msg.push("Escribe una cantidad.");
-  if (r.tasa === 8) msg.push("El 8% solo aplica a quien está en el padrón del estímulo de la región fronteriza; vigente hasta el 31 de diciembre de 2026.");
+  if (r.tasa === 8) msg.push("El 8% solo aplica a quien está en el padrón del estímulo de la región fronteriza. El decreto vigente llega al 31 de diciembre de 2026 y la prórroga para 2027 ya se firmó, pero falta que se publique en el DOF.");
   if (m.acotado) msg.push("Revisa la cantidad: tomamos como máximo 100 millones.");
   $("msg").textContent = msg.join(" ");
 }

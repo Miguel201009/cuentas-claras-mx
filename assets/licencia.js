@@ -351,6 +351,95 @@
       },
       permanente: false, duplicado: null, choferABD: 2135.02, provisional: 972.07, reposicion: 837, actualizacionPermanente: 828.64,
       junio: { auto: { 3: 1120.1, 5: 1493.46 }, choferC: { 3: 1278.13, 5: 1704.18 }, menor: { 1: 827.17 } }
+    },
+    // Tamaulipas (revisado el 28 dic 2026). Tabla oficial de la Secretaría de Finanzas "Costos de licencia de conducir 2026
+    // agosto-diciembre" (finanzas.tamaulipas.gob.mx, PDF): Ley de Hacienda art. 73 fr. XVII y XI, en UMA de $117.31 (vigente hasta
+    // enero de 2027). Automovilista 8 UMA $938 por 2 años y 14 UMA $1,642 permanente; chofer particular 10 UMA $1,173 y 17 UMA
+    // $1,994; motociclista igual que automovilista, reducida a $800 hasta el 31 dic 2026 (acuerdo del POE extraordinario 31 del
+    // 1 ago 2026); aprendiz de 16 años hasta la mayoría de edad 8 UMA $938; operador de transporte público 12 UMA $1,408 por 2 años.
+    // Coinciden Central de Noticias Tamaulipas (13 oct 2026), Hoy Victoria (4 oct 2026) y Todo Sobre Autos (verificado el 30 sep
+    // 2026). En enero de 2026, con la UMA de 2025, eran $905, $1,584, $1,131 y $1,923 (Posta, 2 feb 2026). Evaluación de cada 5
+    // años de la permanente, 10 UMA $1,173 (solo Hoy Victoria), licencia digital $235 y 50% para adultos mayores, jubilados y
+    // pensionados (Ley de Hacienda art. 74 fr. II, solo Todo Sobre Autos): estimados, fuera de la calculadora.
+    tamps: {
+      slug: "tamaulipas", corto: "Tamaulipas", revisado: "2026-12-28",
+      dependencia: "Secretaría de Finanzas de Tamaulipas (Oficinas Fiscales)",
+      url: "https://finanzas.tamaulipas.gob.mx/pago-de-contribuciones/licencia-de-conducir/realizar-tramite.php",
+      // La cita para la foto se elige en el mismo trámite en línea (paso 5 de 6).
+      citas: "https://finanzas.tamaulipas.gob.mx/pago-de-contribuciones/licencia-de-conducir/realizar-tramite.php",
+      costosPdf: "https://finanzas.tamaulipas.gob.mx/uploads/2025/01/informacion-fiscal/COSTOS_DE_LIC_DE_CONDUCIR_2026_AGOSTO-DICIEMBRE.pdf",
+      uma: 117.31,
+      etiquetas: { unica: "Hasta cumplir 18 años" },
+      tipos: {
+        auto: { nombre: "Automovilista", costos: { 2: 938, permanente: 1642 }, uma: { 2: 8, permanente: 14 } },
+        chofer: { nombre: "Chofer particular", costos: { 2: 1173, permanente: 1994 }, uma: { 2: 10, permanente: 17 } },
+        moto: { nombre: "Motociclista", costos: { 2: 938, permanente: 1642 }, uma: { 2: 8, permanente: 14 } },
+        publico: { nombre: "Operador de transporte público", costos: { 2: 1408 }, uma: { 2: 12 } },
+        aprendiz: { nombre: "Aprendiz (de 16 años a la mayoría de edad)", costos: { unica: 938 }, uma: { unica: 8 }, duplicado: 0 }
+      },
+      permanente: true, duplicado: null,
+      // Descuento de motociclista: $800 por cualquier vigencia hasta el 31 dic 2026 (la página lo muestra solo hasta ese día).
+      promoMoto: { costo: 800, hasta: "2026-12-31" },
+      evaluacionPermanente: 1173, digital: 235, descuentoAdultosMayores: 0.5,
+      enero2026: { auto: { 2: 905, permanente: 1584 }, chofer: { 2: 1131, permanente: 1923 } }
+    },
+    // Coahuila (revisado el 28 dic 2026). Página oficial de costos del sistema de licencias de la SIDUM
+    // (licencias-coahuila.gob.mx/Informacion/Costos, abierta el 28 dic 2026), en pesos y no en UMA: particular (tipo A) $1,038 y
+    // $1,391 por 2 y 4 años la primera vez y $935 y $1,288 al renovar; público (B) $996 y $1,391, renovación $893 y $1,288;
+    // motociclista (C) $429 y $525, renovación $326 y $422; redes de transporte (D) $1,431 y $2,047, renovación $1,328 y $1,944;
+    // 50% solo en la particular para adultos mayores con INE, Tarjeta Mera Mera, ejidatarios (oficio de la CNC) y sindicato del
+    // gobierno estatal: $525 y $702, renovación $473 y $650. Coinciden Posta (20 feb 2026), Seguro Inteligente, tramite.com.mx
+    // (22 oct 2026) y Todo Sobre Autos (verificado el 30 sep 2026, actualizado el 21 dic 2026; Ley de Hacienda arts. 113, 53-D y
+    // 169). Posta llama "primera vez" a los $1,328 y $1,944 de D. Reposición: Posta dice que cuesta como la renovación y Todo Sobre
+    // Autos calcula unos $605: estimado, fuera de la calculadora. Sin licencia permanente.
+    coah: {
+      slug: "coahuila", corto: "Coahuila", revisado: "2026-12-28",
+      dependencia: "Secretaría de Infraestructura, Desarrollo Urbano y Movilidad de Coahuila (SIDUM)",
+      url: "https://licencias-coahuila.gob.mx/Informacion/Costos",
+      requisitos: "https://licencias-coahuila.gob.mx/Informacion/Requisitos",
+      citas: "https://licencias-coahuila.gob.mx/Cita",
+      modulos: "https://licencias-coahuila.gob.mx/Informacion/Modulos",
+      pagos: "https://www.pagafacil.gob.mx/",
+      tipos: {
+        A: { nombre: "Tipo A: particular, primera vez", costos: { 2: 1038, 4: 1391 } },
+        ARen: { nombre: "Tipo A: particular, renovación", costos: { 2: 935, 4: 1288 } },
+        ADesc: { nombre: "Tipo A con 50% de descuento, primera vez", costos: { 2: 525, 4: 702 } },
+        ADescRen: { nombre: "Tipo A con 50% de descuento, renovación", costos: { 2: 473, 4: 650 } },
+        C: { nombre: "Tipo C: motociclista, primera vez", costos: { 2: 429, 4: 525 } },
+        CRen: { nombre: "Tipo C: motociclista, renovación", costos: { 2: 326, 4: 422 } },
+        B: { nombre: "Tipo B: transporte público, primera vez", costos: { 2: 996, 4: 1391 } },
+        BRen: { nombre: "Tipo B: transporte público, renovación", costos: { 2: 893, 4: 1288 } },
+        D: { nombre: "Tipo D: redes de transporte (apps), primera vez", costos: { 2: 1431, 4: 2047 } },
+        DRen: { nombre: "Tipo D: redes de transporte (apps), renovación", costos: { 2: 1328, 4: 1944 } }
+      },
+      permanente: false, duplicado: null, reposicionEstimada: 605, examenIncluido: 84, fotoIncluida: 70
+    },
+    // Hidalgo (revisado el 28 dic 2026). Ley Estatal de Derechos art. 28 fr. I inciso b) y fr. III inciso c), en UMA de $117.31
+    // (Todo Sobre Autos, verificado el 1 oct 2026, con la ficha SSP/SSP/SSP/03 del RUTS actualizada el 2 jul 2026). Primera vez:
+    // automovilista (tipo B) $610 y $1,197 por 2 y 4 años, motociclista (C) $458 y $880, chofer (A) $763 y $1,424; renovación
+    // (canje): automovilista $458 y $880, motociclista $305 y $587, chofer $610 y $1,197; reposición $305 y $587 para cualquier tipo.
+    // Coinciden Ahorra Seguros (2026) y Seguro Inteligente (29 jul 2026); adn40 (17 may 2026) da la primera vez de A, B y C. La
+    // renovación de chofer solo la dan Ahorra Seguros y Seguro Inteligente. Permiso para menores $763 por 6 meses: adn40 y Todo
+    // Sobre Autos. Cupón de 10% para quien pagó el refrendo 2026 con Circula Seguro (Reglas de Control Vehicular 2026, regla 1.4.3):
+    // solo Todo Sobre Autos. Sin licencia permanente. La da la Secretaría de Seguridad Pública en 7 módulos.
+    hgo: {
+      slug: "hidalgo", corto: "Hidalgo", revisado: "2026-12-28",
+      dependencia: "Secretaría de Seguridad Pública de Hidalgo (módulos de licencias)",
+      url: "https://ruts.hidalgo.gob.mx/",
+      // En el RUTS se genera la línea de captura y se agenda el módulo (Seguro Inteligente; Todo Sobre Autos no confirma la cita).
+      citas: "https://ruts.hidalgo.gob.mx/",
+      pagos: "https://portaltributario.hidalgo.gob.mx/",
+      uma: 117.31,
+      tipos: {
+        B: { nombre: "Tipo B: automovilista, primera vez", costos: { 2: 610, 4: 1197 } },
+        BRen: { nombre: "Tipo B: automovilista, renovación", costos: { 2: 458, 4: 880 } },
+        C: { nombre: "Tipo C: motociclista, primera vez", costos: { 2: 458, 4: 880 } },
+        CRen: { nombre: "Tipo C: motociclista, renovación", costos: { 2: 305, 4: 587 } },
+        A: { nombre: "Tipo A: chofer, primera vez", costos: { 2: 763, 4: 1424 } },
+        ARen: { nombre: "Tipo A: chofer, renovación", costos: { 2: 610, 4: 1197 } },
+        menor: { nombre: "Permiso para menores de 16 y 17 años", costos: { "6m": 763 }, duplicado: 0 }
+      },
+      permanente: false, duplicado: 305, duplicadoPorVigencia: { 2: 305, 4: 587 }, cuponCirculaSeguro: 0.1
     }
   };
 

@@ -85,7 +85,7 @@ prueba("calculadora del costo", () => {
   const tabla = L.tablaLicencia("mex");
   assert.deepStrictEqual(tabla.vigencias, [1, 2, 3, 4]);
   assert.deepStrictEqual(tabla.filas.find(f => f.tipo === "permiso15").costos, [3694, null, null, null]);
-  assert.strictEqual(L.tablaLicencia("tamps"), null);
+  assert.strictEqual(L.tablaLicencia("son"), null);
 });
 
 prueba("páginas", () => {
@@ -506,6 +506,107 @@ prueba("páginas de Chihuahua, Guerrero y Baja California", () => {
     assert.ok(leer("README.md").includes("licencia/" + s), "README: " + s);
     assert.ok(leer("tramites/licencia/" + s + "/index.html").includes('href="../../../auto/tenencia/' + s + '/"'), "enlace a la tenencia: " + s);
   }
+});
+
+prueba("cifras 2026 de Tamaulipas", () => {
+  const p = L.paginaLicencia("tamps");
+  assert.strictEqual(p.nombre, "Tamaulipas"); assert.strictEqual(p.slug, "tamaulipas");
+  for (const u of [p.url, p.costosPdf]) assert.ok(new URL(u).hostname.endsWith(".tamaulipas.gob.mx"), u);
+  assert.deepStrictEqual(p.tipos.auto.costos, { 2: 938, permanente: 1642 });
+  assert.deepStrictEqual(p.tipos.moto.costos, p.tipos.auto.costos, "moto cuesta lo mismo que automovilista");
+  assert.deepStrictEqual(p.tipos.chofer.costos, { 2: 1173, permanente: 1994 });
+  assert.deepStrictEqual(p.tipos.publico.costos, { 2: 1408 });
+  assert.deepStrictEqual(p.tipos.aprendiz.costos, { unica: 938 });
+  assert.strictEqual(p.permanente, true); assert.strictEqual(p.duplicado, null);
+  // Todo sale de las UMA de la Ley de Hacienda, con la UMA 2026 de $117.31, redondeado al peso.
+  for (const [t, info] of Object.entries(p.tipos)) for (const [v, u] of Object.entries(info.uma)) {
+    assert.strictEqual(Math.round(u * p.uma), info.costos[v], `${t} ${v}: ${u} UMA`);
+  }
+  assert.strictEqual(Math.round(10 * p.uma), p.evaluacionPermanente, "evaluación de la permanente: 10 UMA");
+  assert.strictEqual(Math.round(2 * p.uma), p.digital, "licencia digital: 2 UMA");
+  // En enero de 2026 (UMA 2025 de $113.14) costaba menos, con las mismas UMA.
+  for (const [t, c] of Object.entries(p.enero2026)) for (const [v, antes] of Object.entries(c)) {
+    assert.strictEqual(Math.round(p.tipos[t].uma[v] * 113.14), antes, `${t} ${v} en enero de 2026`);
+  }
+  assert.deepStrictEqual(p.promoMoto, { costo: 800, hasta: "2026-12-31" });
+  let r = L.costoLicencia("tamps", { tipo: "auto", vigencia: "permanente" });
+  assert.strictEqual(r.total, 1642); assert.strictEqual(r.etiqueta, "Permanente"); assert.strictEqual(r.porAnio, null); assert.strictEqual(r.ajustada, false);
+  r = L.costoLicencia("tamps", { tipo: "publico", vigencia: "permanente" });
+  assert.strictEqual(r.vigencia, 2); assert.strictEqual(r.total, 1408); assert.strictEqual(r.ajustada, true, "transporte público solo por 2 años");
+  r = L.costoLicencia("tamps", { tipo: "aprendiz", vigencia: 2, duplicado: true });
+  assert.strictEqual(r.vigencia, "unica"); assert.strictEqual(r.total, 938); assert.strictEqual(r.etiqueta, "Hasta cumplir 18 años");
+  assert.deepStrictEqual(L.tablaLicencia("tamps").vigencias, [2, "unica", "permanente"]);
+});
+
+prueba("cifras 2026 de Coahuila", () => {
+  const p = L.paginaLicencia("coah");
+  assert.strictEqual(p.nombre, "Coahuila"); assert.strictEqual(p.slug, "coahuila");
+  for (const u of [p.url, p.citas, p.requisitos, p.modulos, p.pagos]) assert.ok(new URL(u).hostname.endsWith(".gob.mx"), u);
+  assert.deepStrictEqual(p.tipos.A.costos, { 2: 1038, 4: 1391 });
+  assert.deepStrictEqual(p.tipos.ARen.costos, { 2: 935, 4: 1288 });
+  assert.deepStrictEqual(p.tipos.C.costos, { 2: 429, 4: 525 }); assert.deepStrictEqual(p.tipos.CRen.costos, { 2: 326, 4: 422 });
+  assert.deepStrictEqual(p.tipos.B.costos, { 2: 996, 4: 1391 }); assert.deepStrictEqual(p.tipos.BRen.costos, { 2: 893, 4: 1288 });
+  assert.deepStrictEqual(p.tipos.D.costos, { 2: 1431, 4: 2047 }); assert.deepStrictEqual(p.tipos.DRen.costos, { 2: 1328, 4: 1944 });
+  assert.strictEqual(p.permanente, false);
+  // Renovar cuesta $103 menos en todos los tipos y vigencias.
+  for (const t of ["A", "B", "C", "D"]) for (const v of [2, 4]) assert.strictEqual(p.tipos[t].costos[v] - p.tipos[t + "Ren"].costos[v], 103, `${t} ${v}`);
+  // El 50% de la particular: la mitad más $5 a $7.
+  for (const [t, d] of [["A", "ADesc"], ["ARen", "ADescRen"]]) for (const v of [2, 4]) {
+    const extra = p.tipos[d].costos[v] - p.tipos[t].costos[v] / 2;
+    assert.ok(extra >= 5 && extra <= 7, `${d} ${v}: ${extra}`);
+  }
+  let r = L.costoLicencia("coah", { tipo: "A", vigencia: 4 });
+  assert.strictEqual(r.total, 1391); assert.strictEqual(r.porAnio, 348); assert.strictEqual(r.estimado, false);
+  r = L.costoLicencia("coah", { tipo: "CRen", vigencia: 3 });
+  assert.strictEqual(r.vigencia, 2); assert.strictEqual(r.total, 326); assert.strictEqual(r.ajustada, true);
+  assert.strictEqual(L.costoLicencia("coah", { tipo: "A", vigencia: "permanente" }).vigencia, 4, "sin permanente");
+  assert.deepStrictEqual(L.tablaLicencia("coah").vigencias, [2, 4]);
+});
+
+prueba("cifras 2026 de Hidalgo", () => {
+  const p = L.paginaLicencia("hgo");
+  assert.strictEqual(p.nombre, "Hidalgo"); assert.strictEqual(p.slug, "hidalgo");
+  for (const u of [p.url, p.pagos]) assert.ok(new URL(u).hostname.endsWith(".hidalgo.gob.mx"), u);
+  assert.deepStrictEqual(p.tipos.B.costos, { 2: 610, 4: 1197 }); assert.deepStrictEqual(p.tipos.BRen.costos, { 2: 458, 4: 880 });
+  assert.deepStrictEqual(p.tipos.C.costos, { 2: 458, 4: 880 }); assert.deepStrictEqual(p.tipos.CRen.costos, { 2: 305, 4: 587 });
+  assert.deepStrictEqual(p.tipos.A.costos, { 2: 763, 4: 1424 }); assert.deepStrictEqual(p.tipos.ARen.costos, { 2: 610, 4: 1197 });
+  assert.deepStrictEqual(p.tipos.menor.costos, { "6m": 763 });
+  assert.strictEqual(p.permanente, false); assert.deepStrictEqual(p.duplicadoPorVigencia, { 2: 305, 4: 587 });
+  // Cada escalón (chofer > automovilista > moto > reposición) es el siguiente de la misma tabla de UMA.
+  assert.deepStrictEqual(p.tipos.ARen.costos, p.tipos.B.costos); assert.deepStrictEqual(p.tipos.BRen.costos, p.tipos.C.costos);
+  assert.deepStrictEqual(p.tipos.CRen.costos, p.duplicadoPorVigencia);
+  assert.strictEqual(Math.round(5.2 * p.uma), 610, "automovilista de 2 años: 5.2 UMA");
+  let r = L.costoLicencia("hgo", { tipo: "B", vigencia: 2 });
+  assert.strictEqual(r.total, 610); assert.strictEqual(r.porAnio, 305);
+  r = L.costoLicencia("hgo", { tipo: "BRen", vigencia: 4, duplicado: true });
+  assert.strictEqual(r.costo, 880); assert.strictEqual(r.total, 880 + 305);
+  r = L.costoLicencia("hgo", { tipo: "menor", vigencia: 4, duplicado: true });
+  assert.strictEqual(r.vigencia, "6m"); assert.strictEqual(r.total, 763); assert.strictEqual(r.etiqueta, "6 meses");
+  assert.deepStrictEqual(L.tablaLicencia("hgo").vigencias, ["6m", 2, 4]);
+  // Datos raros en los tres estados nuevos: sin NaN y con un total positivo.
+  for (const c of ["tamps", "coah", "hgo"]) for (const e of [{}, { tipo: "zzz", vigencia: "abc" }, { tipo: "__proto__", vigencia: -3 }, { tipo: "constructor", vigencia: 1e30 }, { vigencia: "toString" }, { vigencia: 0.5 }, { tipo: null, vigencia: null, duplicado: "si" }, { vigencia: "x".repeat(500) }]) {
+    const x = L.costoLicencia(c, e);
+    finito(x, c + " " + JSON.stringify(e));
+    assert.ok(x.total > 0 && Number.isFinite(x.total), c + " " + JSON.stringify(e));
+  }
+});
+
+prueba("páginas de Tamaulipas, Coahuila e Hidalgo", () => {
+  const tam = leer("tramites/licencia/tamaulipas/index.html");
+  for (const m of ["$938", "$1,642", "$1,173", "$1,994", "$1,408", "$800", "31 de diciembre de 2026", "$905", "$1,584", "$235", "50%", "SF001", "COSTOS_DE_LIC_DE_CONDUCIR_2026_AGOSTO-DICIEMBRE.pdf", "estimad"]) assert.ok(tam.includes(m), "Tamaulipas: " + m);
+  const coa = leer("tramites/licencia/coahuila/index.html");
+  for (const m of ["$1,038", "$1,391", "$935", "$1,288", "$429", "$326", "$1,431", "$2,047", "$525", "$702", "$473", "$650", "Mera Mera", "$605", "6 de noviembre de 2018", "licencias-coahuila.gob.mx/Cita", "estimad"]) assert.ok(coa.includes(m), "Coahuila: " + m);
+  const hgo = leer("tramites/licencia/hidalgo/index.html");
+  for (const m of ["$610", "$1,197", "$458", "$880", "$305", "$587", "$763", "$1,424", "Circula Seguro", "10%", "certificado médico", "Tulancingo", "estimad"]) assert.ok(hgo.includes(m), "Hidalgo: " + m);
+  for (const s of ["tamaulipas", "coahuila", "hidalgo"]) {
+    assert.ok(leer("tramites/index.html").includes('href="licencia/' + s + '/"'), "índice de trámites: " + s);
+    assert.ok(leer("index.html").includes('href="tramites/licencia/' + s + '/"'), "portada: " + s);
+    assert.ok(leer("tramites/licencia/index.html").includes('<a class="tema" href="' + s + '/">'), "tarjeta en la lista: " + s);
+    assert.ok(leer("README.md").includes("licencia/" + s), "README: " + s);
+    assert.ok(leer("tramites/licencia/" + s + "/index.html").includes('href="../../../auto/tenencia/' + s + '/"'), "enlace a la tenencia: " + s);
+  }
+  // El descuento de motos de Tamaulipas solo se muestra hasta el 31 de diciembre de 2026.
+  assert.ok(/new Date\(\)\s*<=\s*new Date\(P\.promoMoto\.hasta \+ "T23:59:59"\)/.test(tam), "promoción con fecha");
 });
 
 console.log(`licencia.test.js: ${pruebas} pruebas pasaron`);

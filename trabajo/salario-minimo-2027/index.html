@@ -31,7 +31,7 @@
   <header>
     <span class="tag">Trabajo</span>
     <h1>Salario mínimo 2027 en México</h1>
-    <p class="lede">Ya se anunció: el salario mínimo 2027 sube <strong>10.5%</strong> y queda en <strong>$348.12 diarios</strong>, unos <strong>$10,588.65 al mes</strong>. En la zona libre de la frontera norte sube 5% y queda en <strong>$462.91 diarios</strong>. Rige <strong>a partir del 1 de enero de 2027</strong>; hasta el 31 de diciembre sigue el de 2026 ($315.04 y $440.87).</p>
+    <p class="lede">Ya se anunció: el salario mínimo 2027 sube <strong>10.5%</strong> y queda en <strong>$348.12 diarios</strong>, unos <strong>$10,588.65 al mes</strong>. En la zona libre de la frontera norte sube 5% y queda en <strong>$462.91 diarios</strong>. Rige <strong>a partir del 1 de enero de 2027</strong>; el de 2026 ($315.04 y $440.87) vale hasta el 31 de diciembre de 2026.</p>
     <p class="nota indep">Sitio independiente: no es una página del gobierno.</p>
   </header>
 
@@ -40,9 +40,9 @@
     <div class="tabla"><table>
       <thead><tr><th></th><th>Resto del país</th><th>Zona libre de la frontera norte</th></tr></thead>
       <tbody>
-        <tr><td>Salario mínimo 2026, por día (vigente)</td><td><strong>$315.04</strong></td><td><strong>$440.87</strong></td></tr>
+        <tr><td>Salario mínimo 2026, por día (hasta el 31 de diciembre de 2026)</td><td><strong>$315.04</strong></td><td><strong>$440.87</strong></td></tr>
         <tr><td>Aumento que tuvo en 2026</td><td>13%</td><td>5%</td></tr>
-        <tr><td>Salario mínimo 2027, por día (a partir del 1 de enero)</td><td><strong>$348.12</strong></td><td><strong>$462.91</strong></td></tr>
+        <tr><td>Salario mínimo 2027, por día (desde el 1 de enero de 2027)</td><td><strong>$348.12</strong></td><td><strong>$462.91</strong></td></tr>
         <tr><td>Aumento para 2027</td><td>10.5% (+$33.08 al día)</td><td>5% (+$22.04 al día)</td></tr>
         <tr><td>Al mes en 2027 (promedio de 30.42 días)</td><td>$10,588.65</td><td>$14,080.18</td></tr>
       </tbody>
@@ -63,7 +63,7 @@
       <label for="zona">Dónde trabajas
         <select id="zona"><option value="general" selected>Resto del país</option><option value="frontera">Zona libre de la frontera norte</option></select></label>
       <label for="cual">Año
-        <select id="cual"><option value="2026" selected>2026 (vigente hasta el 31 de diciembre)</option><option value="2027">2027 (a partir del 1 de enero)</option></select></label>
+        <select id="cual"><option value="2026" selected>2026 (hasta el 31 de diciembre de 2026)</option><option value="2027">2027 (desde el 1 de enero de 2027)</option></select></label>
       <p class="nota">El de 2027 es el anunciado el 7 de diciembre de 2026 y publicado en el Diario Oficial el 21 de diciembre de 2026.</p>
     </form>
     <div class="result" aria-live="polite">
@@ -124,13 +124,18 @@
 <script>
 const $ = id => document.getElementById(id);
 const A27 = Trabajo.DATOS.salarioMinimo.anuncio2027;
+// Las cifras de 2026 salen del historial y no de Calc.DATOS, para que la página siga bien cuando Calc.DATOS pase a 2027.
+const SM = Trabajo.DATOS.salarioMinimo;
+const D26 = { general: SM.historialGeneral[2026], frontera: SM.historialFrontera[2026] };
 // Desde el 1 de enero de 2027 la calculadora empieza en 2027.
-if (new Date() >= new Date("2027-01-01T00:00:00")) $("cual").value = "2027";
+const YA_2027 = new Date() >= new Date("2027-01-01T00:00:00");
+if (YA_2027) $("cual").value = "2027";
 function calcular() {
   const zona = $("zona").value, es2027 = $("cual").value === "2027";
-  const r = Trabajo.salarioMinimoPeriodos(es2027 ? { zona, diario: A27[zona === "frontera" ? "frontera" : "general"] } : { zona });
-  const hoy = Trabajo.salarioMinimoPeriodos({ zona });
-  $("tit").textContent = es2027 ? "Salario mínimo 2027 al mes (promedio), desde el 1 de enero" : "Salario mínimo 2026 al mes (promedio)";
+  const z = zona === "frontera" ? "frontera" : "general";
+  const hoy = Trabajo.salarioMinimoPeriodos({ zona, diario: D26[z] });
+  const r = es2027 ? Trabajo.salarioMinimoPeriodos({ zona, diario: A27[z] }) : hoy;
+  $("tit").textContent = es2027 ? (YA_2027 ? "Salario mínimo 2027 al mes (promedio)" : "Salario mínimo 2027 al mes (promedio), desde el 1 de enero") : "Salario mínimo 2026 al mes (promedio)";
   $("mes").textContent = mxn(r.mesPromedio);
   $("dia").textContent = mxn(r.diario) + (es2027 ? ` (+${mxn(Math.round((r.diario - hoy.diario) * 100) / 100)})` : "");
   $("sem").textContent = mxn(r.semana);
@@ -138,7 +143,9 @@ function calcular() {
   $("m30").textContent = mxn(r.mes30);
   $("anio").textContent = mxn(r.anio);
   const msg = [];
-  if (es2027) msg.push("Rige a partir del 1 de enero de 2027. Hasta el 31 de diciembre de 2026 te deben pagar al menos el de 2026.");
+  if (es2027 && !YA_2027) msg.push("Rige a partir del 1 de enero de 2027. Hasta el 31 de diciembre de 2026 te deben pagar al menos el de 2026.");
+  if (es2027 && YA_2027) msg.push("Es el que rige desde el 1 de enero de 2027: tu patrón te lo debe pagar sin que lo pidas.");
+  if (!es2027 && YA_2027) msg.push("Es el de 2026, que rigió hasta el 31 de diciembre de 2026. Desde el 1 de enero de 2027 te deben pagar al menos el de 2027.");
   $("msg").textContent = msg.join(" ");
 }
 $("f").addEventListener("input", calcular);

@@ -440,6 +440,91 @@
         menor: { nombre: "Permiso para menores de 16 y 17 años", costos: { "6m": 763 }, duplicado: 0 }
       },
       permanente: false, duplicado: 305, duplicadoPorVigencia: { 2: 305, 4: 587 }, cuponCirculaSeguro: 0.1
+    },
+    // Sinaloa (revisado el 30 dic 2026). Ley de Hacienda del Estado art. 48 fr. I, en UMA de $117.31, más 10% de Pro-Educación
+    // (art. 111): automovilista 5.30 y 10.60 UMA, $684 y $1,368 por 2 y 4 años; motociclista 5 y 10 UMA, $645 y $1,290; chofer
+    // (desde 21 años) 5.50 y 11 UMA, $710 y $1,419. Igual para primera vez, renovación y reposición. Coinciden Todo Sobre Autos
+    // (verificado el 1 oct 2026; también su guía de licencia de moto 2026), Tramita Seguro (UMA, actualizado el 3 dic 2026) y
+    // Cultura Colectiva (31 jul 2026; da $1,420 para el chofer de 4 años). Aprendiz de 16 y 17 años $684 (solo Todo Sobre Autos):
+    // estimado. Licencia permanente: 18 UMA más 10%, $2,323 (Decreto 374, P.O. 19 feb 2026), solo con el programa del SATES del
+    // 17 mar al 30 jun 2026, ya cerrado (adn40, 14 jun 2026; Todo Sobre Autos). Renovación en línea en Ciudadano Digital para
+    // licencias expedidas desde 2014; primera vez en persona, con cita en línea solo en Culiacán (Cultura Colectiva).
+    sin: {
+      slug: "sinaloa", corto: "Sinaloa", revisado: "2026-12-30",
+      dependencia: "Servicio de Administración Tributaria del Estado de Sinaloa (SATES) y Vialidad y Transportes",
+      url: "https://ciudadano.sinaloa.gob.mx/",
+      citas: "https://ciudadano.sinaloa.gob.mx/opciones-tramite/licenciaPrimeraVez",
+      enLinea: "https://ciudadano.sinaloa.gob.mx/",
+      retys: "https://retys.sinaloa.gob.mx/",
+      uma: 117.31, proEducacion: 0.1,
+      etiquetas: { unica: "Hasta cumplir 18 años" },
+      tipos: {
+        auto: { nombre: "Automovilista", costos: { 2: 684, 4: 1368 }, uma: { 2: 5.3, 4: 10.6 } },
+        moto: { nombre: "Motociclista", costos: { 2: 645, 4: 1290 }, uma: { 2: 5, 4: 10 } },
+        chofer: { nombre: "Chofer (desde 21 años)", costos: { 2: 710, 4: 1419 }, uma: { 2: 5.5, 4: 11 } },
+        aprendiz: { nombre: "Aprendiz (16 y 17 años)", costos: { unica: 684 }, estimado: true, duplicado: 0 }
+      },
+      permanente: false, duplicado: null,
+      // La permanente ya no se expide: fue un programa del 17 de marzo al 30 de junio de 2026.
+      permanenteCerrada: { costo: 2323, uma: 18, desde: "2026-03-17", hasta: "2026-06-30" }
+    },
+    // Sonora (revisado el 30 dic 2026). Ley de Hacienda del Estado art. 316; los totales ya traen las contribuciones que se cobran
+    // junto con el derecho. Automovilista $765, $1,208, $1,573, $1,924 y $2,763 por 1 a 5 años, igual al renovar: Todo Sobre Autos
+    // (fichas oficiales, verificado el 30 sep 2026) y El Imparcial (4 sep 2026). El Congresista (2 ene 2026) y Cultura Colectiva
+    // (31 jul 2026) dan $5 menos en todo ($760...$2,758): eran las cifras de principios de año. Chofer $1,197, $1,410, $1,846 y
+    // $2,270 por 1 a 4 años y reposición de chofer $705 (adn40, 19 ago 2026); El Congresista y Cultura Colectiva daban $1,192 a
+    // $2,265: estimado. Motociclista $650, $1,183 y $1,548 por 1 a 3 años (solo El Congresista, enero): estimado. Permiso de
+    // menores $2,858 y $4,184 por 1 y 2 años (Todo Sobre Autos; El Congresista $2,853 y $4,179). Reposición de moto $419 (El
+    // Congresista, estimado). Reposición de automovilista $490
+    // (Todo Sobre Autos; El Congresista $485). Jubilados, pensionados, 60+, socorristas y bomberos $377, $668 y $1,079 por 1, 3 y 5
+    // años; discapacidad $225, $516 y $927 (Todo Sobre Autos; El Congresista y Cultura Colectiva coinciden en los extremos).
+    // Seguro de responsabilidad civil de 1.5 UMA, $176, aparte (Cultura Colectiva, Tramita Seguro, El Imparcial). Envío de la
+    // renovación en línea $130 en Sonora y $290 al resto del país (Todo Sobre Autos, El Imparcial). 2027: Ahorra Seguros (24 dic
+    // 2026) dice que la cuota base sube cerca de 3.7% desde el 1 ene 2027, sin totales: una sola fuente, solo en el texto.
+    son: {
+      slug: "sonora", corto: "Sonora", revisado: "2026-12-30",
+      dependencia: "Secretaría de Hacienda de Sonora (Agencias y Subagencias Fiscales)",
+      url: "https://hacienda.sonora.gob.mx/",
+      citas: "https://hacienda.sonora.gob.mx/",
+      enLinea: "https://hacienda.sonora.gob.mx/",
+      tipos: {
+        auto: { nombre: "Automovilista", costos: { 1: 765, 2: 1208, 3: 1573, 4: 1924, 5: 2763 } },
+        autoMayor: { nombre: "Automovilista: jubilados, pensionados y 60+", costos: { 1: 377, 3: 668, 5: 1079 } },
+        autoDisc: { nombre: "Automovilista: persona con discapacidad", costos: { 1: 225, 3: 516, 5: 927 } },
+        chofer: { nombre: "Chofer", costos: { 1: 1197, 2: 1410, 3: 1846, 4: 2270 }, estimado: true, duplicado: 705 },
+        moto: { nombre: "Motociclista", costos: { 1: 650, 2: 1183, 3: 1548 }, estimado: true, duplicado: 419 },
+        menor: { nombre: "Permiso para menores de 16 y 17 años", costos: { 1: 2858, 2: 4184 } }
+      },
+      permanente: false, duplicado: 490, seguro: 176, envio: { sonora: 130, nacional: 290 }, aumento2027: 0.037
+    },
+    // San Luis Potosí (revisado el 30 dic 2026). Licencia permanente y gratis para quien vive en el estado (automovilista, chofer
+    // de servicio particular y motociclista), la primera vez y al renovar: página oficial de la Secretaría de Finanzas
+    // (finanzas.slp.gob.mx/licencia-de-conducir, actualizada el 17 feb 2026) y la de requisitos (enlacesipel.slp.gob.mx), adn40
+    // (17 feb 2026), TV Azteca (actualizada el 22 oct 2026), Todo Sobre Autos (5 oct 2026; Ley de Hacienda art. 66 fr. I, 0 UMA).
+    // Reposición $1,629 (página oficial de Finanzas y Ahorra Seguros; Todo Sobre Autos da $1,760 y Tramita Seguro $1,444).
+    // Permiso de menor $897 (página de requisitos y Ahorra Seguros; la página de Finanzas dice $824 y Todo Sobre Autos $931):
+    // estimado. Sin domicilio en el estado se paga por año: TV Azteca da automovilista $897, $1,295, $1,891 y $2,387 por 1 a 4
+    // años, chofer $969 a $2,674 y moto $755 a $1,820; Ahorra Seguros $924 a $2,444 y Todo Sobre Autos $931 más $515 por año:
+    // estimado. Servicio público: lo da la Secretaría de Comunicaciones y Transportes, fuera de la calculadora.
+    slp: {
+      slug: "san-luis-potosi", corto: "SLP", revisado: "2026-12-30",
+      dependencia: "Secretaría de Finanzas de San Luis Potosí (Oficinas Recaudadoras)",
+      url: "https://finanzas.slp.gob.mx/licencia-de-conducir/",
+      requisitos: "https://enlacesipel.slp.gob.mx/RequisitosLicencias",
+      // No hay cita para la licencia; la evaluación de manejo se agenda con la SCT estatal (solo Tramita Seguro).
+      citas: "https://citas.sctslp.gob.mx/",
+      etiquetas: { unica: "Pago único" },
+      tipos: {
+        auto: { nombre: "Automovilista (vives en SLP)", costos: { permanente: 0 } },
+        chofer: { nombre: "Chofer de servicio particular (vives en SLP)", costos: { permanente: 0 } },
+        moto: { nombre: "Motociclista (vives en SLP)", costos: { permanente: 0 } },
+        reposicion: { nombre: "Reposición por robo o extravío", costos: { unica: 1629 } },
+        menor: { nombre: "Permiso de menor (16 y 17 años)", costos: { unica: 897 }, estimado: true },
+        autoFuera: { nombre: "Automovilista sin domicilio en SLP", costos: { 1: 897, 2: 1295, 3: 1891, 4: 2387 }, estimado: true },
+        choferFuera: { nombre: "Chofer sin domicilio en SLP", costos: { 1: 969, 2: 1573, 3: 2106, 4: 2674 }, estimado: true },
+        motoFuera: { nombre: "Motociclista sin domicilio en SLP", costos: { 1: 755, 2: 1110, 3: 1465, 4: 1820 }, estimado: true }
+      },
+      permanente: true, gratisResidentes: true, duplicado: 1629
     }
   };
 

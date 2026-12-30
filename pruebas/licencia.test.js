@@ -30,9 +30,9 @@ prueba("los nombres salen de Tramites.ESTADOS", () => {
   assert.strictEqual(L.slugEstado("Michoacán"), "michoacan");
   for (const c of Object.keys(L.LICENCIAS)) assert.ok(T.ESTADOS.some(e => e.clave === c), c + " es una clave de Tramites.ESTADOS");
   assert.deepStrictEqual(lista.filter(e => e.lista).map(e => e.clave).sort(), Object.keys(L.LICENCIAS).sort());
-  assert.strictEqual(L.paginaLicencia("son"), null, "Sonora todavía no tiene página");
+  assert.strictEqual(L.paginaLicencia("tab"), null, "Tabasco todavía no tiene página");
   for (const x of ["xx", "", undefined, null, 5, "__proto__", "constructor", "hasOwnProperty"]) assert.strictEqual(L.paginaLicencia(x), null, String(x));
-  assert.strictEqual(L.costoLicencia("son", { tipo: "A", vigencia: 3 }), null);
+  assert.strictEqual(L.costoLicencia("tab", { tipo: "A", vigencia: 3 }), null);
 });
 
 prueba("cifras 2026 del Estado de México", () => {
@@ -85,7 +85,7 @@ prueba("calculadora del costo", () => {
   const tabla = L.tablaLicencia("mex");
   assert.deepStrictEqual(tabla.vigencias, [1, 2, 3, 4]);
   assert.deepStrictEqual(tabla.filas.find(f => f.tipo === "permiso15").costos, [3694, null, null, null]);
-  assert.strictEqual(L.tablaLicencia("son"), null);
+  assert.strictEqual(L.tablaLicencia("tab"), null);
 });
 
 prueba("páginas", () => {
@@ -119,10 +119,10 @@ prueba("vigencias especiales y etiquetas", () => {
   assert.strictEqual(L.etiquetaVigencia("canje", "jal"), "Refrendo (renovación)", "etiqueta propia del estado");
   assert.strictEqual(L.etiquetaVigencia("permanente", "ver"), "Permanente (50 años o más)");
   assert.strictEqual(L.etiquetaVigencia("canje", "__proto__"), "Renovación (canje)");
-  // Los estados con página: todas sus cifras son números positivos y sus vigencias son conocidas.
+  // Los estados con página: todas sus cifras son números positivos (o $0 donde la licencia es gratis para residentes) y sus vigencias son conocidas.
   for (const [c, p] of Object.entries(L.LICENCIAS)) for (const [k, t] of Object.entries(p.tipos)) {
     assert.strictEqual(L.vigencias(t).length, Object.keys(t.costos).length, `${c} ${k}: vigencias conocidas`);
-    for (const v of Object.values(t.costos)) assert.ok(Number.isInteger(Math.round(v * 100)) && Math.abs(v * 100 - Math.round(v * 100)) < 1e-6 && v > 0, `${c} ${k}: ${v} (pesos con centavos como mucho)`);
+    for (const v of Object.values(t.costos)) assert.ok(Number.isInteger(Math.round(v * 100)) && Math.abs(v * 100 - Math.round(v * 100)) < 1e-6 && (v > 0 || (v === 0 && p.gratisResidentes === true)), `${c} ${k}: ${v} (pesos con centavos como mucho)`);
   }
 });
 
@@ -607,6 +607,98 @@ prueba("páginas de Tamaulipas, Coahuila e Hidalgo", () => {
   }
   // El descuento de motos de Tamaulipas solo se muestra hasta el 31 de diciembre de 2026.
   assert.ok(/new Date\(\)\s*<=\s*new Date\(P\.promoMoto\.hasta \+ "T23:59:59"\)/.test(tam), "promoción con fecha");
+});
+
+prueba("cifras 2026 de Sinaloa", () => {
+  const p = L.paginaLicencia("sin");
+  assert.strictEqual(p.nombre, "Sinaloa"); assert.strictEqual(p.slug, "sinaloa");
+  for (const u of [p.url, p.citas, p.enLinea, p.retys]) assert.ok(new URL(u).hostname.endsWith(".sinaloa.gob.mx"), u);
+  assert.deepStrictEqual(p.tipos.auto.costos, { 2: 684, 4: 1368 });
+  assert.deepStrictEqual(p.tipos.moto.costos, { 2: 645, 4: 1290 });
+  assert.deepStrictEqual(p.tipos.chofer.costos, { 2: 710, 4: 1419 });
+  assert.deepStrictEqual(p.tipos.aprendiz.costos, { unica: 684 }); assert.strictEqual(p.tipos.aprendiz.estimado, true);
+  // UMA de la Ley de Hacienda (art. 48) más 10% de Pro-Educación (art. 111), redondeado al peso.
+  for (const [t, info] of Object.entries(p.tipos)) if (info.uma) for (const [v, u] of Object.entries(info.uma)) {
+    assert.strictEqual(Math.round(u * p.uma * (1 + p.proEducacion)), info.costos[v], `${t} ${v}: ${u} UMA`);
+  }
+  assert.strictEqual(Math.round(p.permanenteCerrada.uma * p.uma * 1.1), p.permanenteCerrada.costo, "permanente: 18 UMA más 10%");
+  assert.strictEqual(p.permanente, false, "el programa de la permanente cerró el 30 de junio de 2026");
+  let r = L.costoLicencia("sin", { tipo: "auto", vigencia: 4 });
+  assert.strictEqual(r.total, 1368); assert.strictEqual(r.porAnio, 342);
+  r = L.costoLicencia("sin", { tipo: "chofer", vigencia: "permanente" });
+  assert.strictEqual(r.vigencia, 4); assert.strictEqual(r.ajustada, true);
+  r = L.costoLicencia("sin", { tipo: "aprendiz", vigencia: 2 });
+  assert.strictEqual(r.vigencia, "unica"); assert.strictEqual(r.total, 684); assert.strictEqual(r.estimado, true);
+  assert.deepStrictEqual(L.tablaLicencia("sin").vigencias, [2, 4, "unica"]);
+});
+
+prueba("cifras 2026 de Sonora", () => {
+  const p = L.paginaLicencia("son");
+  assert.strictEqual(p.nombre, "Sonora"); assert.strictEqual(p.slug, "sonora");
+  for (const u of [p.url, p.citas, p.enLinea]) assert.ok(new URL(u).hostname.endsWith(".sonora.gob.mx"), u);
+  assert.deepStrictEqual(p.tipos.auto.costos, { 1: 765, 2: 1208, 3: 1573, 4: 1924, 5: 2763 });
+  assert.deepStrictEqual(p.tipos.autoMayor.costos, { 1: 377, 3: 668, 5: 1079 });
+  assert.deepStrictEqual(p.tipos.autoDisc.costos, { 1: 225, 3: 516, 5: 927 });
+  assert.deepStrictEqual(p.tipos.chofer.costos, { 1: 1197, 2: 1410, 3: 1846, 4: 2270 });
+  assert.deepStrictEqual(p.tipos.moto.costos, { 1: 650, 2: 1183, 3: 1548 });
+  assert.deepStrictEqual(p.tipos.menor.costos, { 1: 2858, 2: 4184 });
+  assert.strictEqual(p.tipos.chofer.estimado, true); assert.strictEqual(p.tipos.moto.estimado, true);
+  assert.strictEqual(p.tipos.auto.estimado, undefined);
+  assert.strictEqual(p.duplicado, 490); assert.strictEqual(p.seguro, 176); assert.deepStrictEqual(p.envio, { sonora: 130, nacional: 290 });
+  assert.strictEqual(Math.round(1.5 * 117.31), p.seguro, "seguro: 1.5 UMA");
+  assert.strictEqual(p.permanente, false);
+  let r = L.costoLicencia("son", { tipo: "auto", vigencia: 5 });
+  assert.strictEqual(r.total, 2763); assert.strictEqual(r.porAnio, 553); assert.strictEqual(r.ahorro, 765 * 5 - 2763);
+  r = L.costoLicencia("son", { tipo: "chofer", vigencia: 5, duplicado: true });
+  assert.strictEqual(r.vigencia, 4); assert.strictEqual(r.total, 2270 + 705); assert.strictEqual(r.estimado, true);
+  r = L.costoLicencia("son", { tipo: "autoMayor", vigencia: 2 });
+  assert.strictEqual(r.vigencia, 1); assert.strictEqual(r.total, 377); assert.strictEqual(r.ajustada, true);
+  assert.deepStrictEqual(L.tablaLicencia("son").vigencias, [1, 2, 3, 4, 5]);
+});
+
+prueba("cifras 2026 de San Luis Potosí", () => {
+  const p = L.paginaLicencia("slp");
+  assert.strictEqual(p.nombre, "San Luis Potosí"); assert.strictEqual(p.slug, "san-luis-potosi");
+  for (const u of [p.url, p.requisitos, p.citas]) assert.ok(new URL(u).hostname.endsWith(".gob.mx"), u);
+  for (const t of ["auto", "chofer", "moto"]) assert.deepStrictEqual(p.tipos[t].costos, { permanente: 0 }, t);
+  assert.deepStrictEqual(p.tipos.reposicion.costos, { unica: 1629 });
+  assert.deepStrictEqual(p.tipos.menor.costos, { unica: 897 }); assert.strictEqual(p.tipos.menor.estimado, true);
+  assert.deepStrictEqual(p.tipos.autoFuera.costos, { 1: 897, 2: 1295, 3: 1891, 4: 2387 });
+  assert.deepStrictEqual(p.tipos.choferFuera.costos, { 1: 969, 2: 1573, 3: 2106, 4: 2674 });
+  assert.deepStrictEqual(p.tipos.motoFuera.costos, { 1: 755, 2: 1110, 3: 1465, 4: 1820 });
+  for (const t of ["autoFuera", "choferFuera", "motoFuera"]) assert.strictEqual(p.tipos[t].estimado, true, t);
+  assert.strictEqual(p.permanente, true); assert.strictEqual(p.gratisResidentes, true);
+  let r = L.costoLicencia("slp", { tipo: "auto", vigencia: 3 });
+  assert.strictEqual(r.vigencia, "permanente"); assert.strictEqual(r.total, 0); assert.strictEqual(r.porAnio, null); assert.strictEqual(r.etiqueta, "Permanente");
+  r = L.costoLicencia("slp", { tipo: "autoFuera", vigencia: 4 });
+  assert.strictEqual(r.total, 2387); assert.strictEqual(r.estimado, true);
+  r = L.costoLicencia("slp", { tipo: "menor" });
+  assert.strictEqual(r.total, 897); assert.strictEqual(r.etiqueta, "Pago único");
+  assert.deepStrictEqual(L.tablaLicencia("slp").vigencias, [1, 2, 3, 4, "unica", "permanente"]);
+  // Datos raros en los tres estados nuevos: sin NaN; en SLP la licencia de residente puede costar $0.
+  for (const c of ["sin", "son", "slp"]) for (const e of [{}, { tipo: "zzz", vigencia: "abc" }, { tipo: "__proto__", vigencia: -3 }, { tipo: "constructor", vigencia: 1e30 }, { vigencia: "toString" }, { vigencia: 0.5 }, { tipo: null, vigencia: null, duplicado: "si" }, { vigencia: "x".repeat(500) }]) {
+    const x = L.costoLicencia(c, e);
+    finito(x, c + " " + JSON.stringify(e));
+    assert.ok(x.total >= 0 && Number.isFinite(x.total), c + " " + JSON.stringify(e));
+    if (c !== "slp") assert.ok(x.total > 0, c + " " + JSON.stringify(e));
+  }
+});
+
+prueba("páginas de Sinaloa, Sonora y San Luis Potosí", () => {
+  const sin = leer("tramites/licencia/sinaloa/index.html");
+  for (const m of ["$684", "$1,368", "$645", "$1,290", "$710", "$1,419", "$2,323", "30 de junio de 2026", "Pro-Educación", "Ciudadano Digital", "2014", "RH", "estimad"]) assert.ok(sin.includes(m), "Sinaloa: " + m);
+  const son = leer("tramites/licencia/sonora/index.html");
+  for (const m of ["$765", "$1,208", "$1,573", "$1,924", "$2,763", "$377", "$1,079", "$225", "$927", "$1,197", "$2,270", "$650", "$2,858", "$4,184", "$490", "$176", "$130", "$290", "$760", "3.7%", "estimad"]) assert.ok(son.includes(m), "Sonora: " + m);
+  const slp = leer("tramites/licencia/san-luis-potosi/index.html");
+  for (const m of ["gratis", "permanente", "$1,629", "$1,760", "$897", "$824", "$2,387", "Carta Compromiso", "Oficinas Recaudadoras", "finanzas.slp.gob.mx/licencia-de-conducir", "estimad"]) assert.ok(slp.includes(m), "San Luis Potosí: " + m);
+  for (const s of ["sinaloa", "sonora", "san-luis-potosi"]) {
+    assert.ok(leer("tramites/index.html").includes('href="licencia/' + s + '/"'), "índice de trámites: " + s);
+    assert.ok(leer("index.html").includes('href="tramites/licencia/' + s + '/"'), "portada: " + s);
+    assert.ok(leer("tramites/licencia/index.html").includes('<a class="tema" href="' + s + '/">'), "tarjeta en la lista: " + s);
+    assert.ok(!leer("tramites/licencia/index.html").includes(L.paginaLicencia({ sinaloa: "sin", sonora: "son", "san-luis-potosi": "slp" }[s]).nombre + ' <span class="nota">(próximamente)'), "sin próximamente: " + s);
+    assert.ok(leer("README.md").includes("licencia/" + s), "README: " + s);
+    assert.ok(leer("tramites/licencia/" + s + "/index.html").includes('href="../../../auto/tenencia/' + s + '/"'), "enlace a la tenencia: " + s);
+  }
 });
 
 console.log(`licencia.test.js: ${pruebas} pruebas pasaron`);

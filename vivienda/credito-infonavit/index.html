@@ -120,7 +120,7 @@
     <h2>Lo que aporta tu patrón</h2>
     <p>La Ley del Infonavit (artículo 29, fracción II) dice que tu patrón debe aportar <strong>5% de tu salario</strong> a tu Subcuenta de Vivienda, con un tope de 25 UMA al día. Ese dinero es tuyo: si no lo usas en un crédito, al pensionarte se usa para tu pensión o te lo entregan, según tu régimen (Ley 73 o Ley 97). Así lo dice el artículo 40 de la Ley del Infonavit. Revisa cuál te toca en <a href="../../retiro/ley-73-vs-ley-97/">Ley 73 o Ley 97</a>.</p>
     <p><strong>Ejemplo con los datos cargados:</strong> con un sueldo de $12,000 al mes, tu salario diario es $400. Con las prestaciones mínimas de ley (15 días de aguinaldo y 12 de vacaciones con 25% de prima), tu salario integrado es de unos $419.72 al día. Tu patrón aporta 419.72 × 365 × 5% = <strong>$7,659.89 al año</strong>, unos $1,276.65 por bimestre. En 5 años serían $38,299.45, sin contar rendimientos ni aumentos de sueldo.</p>
-    <p>Si tu salario integrado queda abajo del salario mínimo de tu zona, usamos ese mínimo, porque la Ley del Seguro Social (artículo 28) no deja cotizar con menos. En 2026 es de $315.04 al día en la mayor parte del país y de <strong>$440.87 al día en la Zona Libre de la Frontera Norte</strong> (Conasami, Diario Oficial del 9 de diciembre de 2025). Por eso en la frontera norte la aportación mínima es mayor: con el mismo sueldo de $12,000, tu salario integrado ($419.72) queda abajo del mínimo de esa zona y la aportación se calcula con $440.87, unos $8,045.88 al año. Escoge tu zona en la calculadora.</p>
+    <p>Si tu salario integrado queda abajo del salario mínimo de tu zona, usamos ese mínimo, porque la Ley del Seguro Social (artículo 28) no deja cotizar con menos. Desde el 1 de enero de 2027 es de $348.12 al día en la mayor parte del país y de <strong>$462.91 al día en la Zona Libre de la Frontera Norte</strong> (Conasami, Diario Oficial del 21 de diciembre de 2026). Por eso en la frontera norte la aportación mínima es mayor: con el mismo sueldo de $12,000, tu salario integrado ($419.72) queda abajo del mínimo de esa zona y la aportación se calcula con $462.91, unos $8,448.11 al año. Escoge tu zona en la calculadora.</p>
 
     <h2>Cambios recientes</h2>
     <p>Según notas de medios especializados, el 5 de agosto de 2026 se publicó en el Diario Oficial un cambio a los anexos de las Reglas para el Otorgamiento de Créditos del Infonavit. Entre otras cosas, acepta la CURP con datos biométricos como identificación y pide una constancia de asesoría o educación financiera del Infonavit. No cambia montos, tasas ni plazos. Revisa la lista vigente de documentos en el portal del Infonavit.</p>
@@ -168,7 +168,7 @@ function calcular() {
   $("acum").textContent = mxn(r.acumulado);
   const msg = [];
   if (r.sinSueldo) msg.push("Escribe tu sueldo mensual para calcular.");
-  if (r.conPiso) msg.push(`Tu salario integrado queda abajo del salario mínimo de tu zona, así que usamos el mínimo de 2026: ${mxn(r.piso)} al día.`);
+  if (r.conPiso) msg.push(`Tu salario integrado queda abajo del salario mínimo de tu zona, así que usamos el mínimo de 2027: ${mxn(r.piso)} al día.`);
   if (r.topado) msg.push("Tu salario pasa del tope de 25 UMA al día: la aportación se calcula solo hasta ese tope.");
   if (r.recortado) msg.push("Alguna cantidad está fuera de rango y la ajustamos: sueldo hasta $1,000,000,000 y hasta 40 años.");
   $("msg").textContent = msg.join(" ");

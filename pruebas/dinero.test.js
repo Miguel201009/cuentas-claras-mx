@@ -13,7 +13,7 @@ const finito = (r, msg) => {
 };
 
 // ---------- Datos oficiales ----------
-assert.strictEqual(D.DATOS.retencionIsr, 0.009, "retención 2026: 0.90% (LIF 2026; número de artículo por confirmar)");
+assert.strictEqual(D.DATOS.retencionIsr, 0.0068, "retención 2027: 0.68% (LIF 2027, DOF 13 nov 2026; en 2026 fue 0.90%)");
 // Límite exento del art. 93 fr. XX LISR: 5 UMA x 365 = 5 x 117.31 x 365 = 214,090.75.
 assert.strictEqual(D.limiteExento(), 214090.75);
 assert.strictEqual(D.DATOS.ipabUdis, 400000, "IPAB: 400 mil UDIS");
@@ -22,15 +22,15 @@ cerca(D.DATOS.ipabUdis * D.DATOS.udi.valor, 3544119.20, "IPAB en pesos con la UD
 
 // ---------- Rendimiento y retención ----------
 // $100,000 al 7.2% por 360 días: intereses 100,000 x 0.072 x 360/360 = 7,200.
-// Retención: 100,000 x 0.009 x 360/365 = 887.67. Neto: 6,312.33.
+// Retención: 100,000 x 0.0068 x 360/365 = 670.68. Neto: 6,529.32.
 let r = D.rendimiento({ monto: 100000, tasaAnual: 7.2, dias: 360 });
 cerca(r.bruto, 7200, "intereses brutos");
-cerca(r.isr, 887.67, "retención 0.90% proporcional a 360 días");
-cerca(r.neto, 6312.33, "ganancia neta");
-cerca(r.final, 106312.33, "total al final");
-// Un año completo (365 días): la retención es exactamente 0.90% del capital.
+cerca(r.isr, 670.68, "retención 0.68% proporcional a 360 días");
+cerca(r.neto, 6529.32, "ganancia neta");
+cerca(r.final, 106529.32, "total al final");
+// Un año completo (365 días): la retención es exactamente 0.68% del capital.
 r = D.rendimiento({ monto: 100000, tasaAnual: 7.2, dias: 365 });
-cerca(r.isr, 900, "retención de un año = 900");
+cerca(r.isr, 680, "retención de un año = 680");
 // Tasa menor que la retención: la retención no pasa de los intereses (no hay ganancia negativa).
 // 100,000 x 0.005 x 365/360 = 506.94 de intereses; la retención sobre capital sería 900.
 r = D.rendimiento({ monto: 100000, tasaAnual: 0.5, dias: 365 });
@@ -45,20 +45,20 @@ cerca(D.perdidaInflacion(10000, 0, 365), 0, "sin inflación no hay pérdida");
 
 // Ejemplo de la página CETES vs. banco: $50,000 a 28 días, CETES 6%, banco 4%, inflación 3.5%.
 // CETES: 50,000 x 0.06 x 28/360 = 233.33. Banco: 50,000 x 0.04 x 28/360 = 155.56.
-// Retención: 50,000 x 0.009 x 28/365 = 34.52. Netos: 198.81 y 121.04 (diferencia 77.78).
-// Inflación: 50,000 x (1.035^(28/365) - 1) = 132.12. Después de inflación: +66.69 y -11.09.
+// Retención: 50,000 x 0.0068 x 28/365 = 26.08. Netos: 207.25 y 129.47 (diferencia 77.78).
+// Inflación: 50,000 x (1.035^(28/365) - 1) = 132.12. Después de inflación: +75.13 y -2.65.
 let c = D.compararAhorro({ monto: 50000, dias: 28, tasaCetes: 6, tasaBanco: 4, inflacion: 3.5 });
 cerca(c.cetes.bruto, 233.33, "CETES brutos");
 cerca(c.banco.bruto, 155.56, "banco brutos");
-cerca(c.cetes.isr, 34.52, "retención CETES");
-cerca(c.banco.isr, 34.52, "retención banco");
-cerca(c.cetes.neto, 198.81, "CETES netos");
-cerca(c.banco.neto, 121.04, "banco netos");
+cerca(c.cetes.isr, 26.08, "retención CETES");
+cerca(c.banco.isr, 26.08, "retención banco");
+cerca(c.cetes.neto, 207.25, "CETES netos");
+cerca(c.banco.neto, 129.47, "banco netos");
 cerca(c.diferencia, 77.78, "diferencia");
 assert.strictEqual(c.mejor, "cetes");
 cerca(c.perdidaInflacion, 132.12, "inflación 28 días");
-cerca(c.realCetes, 66.69, "CETES después de inflación");
-cerca(c.realBanco, -11.09, "banco después de inflación");
+cerca(c.realCetes, 75.13, "CETES después de inflación");
+cerca(c.realBanco, -2.65, "banco después de inflación");
 assert.strictEqual(c.recortado, false);
 assert.strictEqual(c.bajoMinimoCetes, false);
 // El banco gana si su tasa es mayor
@@ -68,23 +68,23 @@ assert.strictEqual(D.compararAhorro({ monto: 50000, dias: 28, tasaCetes: 6, tasa
 assert.strictEqual(D.compararAhorro({ monto: 50, dias: 28, tasaCetes: 6, tasaBanco: 4, inflacion: 3.5 }).bajoMinimoCetes, true);
 
 // Cuenta de ahorro, nómina o cheques con saldo menor a 5 UMA al año: intereses exentos, sin retención (art. 93 fr. XX LISR).
-// Mismo ejemplo: el banco deja 155.56 completos. Diferencia con CETES: 198.81 - 155.56 = 43.26 (con decimales: 43.257).
+// Mismo ejemplo: el banco deja 155.56 completos. Diferencia con CETES: 207.25 - 155.56 = 51.70 (con decimales: 51.696).
 // Después de inflación el banco gana 155.56 - 132.12 = 23.43.
 c = D.compararAhorro({ monto: 50000, dias: 28, tasaCetes: 6, tasaBanco: 4, inflacion: 3.5, bancoExento: true });
 assert.strictEqual(c.bancoExento, true);
 assert.strictEqual(c.pasaLimiteExento, false);
 assert.strictEqual(c.banco.isr, 0);
 cerca(c.banco.neto, 155.56, "banco exento: sin retención");
-cerca(c.cetes.isr, 34.52, "a CETES sí le retienen");
-cerca(c.diferencia, 43.26, "diferencia con cuenta exenta");
+cerca(c.cetes.isr, 26.08, "a CETES sí le retienen");
+cerca(c.diferencia, 51.70, "diferencia con cuenta exenta");
 cerca(c.realBanco, 23.43, "banco exento después de inflación");
 assert.strictEqual(c.mejor, "cetes");
-// Justo en el límite (214,090.75) sigue exento; un peso arriba ya no: 214,091.75 x 0.009 x 28/365 = 147.81.
+// Justo en el límite (214,090.75) sigue exento; un peso arriba ya no: 214,091.75 x 0.0068 x 28/365 = 111.68.
 assert.strictEqual(D.compararAhorro({ monto: 214090.75, dias: 28, tasaCetes: 6, tasaBanco: 4, inflacion: 3.5, bancoExento: true }).banco.isr, 0);
 c = D.compararAhorro({ monto: 214091.75, dias: 28, tasaCetes: 6, tasaBanco: 4, inflacion: 3.5, bancoExento: true });
 assert.strictEqual(c.bancoExento, false);
 assert.strictEqual(c.pasaLimiteExento, true);
-cerca(c.banco.isr, 147.81, "arriba del límite se calcula con retención");
+cerca(c.banco.isr, 111.68, "arriba del límite se calcula con retención");
 // Sin marcar la casilla, todo sigue igual que antes; un texto "true" no cuenta como casilla marcada.
 assert.strictEqual(D.compararAhorro({ monto: 50000, dias: 28, tasaCetes: 6, tasaBanco: 4, inflacion: 3.5, bancoExento: "true" }).bancoExento, false);
 

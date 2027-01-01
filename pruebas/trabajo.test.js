@@ -126,7 +126,7 @@ cerca(h.total, 1350, "total de la semana");
 assert.strictEqual(h.excede, false);
 assert.strictEqual(h.jornadaSemanal, 48);
 cerca(h.exentoTopeSemana, 586.55, "5 UMA por semana");
-cerca(h.exentoTopeSemanaSalarioMinimo, 1575.20, "5 salarios mínimos por semana (315.04 x 5)");
+cerca(h.exentoTopeSemanaSalarioMinimo, 1740.60, "5 salarios mínimos por semana (348.12 x 5)");
 // ISR del ejemplo: gana más del mínimo; libre la mitad de las horas dobles (900 / 2 = 450, menos que 586.55).
 // Las 3 horas triples pagan ISR completo: 1,350 - 450 = 900.
 assert.strictEqual(h.ganaMinimo, false);
@@ -138,13 +138,13 @@ h = T.horasExtra({ salarioMensual: 30000, horasJornada: 8, horas: 12, anio: 2026
 cerca(h.total, 3375, "total con sueldo alto");
 cerca(h.exento, 586.55, "libre topado a 5 UMA");
 cerca(h.gravado, 2788.45, "gravado con sueldo alto");
-// Salario mínimo general: 315.04 x 30 = 9,451.20 al mes; hora 39.38; doble 78.76; triple 118.14.
-// Las 9 dobles (708.84) no pagan ISR; las 3 triples (354.42) sí.
-h = T.horasExtra({ salarioMensual: 9451.20, horasJornada: 8, horas: 12, anio: 2026 });
+// Salario mínimo general 2027: 348.12 x 30 = 10,443.60 al mes; hora 43.515; doble 87.03; triple 130.545.
+// Las 9 dobles (783.27) no pagan ISR; las 3 triples (391.635) sí.
+h = T.horasExtra({ salarioMensual: 10443.60, horasJornada: 8, horas: 12, anio: 2026 });
 assert.strictEqual(h.ganaMinimo, true);
-cerca(h.pagoDobles, 708.84, "dobles con salario mínimo");
-cerca(h.exento, 708.84, "con salario mínimo las dobles no pagan ISR");
-cerca(h.gravado, 354.42, "con salario mínimo las triples sí pagan ISR");
+cerca(h.pagoDobles, 783.27, "dobles con salario mínimo");
+cerca(h.exento, 783.27, "con salario mínimo las dobles no pagan ISR");
+cerca(h.gravado, 391.635, "con salario mínimo las triples sí pagan ISR");
 // Sin sueldo no hay nada libre ni gravado
 h = T.horasExtra({ salarioMensual: 0, horasJornada: 8, horas: 12 });
 assert.strictEqual(h.ganaMinimo, false);
@@ -252,12 +252,12 @@ assert.strictEqual(T.incapacidadImss({ monto: 15000, dias: 10, semanas: 5, event
 assert.strictEqual(T.incapacidadImss({ monto: 15000, dias: 10, semanas: "" }).cumple, null);
 // SBC directo, con tope de 25 UMA y piso del mínimo
 cerca(T.incapacidadImss({ dato: "sbc", monto: 5000, dias: 4, semanas: 10 }).sbc, 2932.75, "tope 25 UMA");
-cerca(T.incapacidadImss({ dato: "sbc", monto: 100, dias: 4, semanas: 10 }).sbc, 315.04, "piso salario mínimo");
-cerca(T.incapacidadImss({ dato: "sbc", monto: 100, dias: 4, semanas: 10, zona: "frontera" }).sbc, 440.87, "piso frontera");
+cerca(T.incapacidadImss({ dato: "sbc", monto: 100, dias: 4, semanas: 10 }).sbc, 348.12, "piso salario mínimo");
+cerca(T.incapacidadImss({ dato: "sbc", monto: 100, dias: 4, semanas: 10, zona: "frontera" }).sbc, 462.91, "piso frontera");
 // Máximo: 78 semanas en enfermedad, 52 en riesgo
 assert.strictEqual(T.incapacidadImss({ monto: 15000, dias: 9999, semanas: 10 }).dias, 546);
 assert.strictEqual(T.incapacidadImss({ tipo: "riesgo", monto: 15000, dias: 9999 }).dias, 364);
-cerca(T.incapacidadImss({ monto: 15000, dias: 1 }).cuentaBancaria, 2835.36, "9 salarios mínimos");
+cerca(T.incapacidadImss({ monto: 15000, dias: 1 }).cuentaBancaria, 3133.08, "9 salarios mínimos (9 x 348.12)");
 assert.strictEqual(T.incapacidadImss({ monto: 0, dias: 5 }).ok, false);
 [{}, { monto: -1 }, { monto: "x", dias: "y" }, { monto: 1e300, dias: 1e300, semanas: 1e300 }, { monto: 5000, dias: NaN, semanas: -4 }]
   .forEach((e, i) => { const r = T.incapacidadImss(e); if (r.ok) finito(r, "incapacidad rara " + i); });
@@ -307,12 +307,12 @@ assert.strictEqual(T.liquidacionDespido({ salarioMensual: 0, ingreso: C.fecha("2
 cerca(T.isrTarifa(T.DATOS.nomina.semanal, 2333.33), 171.22, "ISR semanal");
 cerca(T.isrTarifa(T.DATOS.nomina.quincenal, 5000), 366.91, "ISR quincenal");
 assert.strictEqual(T.isrTarifa(T.DATOS.nomina.semanal, 0), 0);
-let nm = T.nominaPeriodos({ monto: 10000, periodo: "mensual" });
-cerca(nm.semana.subsidio, 123.34, "subsidio semanal 535.65 / 30.4 x 7");
-cerca(nm.quincena.subsidio, 264.3, "subsidio quincenal");
-cerca(nm.semana.isrRetenido, 47.88, "ISR semana con subsidio");
-cerca(nm.quincena.isrRetenido, 102.61, "ISR quincena con subsidio");
-cerca(nm.mes.neto, 9554.1, "mismo neto mensual que sueldo neto");
+let nm = T.nominaPeriodos({ monto: 11000, periodo: "mensual" });
+cerca(nm.semana.subsidio, 146.33, "subsidio semanal 635.50 / 30.4 x 7");
+cerca(nm.quincena.subsidio, 313.57, "subsidio quincenal 635.50 / 30.4 x 15");
+cerca(nm.semana.isrRetenido, 50.28, "ISR semana con subsidio");                 // 196.61 - 146.33
+cerca(nm.quincena.isrRetenido, 107.74, "ISR quincena con subsidio");            // 421.31 - 313.57
+cerca(nm.mes.neto, 10515.91, "mismo neto mensual que sueldo neto");
 // Ejemplo de la página: $3,500 a la semana
 nm = T.nominaPeriodos({ monto: 3500, periodo: "semanal" });
 cerca(nm.sd, 500, "salario diario");
@@ -324,12 +324,12 @@ cerca(nm.quincena.bruto, 7500, "quincena bruta");
 cerca(nm.quincena.isrTarifa, 709.86, "ISR quincena 7,500");
 cerca(nm.quincena.neto, 6592.88, "neto quincena");
 // Salario mínimo: sin ISR ni IMSS; la cifra mensual de la CONASAMI con la casilla
-nm = T.nominaPeriodos({ monto: 315.04, periodo: "diario" });
-assert.strictEqual(nm.soloMinimo, true); cerca(nm.semana.neto, 2205.28, "7 x 315.04");
-assert.strictEqual(T.nominaPeriodos({ monto: 9582.47, ganaMinimo: true }).soloMinimo, true);
-assert.strictEqual(T.nominaPeriodos({ monto: 9582.47 }).soloMinimo, false);
+nm = T.nominaPeriodos({ monto: 348.12, periodo: "diario" });
+assert.strictEqual(nm.soloMinimo, true); cerca(nm.semana.neto, 2436.84, "7 x 348.12");
+assert.strictEqual(T.nominaPeriodos({ monto: 10588.65, ganaMinimo: true }).soloMinimo, true);
+assert.strictEqual(T.nominaPeriodos({ monto: 10588.65 }).soloMinimo, false);
 assert.strictEqual(T.nominaPeriodos({ monto: 20000, ganaMinimo: true }).ganaMinimoNoAplica, true);
-assert.strictEqual(T.nominaPeriodos({ monto: 440.87, periodo: "diario", zona: "frontera" }).soloMinimo, true);
+assert.strictEqual(T.nominaPeriodos({ monto: 462.91, periodo: "diario", zona: "frontera" }).soloMinimo, true);
 [{}, { monto: -1 }, { monto: "x", periodo: "raro" }, { monto: 1e300 }, { monto: Infinity, zona: "luna" }]
   .forEach((e, i) => { const r = T.nominaPeriodos(e); finito(r.semana, "nómina rara " + i); finito(r.quincena, "nómina rara q " + i); });
 {
@@ -338,7 +338,7 @@ assert.strictEqual(T.nominaPeriodos({ monto: 440.87, periodo: "diario", zona: "f
   for (const t of ["$528.08", "$47,527.20", "$30,000.00", "$77,527.20", "$130,335.20", "$52,789.50", "$2,313.50", 'href="../finiquito/"', "trabajo.js"])
     assert.ok(liq.includes(t), `liquidación: falta ${t}`);
   const nom = fs.readFileSync(path.join(__dirname, "..", "trabajo/nomina-semanal-quincenal/index.html"), "utf8");
-  for (const t of ["$331.27", "$92.06", "$3,076.67", "$6,592.88", "$709.86", "$123.34", "$264.30", "trabajo.js"])
+  for (const t of ["$331.27", "$92.06", "$3,076.67", "$6,592.88", "$709.86", "$146.33", "$313.57", "trabajo.js"])
     assert.ok(nom.includes(t), `nómina: falta ${t}`);
 }
 
@@ -349,10 +349,10 @@ assert.strictEqual(T.nominaPeriodos({ monto: 440.87, periodo: "diario", zona: "f
   assert.strictEqual(lista.length, 45, "45 municipios");
   const z = T.DATOS.salarioMinimo.zonaLibre;
   assert.deepStrictEqual(Object.keys(z).map(e => z[e].length), [7, 11, 8, 8, 1, 10]);
-  assert.strictEqual(C.DATOS.salarioMinimo.frontera, 440.87, "reusa el dato de calc.js");
+  assert.strictEqual(C.DATOS.salarioMinimo.frontera, 462.91, "reusa el dato de calc.js");
   const zona = (estado, municipio) => T.zonaSalarioMinimo({ estado, municipio });
   assert.strictEqual(zona("Baja California", "Tijuana").zona, "frontera");
-  assert.strictEqual(zona("Baja California", "Tijuana").diario, 440.87);
+  assert.strictEqual(zona("Baja California", "Tijuana").diario, 462.91);
   assert.strictEqual(zona("baja california", "  TIJUANA ").municipio, "Tijuana", "sin importar mayúsculas");
   assert.strictEqual(zona("Chihuahua", "Ciudad Juárez").municipio, "Juárez", "nombre de la ciudad");
   assert.strictEqual(zona("Chihuahua", "cd. juarez").municipio, "Juárez", "abreviatura cd.");
@@ -364,7 +364,7 @@ assert.strictEqual(T.nominaPeriodos({ monto: 440.87, periodo: "diario", zona: "f
   // Mismo nombre en otro estado: no es zona libre.
   const gpe = zona("Nuevo León", "Guadalupe");
   assert.strictEqual(gpe.zona, "general");
-  assert.strictEqual(gpe.diario, 315.04);
+  assert.strictEqual(gpe.diario, 348.12);
   assert.deepStrictEqual(gpe.enOtroEstado, ["Chihuahua"], "avisa que hay un Guadalupe en Chihuahua");
   assert.strictEqual(zona("Nuevo León", "Juárez").zona, "general");
   assert.strictEqual(zona("Nuevo León", "Anáhuac").zona, "frontera");
@@ -373,12 +373,12 @@ assert.strictEqual(T.nominaPeriodos({ monto: 440.87, periodo: "diario", zona: "f
   assert.strictEqual(zona("otro", "Tijuana").zona, "general");
   assert.ok(zona("Chihuahua", "").sinMunicipio);
   assert.strictEqual(zona(undefined, undefined).zona, "general");
-  // Pago con el mínimo de la frontera: 440.87 x 7 = 3,086.09; x 15 = 6,613.05; x 30 = 13,226.10; x 365 / 12 = 13,409.80.
+  // Pago con el mínimo de la frontera 2027: 462.91 x 7 = 3,240.37; x 15 = 6,943.65; x 30 = 13,887.30; x 365 / 12 = 14,080.18.
   const f = T.salarioMinimoPeriodos({ zona: "frontera" });
-  cerca(f.semana, 3086.09, "semana frontera");
-  cerca(f.quincena, 6613.05, "quincena frontera");
-  cerca(f.mes30, 13226.10, "mes de 30 días frontera");
-  cerca(f.mesPromedio, 13409.80, "mes promedio frontera");
+  cerca(f.semana, 3240.37, "semana frontera");
+  cerca(f.quincena, 6943.65, "quincena frontera");
+  cerca(f.mes30, 13887.30, "mes de 30 días frontera");
+  cerca(f.mesPromedio, 14080.18, "mes promedio frontera");
   const fs = require("fs"), path = require("path");
   const html = fs.readFileSync(path.join(__dirname, "../trabajo/salario-minimo-frontera/index.html"), "utf8");
   for (const e of Object.keys(z)) {
@@ -387,7 +387,7 @@ assert.strictEqual(T.nominaPeriodos({ monto: 440.87, periodo: "diario", zona: "f
     assert.strictEqual(+fila[1], z[e].length, `frontera: número de municipios de ${e}`);
     assert.deepStrictEqual(fila[2].split(", "), z[e], `frontera: municipios de ${e}`);
   }
-  for (const t of ["$440.87", "$315.04", "$13,409.80", "45 municipios", "43 municipios", "9 de diciembre de 2025"])
+  for (const t of ["$462.91", "$348.12", "$14,080.18", "$440.87", "45 municipios", "43 municipios", "21 de diciembre de 2026"])
     assert.ok(html.includes(t), `frontera: falta ${t}`);
 }
 

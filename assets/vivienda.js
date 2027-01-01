@@ -17,7 +17,7 @@
       topeUma: 25,
       // Tasas del crédito tradicional: NO se guardan aquí. La "Tabla de tasas de interés diferenciadas por nivel
       // salarial" del Infonavit solo se leyó por buscador y sus cortes (2.6 y 6.6 UMA) no cuadran con el salario
-      // mínimo 2026 (315.04 / 117.31 = 2.69 UMA), así que no sabemos qué salario mide. La guía enlaza al portal.
+      // mínimo 2026 (315.04 / 117.31 = 2.69 UMA; el de 2027 da 2.97), así que no sabemos qué salario mide. La guía enlaza al portal.
       // Modelo de evaluación T1000: 1,080 puntos y 3 bimestres de cotización continua. Así aparecía en la página de
       // precalificación del Infonavit consultada por buscador en octubre de 2026 (y en el Plan Estratégico y
       // Financiero 2023-2027). Puede no aplicar al Modelo Único de Originación (desde agosto de 2025).
@@ -225,7 +225,7 @@
   // Salario base de cotización estimado: sueldo mensual / 30 x factor de integración mínimo de ley (calc.js),
   // con piso de un salario mínimo de la zona y tope de 25 UMA. Aportación: 5% de ese salario por cada día del año.
   // El piso es el límite inferior del salario base de cotización (Ley del Seguro Social, art. 28): el salario mínimo
-  // general ($315.04) o el de la Zona Libre de la Frontera Norte ($440.87), de Calc.DATOS (CONASAMI, DOF 9 dic 2025).
+  // general ($348.12) o el de la Zona Libre de la Frontera Norte ($462.91), de Calc.DATOS (CONASAMI, DOF 21 dic 2026, desde el 1 ene 2027).
   function aportacionInfonavit({ sueldoMensual, anios = 1, zona = "general" }) {
     const D = Calc.DATOS, I = DATOS.infonavit;
     const frontera = zona === "frontera";

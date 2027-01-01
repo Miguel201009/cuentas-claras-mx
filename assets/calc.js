@@ -2,15 +2,19 @@
 // todo se calcula en el navegador de la persona.
 (function (raiz) {
   // Valores oficiales vigentes. Actualizar cada enero (salario mínimo) y febrero (UMA).
+  // anio: año en curso (aguinaldo, horas extra, CEAV, semanas Ley 97, días de descanso) y año del salario mínimo.
+  // NO es el año de la UMA (sigue la de 2026 hasta el 31 ene 2027) ni el de las tablas de ISR.
   const DATOS = {
-    anio: 2026,
-    salarioMinimo: { general: 315.04, frontera: 440.87 }, // CONASAMI, DOF 9 dic 2025, vigente desde 1 ene 2026
-    uma: 117.31, // INEGI, DOF 9 ene 2026, vigente del 1 feb 2026 al 31 ene 2027 (en enero 2026 regía 113.14)
+    anio: 2027,
+    salarioMinimo: { general: 348.12, frontera: 462.91 }, // CONASAMI, DOF 21 dic 2026, vigente desde 1 ene 2027 (2026: 315.04 y 440.87)
+    uma: 117.31, // INEGI, DOF 9 ene 2026, vigente del 1 feb 2026 al 31 ene 2027 (en enero 2026 regía 113.14). La UMA 2027 sale en enero y rige desde el 1 feb 2027
     umaMensual: 3566.22, // INEGI, mismo DOF (117.31 x 30.4)
     diasMes: 30.4, // días promedio del mes para pasar de diario a mensual (UMA mensual, cuotas IMSS estimadas)
 
     // Tarifa MENSUAL del art. 96 LISR para 2026: Anexo 8 de la RMF 2026, DOF 28 dic 2025 (no cambió en la
-    // 1a. modificación del DOF 9 jul 2026). [límite inferior, límite superior, cuota fija, % sobre excedente].
+    // 1a. modificación del DOF 9 jul 2026). Para 2027 sigue igual: Anexo 8 de la RMF 2027, DOF 29 dic 2026 (edición
+    // vespertina), con las mismas cifras porque la inflación acumulada no pasó de 10% (art. 152 LISR), según
+    // El Contribuyente y Contadigital (revisado 2027-01-01). [límite inferior, límite superior, cuota fija, % sobre excedente].
     // Cifras tomadas de transcripciones que coinciden entre sí; pendiente cotejarlas contra el PDF del SAT.
     // No recalcular las cuotas fijas: se usan tal como vienen en el Anexo 8.
     isrMensual: [
@@ -27,11 +31,15 @@
       [425642.00, Infinity, 133488.54, 35.00]
     ],
 
-    // Subsidio para el empleo: Decreto del DOF 1 may 2024, modificado el 31 dic 2024 y el 31 dic 2025.
-    // Monto fijo mensual de feb a dic 2026: 15.02% de la UMA mensual 2026 (en enero fue 536.21).
+    // Subsidio para el empleo: Decreto del DOF 1 may 2024, modificado el 31 dic 2024, el 31 dic 2025 y el 28 dic 2026
+    // (edición vespertina, sidof.segob.gob.mx nota 5809124; IDC 29 dic 2026 e Infobae 30 dic 2026), vigente desde el 1 ene 2027.
+    // Enero de 2027: 17.82% de la UMA mensual 2026 (3,566.22) = 635.50. De febrero a diciembre de 2027: 17.13% de la UMA
+    // mensual 2027, que el INEGI publica en enero (los considerandos del decreto lo calculan en 635.38; no usarlo hasta
+    // que salga la UMA). EN FEBRERO 2027: mensual = UMA mensual 2027 x 17.13%. Tope: 12,699.39 al mes (2026: 11,492.66).
+    // En 2026 fue 535.65 de feb a dic (15.02%) y 536.21 en enero.
     // Solo si la base gravable del mes no pasa del tope; arriba del tope es 0 (no baja poco a poco).
     // No genera saldo a favor ni se entrega en efectivo.
-    subsidioEmpleo: { mensual: 535.65, enero: 536.21, tope: 11492.66 },
+    subsidioEmpleo: { mensual: 635.50, enero: 635.50, porcentajeFebDic: 17.13, tope: 12699.39 },
 
     // Cuotas obreras del IMSS (lo que se descuenta al trabajador), Ley del Seguro Social.
     imss: {

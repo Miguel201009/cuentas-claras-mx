@@ -114,7 +114,8 @@
 const $ = id => document.getElementById(id);
 function calcular() {
   const sal = leerNumero($("sal"));
-  const r = Trabajo.aguinaldoGobierno({ salarioMensual: sal.valor, ingreso: Calc.fecha($("ing").value), dias: $("dias").value });
+  // Aguinaldo de 2026 (la segunda mitad se paga a más tardar el 15 de enero de 2027); Calc.DATOS ya pasó a 2027.
+  const r = Trabajo.aguinaldoGobierno({ salarioMensual: sal.valor, ingreso: Calc.fecha($("ing").value), dias: $("dias").value, anio: 2026 });
   $("total").textContent = mxn(r.bruto);
   $("sd").textContent = mxn(r.sd);
   $("dt").textContent = r.trabajados + " de " + r.diasAnio;

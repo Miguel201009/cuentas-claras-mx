@@ -17,13 +17,13 @@
       // [límite superior del mes, tasa %]. Texto sin cambios desde 2022 y vigente en octubre de 2026.
       // Cifras confirmadas en extractos del SAT y gob.mx y en varias fuentes secundarias; pendiente cotejar
       // contra el PDF de la Ley del ISR (diputados.gob.mx bloqueado desde nuestra red).
-      mensual: [[25000, 1.00], [50000, 1.10], [83333.33, 1.50], [208333.33, 2.00], [3500000, 2.50]],
+      mensual: [[25000, 1.00], [50000, 1.10], [83333.33, 1.50], [208333.33, 2.00], [5000000, 2.50]],
       // Art. 113-F LISR: tabla anual (misma lógica, con montos del año).
-      anual: [[300000, 1.00], [600000, 1.10], [1000000, 1.50], [2500000, 2.00], [3500000, 2.50]],
-      // Art. 113-E LISR: tope de ingresos de 2026. La reforma a la LISR publicada en el DOF el 13 nov 2026 lo sube
-      // a 5 millones desde el 1 ene 2027, con las mismas tasas de 1% a 2.5% (Merca2.0 y Sermex, 13 nov 2026).
-      // Cambiar topeAnual y los límites de la última fila de las tablas el 1 ene 2027 (confirmar en el texto de la LISR).
-      topeAnual: 3500000,
+      anual: [[300000, 1.00], [600000, 1.10], [1000000, 1.50], [2500000, 2.00], [5000000, 2.50]],
+      // Art. 113-E LISR: tope de ingresos. La reforma a la LISR publicada en el DOF el 13 nov 2026 lo sube de 3.5 a
+      // 5 millones desde el 1 ene 2027, con las mismas tasas de 1% a 2.5% (Merca2.0 y Sermex, 13 nov 2026; IDC, 13 nov 2026).
+      // Última fila de las tablas mensual y anual hasta 5,000,000 (El Contribuyente, nov 2026). Cambiado el 1 ene 2027.
+      topeAnual: 5000000,
       // Art. 113-E LISR: quien se dedica SOLO a actividades agrícolas, ganaderas, silvícolas o pesqueras no paga
       // ISR por lo que cobre en el año hasta 900,000 pesos; paga solo por lo que pase de esa cantidad.
       // Texto vigente desde 2022; pendiente cotejar contra el PDF de la Ley del ISR (red bloqueada).

@@ -84,7 +84,7 @@
     <h2>Cómo se calcula el ISR en cada régimen</h2>
     <ul>
       <li><strong>Actividad profesional:</strong> a lo que cobraste le restas tus gastos deducibles y a esa utilidad le aplicas la tarifa del ISR (artículo 106). La ley usa la tarifa acumulada del año: sumas lo cobrado y gastado de enero al mes que declaras y restas los pagos anteriores. Si cada mes cobras y gastas lo mismo, da lo mismo que la tarifa mensual, que es la que usamos aquí.</li>
-      <li><strong>RESICO:</strong> pagas del 1% al 2.5% de <strong>todo lo que cobras</strong>, sin restar gastos, siempre que no pases de 3.5 millones al año (5 millones desde 2027). Detalle en la <a href="../resico/">calculadora de RESICO</a>.</li>
+      <li><strong>RESICO:</strong> pagas del 1% al 2.5% de <strong>todo lo que cobras</strong>, sin restar gastos, siempre que no pases de 5 millones al año (desde 2027; 3.5 millones hasta 2026). Detalle en la <a href="../resico/">calculadora de RESICO</a>.</li>
     </ul>
 
     <h2>Ejemplo con los datos cargados</h2>
@@ -99,7 +99,7 @@
     <h2>¿Me conviene el RESICO?</h2>
     <ul>
       <li>Conviene casi siempre si tus gastos son bajos, porque la tasa es de 1% a 2.5% de lo que cobras.</li>
-      <li>No puedes entrar si eres socio de una empresa, si cobras más de 3.5 millones al año o si recibes ingresos de los que no permite el régimen. Puedes tener un sueldo además, si en total no pasas de 3.5 millones.</li>
+      <li>No puedes entrar si eres socio de una empresa, si cobras más de 5 millones al año (3.5 millones hasta 2026) o si recibes ingresos de los que no permite el régimen. Puedes tener un sueldo además, si en total no pasas de 5 millones.</li>
       <li>En el RESICO no deduces gastos para el ISR, pero sí acreditas el IVA de tus gastos.</li>
       <li>Si te atrasas en tus declaraciones, el SAT puede sacarte del RESICO y pasarte a actividad profesional.</li>
     </ul>
@@ -139,8 +139,8 @@ function calcular() {
   if (!r.ingresos) msg.push("Escribe lo que cobraste en el mes.");
   if (r.empresasAjustado) msg.push("Lo que le cobraste a empresas no puede ser mayor que todo lo que cobraste: usamos el total.");
   if (r.gastosMayores) msg.push("Tus gastos son mayores que lo que cobraste: como actividad profesional no pagas ISR este mes y la pérdida se puede restar después.");
-  if (fuera) msg.push("Cobrar eso en un mes pasa del tope del RESICO (3.5 millones al año): solo puedes tributar como actividad profesional.");
-  else if (s.pasaTopeAnual) msg.push("Si cobras eso cada mes, en el año pasarías de 3.5 millones y saldrías del RESICO.");
+  if (fuera) msg.push("Cobrar eso en un mes pasa del tope del RESICO (5 millones al año desde 2027): solo puedes tributar como actividad profesional.");
+  else if (s.pasaTopeAnual) msg.push("Si cobras eso cada mes, en el año pasarías de 5 millones y saldrías del RESICO.");
   if (!fuera && r.ingresos && r.conviene === "resico") msg.push(`Con estos datos, el RESICO te ahorra ${mxn(r.ahorro)} de ISR al mes.`);
   if (!fuera && r.ingresos && r.conviene === "general") msg.push(`Con estos datos, la actividad profesional te ahorra ${mxn(r.ahorro)} de ISR al mes por tus gastos.`);
   $("msg").textContent = msg.join(" ");

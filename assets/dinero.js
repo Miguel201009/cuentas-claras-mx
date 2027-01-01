@@ -9,7 +9,7 @@
   const DATOS = {
     anio: 2026,
 
-    // Retención de ISR sobre intereses: 0.90% anual sobre el CAPITAL, no sobre la ganancia.
+    // Retención de ISR sobre intereses: 0.68% anual en 2027 (0.90% en 2026) sobre el CAPITAL, no sobre la ganancia.
     // Ley de Ingresos de la Federación 2026 (DOF 7 nov 2025), vigente del 1 ene al 31 dic 2026.
     // PENDIENTE: confirmar el número de artículo en el PDF oficial de la LIF 2026 (DOF y diputados.gob.mx no abren desde
     // esta red). Fuentes secundarias (mley.mx y resúmenes de búsqueda, oct 2026) lo citan como art. 24; un despacho lo
@@ -17,10 +17,10 @@
     // La tasa de 0.90% sí coincide en todas las fuentes (DFK, CEFP, AMCP, IDC, EY).
     // En 2025 fue 0.50%. Para 2027 Hacienda propuso 0.68% (iniciativa de LIF 2027, 8 sep 2026).
     // La LIF 2027 se publicó en el DOF el 13 nov 2026 con 0.68% (IDC, ContadorMx y Merca2.0, 13 nov 2026).
-    // Cambiar retencionIsr a 0.0068 el 1 ene 2027 (aquí se queda 0.90% porque es la tasa vigente en 2026).
+    // Desde el 1 ene 2027 rige 0.68% (cambiado el 1 ene 2027; en 2026 fue 0.90%).
     // Arts. 54 y 135 LISR: la retienen bancos, casas de bolsa y cetesdirecto; es un pago a cuenta del ISR anual.
     // Se aplica en proporción a los días que dura la inversión, con año de 365 días.
-    retencionIsr: 0.009,
+    retencionIsr: 0.0068,
     diasRetencion: 365,
 
     // Intereses exentos de ISR, art. 93, fr. XX LISR: a) los que pagan los bancos en cuentas de cheques, de nómina,
@@ -119,7 +119,7 @@
   // ---------- Ahorro: CETES o banco ----------
 
   // Rendimiento de una inversión a plazo con tasa anual simple (tasa en %, por ejemplo 6 para 6%).
-  // Intereses = monto x tasa x días / 360. Retención de ISR = monto x 0.90% x días / 365.
+  // Intereses = monto x tasa x días / 360. Retención de ISR = monto x 0.68% x días / 365 (2027).
   // La retención se limita a los intereses ganados para no mostrar una ganancia negativa (ver pendientes).
   function rendimiento({ monto, tasaAnual, dias, retencion = DATOS.retencionIsr }) {
     const max = DATOS.maximos;

@@ -225,26 +225,26 @@ cerca(a.anual, 7659.89, "aportación al año");
 cerca(a.bimestral, 1276.65, "aportación por bimestre");
 cerca(a.acumulado, 38299.45, "5 años");
 assert.strictEqual(a.conPiso, false);
-// Sueldo 8,000: 266.67 x 1.0493 = 279.81, menor al salario mínimo 315.04: se usa el mínimo. 315.04 x 365 x 5% = 5,749.48.
+// Sueldo 8,000: 266.67 x 1.0493 = 279.81, menor al salario mínimo 348.12 (2027): se usa el mínimo. 348.12 x 365 x 5% = 6,353.19.
 a = V.aportacionInfonavit({ sueldoMensual: 8000, anios: 1 });
 assert.strictEqual(a.conPiso, true);
 cerca(a.sbc, C.DATOS.salarioMinimo.general, "piso de salario mínimo");
-cerca(a.anual, 5749.48, "aportación con salario mínimo");
+cerca(a.anual, 6353.19, "aportación con salario mínimo");
 assert.strictEqual(a.zona, "general", "zona general por omisión");
-// Frontera norte: el piso es el mínimo de la zona libre, 440.87 al día. Con 12,000 al mes el integrado (419.72)
-// queda abajo: se usa 440.87. 440.87 x 365 x 5% = 8,045.88 al año; por bimestre 1,340.98.
+// Frontera norte: el piso es el mínimo de la zona libre, 462.91 al día en 2027. Con 12,000 al mes el integrado (419.72)
+// queda abajo: se usa 462.91. 462.91 x 365 x 5% = 8,448.11 al año; por bimestre 1,408.02.
 a = V.aportacionInfonavit({ sueldoMensual: 12000, anios: 1, zona: "frontera" });
 assert.strictEqual(a.conPiso, true, "en la frontera 12,000 al mes queda abajo del mínimo");
-cerca(a.sbc, 440.87, "piso de la frontera norte");
-cerca(a.anual, 8045.88, "aportación mínima en la frontera");
-cerca(a.bimestral, 1340.98, "por bimestre en la frontera");
+cerca(a.sbc, 462.91, "piso de la frontera norte");
+cerca(a.anual, 8448.11, "aportación mínima en la frontera");
+cerca(a.bimestral, 1408.02, "por bimestre en la frontera");
 assert.strictEqual(a.piso, C.DATOS.salarioMinimo.frontera);
 // Arriba del mínimo de la frontera la zona no cambia nada: 20,000 al mes, 666.6667 x 1.0493 = 699.5333;
 // 699.5333 x 365 x 5% (= x 18.25) = 12,766.48.
 cerca(V.aportacionInfonavit({ sueldoMensual: 20000, zona: "frontera" }).anual, 12766.48, "frontera con sueldo alto");
 cerca(V.aportacionInfonavit({ sueldoMensual: 20000 }).anual, 12766.48, "general con sueldo alto");
 // Una zona desconocida cuenta como la general.
-cerca(V.aportacionInfonavit({ sueldoMensual: 8000, zona: "otra" }).sbc, 315.04, "zona desconocida");
+cerca(V.aportacionInfonavit({ sueldoMensual: 8000, zona: "otra" }).sbc, 348.12, "zona desconocida");
 // Sueldo muy alto: tope de 25 UMA = 25 x 117.31 = 2,932.75 al día; 2,932.75 x 365 x 5% = 53,522.69.
 a = V.aportacionInfonavit({ sueldoMensual: 500000 });
 assert.strictEqual(a.topado, true);
@@ -293,13 +293,13 @@ finito(a, "sueldo enorme");
 }
 
 // ---------- Puntos Infonavit (revisión orientativa, sin inventar puntos) ----------
-// $12,000 al mes: 12,000 / (315.04 x 30 = 9,451.20) = 1.2697 salarios mínimos; límite T100 = 18,902.40.
+// $12,000 al mes: 12,000 / (348.12 x 30 = 10,443.60) = 1.1490 salarios mínimos; límite T100 = 20,887.20.
 // 8 meses = 4 bimestres (pide 3). Subcuenta: 419.72 x 365 x 5% = 7,659.89 al año; 3 años = 22,979.67.
 {
   const r = V.revisionPuntosInfonavit({ sueldoMensual: 12000, meses: 8, anios: 3 });
-  cerca(r.smMensual, 9451.20, "salario mínimo mensual");
-  cerca(r.veces, 1.2697, "veces el salario mínimo", 0.0001);
-  cerca(r.limiteT100, 18902.40, "límite de 2 salarios mínimos");
+  cerca(r.smMensual, 10443.60, "salario mínimo mensual");
+  cerca(r.veces, 1.1490, "veces el salario mínimo", 0.0001);
+  cerca(r.limiteT100, 20887.20, "límite de 2 salarios mínimos");
   assert.ok(r.perfilT100, "perfil T100");
   assert.strictEqual(r.bimestres, 4);
   assert.ok(r.cumpleBimestres);
@@ -309,10 +309,10 @@ finito(a, "sueldo enorme");
   assert.ok(!alto.perfilT100, "25,000 pasa de 2 salarios mínimos");
   assert.strictEqual(alto.bimestres, 2);
   assert.strictEqual(alto.faltanBimestres, 1);
-  // Justo en el límite cuenta como dentro; en la frontera el mínimo es 440.87 x 30 = 13,226.10.
-  assert.ok(V.revisionPuntosInfonavit({ sueldoMensual: 18902.40 }).perfilT100, "en el límite");
+  // Justo en el límite cuenta como dentro; en la frontera el mínimo es 462.91 x 30 = 13,887.30.
+  assert.ok(V.revisionPuntosInfonavit({ sueldoMensual: 20887.20 }).perfilT100, "en el límite");
   const fr = V.revisionPuntosInfonavit({ sueldoMensual: 25000, zona: "frontera" });
-  cerca(fr.limiteT100, 26452.20, "límite en la frontera");
+  cerca(fr.limiteT100, 27774.60, "límite en la frontera");
   assert.ok(fr.perfilT100);
   assert.ok(V.revisionPuntosInfonavit({ sueldoMensual: 0 }).sinSueldo);
   assert.ok(!V.revisionPuntosInfonavit({ sueldoMensual: 0 }).perfilT100, "sin sueldo no hay perfil");
@@ -354,7 +354,7 @@ finito(a, "sueldo enorme");
   const fs = require("fs"), path = require("path");
   const leer = rel => fs.readFileSync(path.join(__dirname, "..", rel), "utf8");
   const p = leer("vivienda/puntos-infonavit/index.html");
-  for (const t of ["1.27 salarios mínimos", "$7,659.89", "$22,979.67", "1,080 puntos", "100 puntos", 'href="../credito-infonavit/"'])
+  for (const t of ["1.15 salarios mínimos", "$7,659.89", "$22,979.67", "1,080 puntos", "100 puntos", 'href="../credito-infonavit/"'])
     assert.ok(p.includes(t), `puntos: falta ${t}`);
   const f = leer("vivienda/fovissste/index.html");
   for (const t of ["$621,747.71", "$771,747.71", "$818,252.29", "$1,405,090", "$1,854,434.40", 'href="../credito-infonavit/"', 'href="../credito-hipotecario-bancos/"'])

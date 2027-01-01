@@ -71,15 +71,15 @@ Al cambiar una cifra en `assets/*.js`, búscala también en las páginas (`grep 
 
 | Cuándo | Cifra (valor 2026) | Archivo | Fuente oficial |
 |---|---|---|---|
-| Diciembre o enero | Salario mínimo general y de la frontera norte ($315.04 y $440.87 diarios) | `assets/calc.js` (`salarioMinimo`); se repite en páginas de trabajo, familia, retiro, vivienda y negocio | CONASAMI, resolución en el DOF (9 dic 2025) |
+| Diciembre o enero | Salario mínimo general y de la frontera norte ($348.12 y $462.91 diarios en 2027) | `assets/calc.js` (`salarioMinimo`); se repite en páginas de trabajo, familia, retiro, vivienda y negocio | CONASAMI, resolución en el DOF (21 dic 2026) |
 | Enero (vigente desde el 1 de febrero) | UMA diaria y mensual ($117.31 y $3,566.22) | `assets/calc.js` (`uma`, `umaMensual`); se repite en trabajo, auto, dinero y retiro | INEGI, publicación en el DOF (9 ene 2026) |
 | Diciembre o enero | Tarifa mensual del ISR (art. 96 LISR) | `assets/calc.js` (`isrMensual`) | Anexo 8 de la Resolución Miscelánea Fiscal, DOF (28 dic 2025) |
 | Diciembre o enero | Tarifa anual del ISR (art. 152 LISR) | `assets/impuestos.js` (`tarifaAnual`) | Anexo 8 de la RMF, DOF |
-| Enero y febrero | Subsidio para el empleo ($535.65 al mes; tope $11,492.66) | `assets/calc.js` (`subsidioEmpleo`); `trabajo/sueldo-neto/` | Decreto del subsidio para el empleo en el DOF (modificado el 31 dic 2025) |
+| Enero y febrero | Subsidio para el empleo ($635.50 en enero de 2027; desde febrero, 17.13% de la UMA mensual 2027; tope $12,699.39) | `assets/calc.js` (`subsidioEmpleo`); `trabajo/sueldo-neto/` | Decreto del subsidio para el empleo en el DOF (reformado el 28 dic 2026, edición vespertina) |
 | Cada año | Cuotas obreras del IMSS y tope de 25 UMA | `assets/calc.js` (`imss`) | Ley del Seguro Social, Cámara de Diputados |
-| Cada año | RESICO: tablas mensual y anual, tope de $3,500,000, retención de 1.25% | `assets/impuestos.js` (`resico`) | Ley del ISR, arts. 113-E a 113-J. La reforma publicada en el DOF el 13 nov 2026 sube el tope a $5,000,000 desde el 1 ene 2027: cambiar `topeAnual` y la última fila de las tablas ese día |
+| Cada año | RESICO: tablas mensual y anual, tope de $5,000,000 desde el 1 ene 2027, retención de 1.25% | `assets/impuestos.js` (`resico`) | Ley del ISR, arts. 113-E a 113-J (reforma DOF 13 nov 2026; aplicada el 1 ene 2027) |
 | Cada año | Topes de colegiaturas y de deducciones personales; reglas de devolución del saldo a favor | `assets/impuestos.js` (`colegiaturas`, `deducciones`, `devolucion`) | Decreto DOF 26 dic 2013 y página de deducciones del SAT; RMF del año |
-| Enero | Retención de ISR sobre intereses (0.90% en 2026; para 2027 se propuso 0.68%) | `assets/dinero.js` (`retencionIsr`); `dinero/` | Ley de Ingresos de la Federación del año, DOF |
+| Enero | Retención de ISR sobre intereses (0.68% en 2027; 0.90% en 2026) | `assets/dinero.js` (`retencionIsr`); `dinero/` | Ley de Ingresos de la Federación del año, DOF |
 | Cuando se cite | Valor de la UDI (seguro del IPAB de 400,000 UDIS) | `assets/dinero.js` (`udi`) | Banxico, serie SIE CP150 |
 | Enero | Cuota patronal de cesantía y vejez por año (sube cada año hasta 2030) | `assets/retiro.js` (`ceavPatron`) | LSS art. 168 y transitorios, DOF 16 dic 2020 |
 | Cada trimestre | Cuota social del gobierno (se actualiza con el INPC) | `assets/retiro.js` (`cuotaSocial`; hoy son montos base) | LSS art. 168 fr. IV; IMSS |

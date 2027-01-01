@@ -16,7 +16,7 @@ assert.strictEqual(C.aniosCompletos(f("2022-08-01"), f("2026-08-01")), 4);
 // Aguinaldo: año completo y proporcional
 let a = C.aguinaldo({ salarioMensual: 12000, ingreso: f("2020-01-01") });
 cerca(a.bruto, 6000, "aguinaldo completo");
-a = C.aguinaldo({ salarioMensual: 12000, ingreso: f("2026-03-01") });
+a = C.aguinaldo({ salarioMensual: 12000, ingreso: f("2027-03-01") });
 assert.strictEqual(a.trabajados, 306);
 cerca(a.bruto, 400 * 15 * 306 / 365, "aguinaldo proporcional");
 cerca(a.exento, 3519.3, "exento 30 UMA");
@@ -34,7 +34,7 @@ cerca(r.conceptos[3].monto, 400 * vac * 0.25, "prima vacacional");
 r = C.finiquito({ salarioMensual: 30000, ingreso: f("2022-08-01"), salida: f("2026-10-31"), motivo: "despido" });
 assert.strictEqual(r.aplicaPrimaAnt, true);
 const prima = r.conceptos.find(c => c.nombre === "Prima de antigüedad").monto;
-cerca(prima, 12 * r.antiguedad * 2 * 315.04, "prima de antigüedad topada");
+cerca(prima, 12 * r.antiguedad * 2 * 348.12, "prima de antigüedad topada");
 cerca(r.conceptos.find(c => c.nombre === "Indemnización de 3 meses").monto, 90000, "indemnización");
 
 // La prima de antigüedad ahora tiene piso de 1 salario mínimo (art. 485 LFT): solo cambia cuando el
@@ -43,7 +43,7 @@ cerca(r.conceptos.find(c => c.nombre === "Indemnización de 3 meses").monto, 900
 r = C.finiquito({ salarioMensual: 6000, ingreso: f("2021-10-16"), salida: f("2026-10-15"), motivo: "despido" });
 assert.strictEqual(r.anios, 5);
 cerca(r.antiguedad, 5, "5 años exactos");
-cerca(r.conceptos.find(c => c.nombre === "Prima de antigüedad").monto, 12 * 5 * 315.04, "prima con piso de salario mínimo");
+cerca(r.conceptos.find(c => c.nombre === "Prima de antigüedad").monto, 12 * 5 * 348.12, "prima con piso de salario mínimo");
 r = C.finiquito({ salarioMensual: 12000, ingreso: f("2022-08-01"), salida: f("2026-10-31") });
 // Aguinaldo 400 x 15 x 304 / 365 = 4,997.26; vacaciones 400 x 20 x 92 / 365 = 2,016.44; prima vacacional 504.11.
 cerca(r.total, 7517.81, "finiquito por renuncia");
@@ -57,7 +57,7 @@ rNeg = C.finiquito({ salarioMensual: 12000, ingreso: f("2022-08-01"), salida: f(
 cerca(rNeg.total, C.finiquito({ salarioMensual: 12000, ingreso: f("2022-08-01"), salida: f("2026-10-31"), motivo: "despido" }).total, "liquidación con días negativos");
 assert.ok(rNeg.conceptos.every(c => c.monto >= 0), "ningún concepto negativo");
 
-// ISR mensual, tarifa del art. 96 LISR 2026 (Anexo 8 RMF 2026). Cálculo a mano:
+// ISR mensual, tarifa del art. 96 LISR 2026 (Anexo 8 RMF 2026; igual en el Anexo 8 RMF 2027). Cálculo a mano:
 // (base - límite inferior) x % + cuota fija.
 const isr = (base, renglon, esperado) => {
   const x = C.isrMensual(base);
@@ -78,39 +78,40 @@ isr(200000, 10, 56770.26);  // (200,000 - 141,880.67) x 34% + 37,009.69 = 19,760
 isr(500000, 11, 159513.84); // (500,000 - 425,642) x 35% + 133,488.54 = 26,025.30 + 133,488.54
 assert.strictEqual(C.isrMensual(0).isr, 0);
 
-// Subsidio para el empleo 2026: 535.65 si la base no pasa de 11,492.66; arriba, 0 (sin reducción gradual).
-assert.strictEqual(C.subsidioEmpleo(11492.66), 535.65);
-assert.strictEqual(C.subsidioEmpleo(11492.67), 0);
+// Subsidio para el empleo de enero de 2027: 635.50 (17.82% de la UMA mensual 2026) si la base no pasa de 12,699.39;
+// arriba, 0 (sin reducción gradual). Decreto DOF 28 dic 2026.
+assert.strictEqual(C.subsidioEmpleo(12699.39), 635.50);
+assert.strictEqual(C.subsidioEmpleo(12699.40), 0);
 assert.strictEqual(C.subsidioEmpleo(0), 0);
 
 // Cuotas obreras del IMSS: SBC x 2.375% + (SBC - 3 UMA) x 0.40%, con SBC entre el mínimo y 25 UMA.
-cerca(C.cuotasImssObrero(330.57).diario, 7.85, "IMSS diario SBC 330.57");            // 330.57 x 2.375%
+cerca(C.cuotasImssObrero(350).diario, 8.31, "IMSS diario SBC 350");                  // 350 x 2.375% = 8.3125
 cerca(C.cuotasImssObrero(500).diario, 12.47, "IMSS diario SBC 500");                 // 11.875 + 148.07 x 0.4%
 cerca(C.cuotasImssObrero(1000).diario, 26.34, "IMSS diario SBC 1,000");              // 23.75 + 648.07 x 0.4%
 let im = C.cuotasImssObrero(5000);
 cerca(im.sbc, 2932.75, "tope 25 UMA");
 cerca(im.diario, 79.98, "IMSS diario en el tope");                                    // 69.65 + 2,580.82 x 0.4%
 cerca(im.mensual, 2431.27, "IMSS mensual en el tope");
-cerca(C.cuotasImssObrero(100).sbc, 315.04, "SBC no baja del salario mínimo");
+cerca(C.cuotasImssObrero(100).sbc, 348.12, "SBC no baja del salario mínimo");
 
-// Sueldo neto: con subsidio, $10,000 al mes.
-let n = C.sueldoNeto({ salarioMensual: 10000 });
-cerca(n.isrTarifa, 729.02, "ISR tarifa 10,000");
-cerca(n.subsidioAplicado, 535.65, "subsidio 10,000");
-cerca(n.isrRetenido, 193.37, "ISR retenido 10,000");                                 // 729.02 - 535.65
-// IMSS: salario diario 10,000 / 30 = 333.33 (art. 89 LFT); SBC 333.33 x 1.0493 = 349.77 (menos de 3 UMA).
-// Por ramo, x 30.4 días: 0.25% = 26.58, 0.375% = 39.87, 0.625% = 66.46, 1.125% = 119.62; total 252.53.
-cerca(n.sd, 10000 / 30, "salario diario 10,000");
-cerca(n.imssObrero, 252.53, "IMSS 10,000");
-cerca(n.neto, 9554.10, "neto 10,000");
-cerca(n.tasaEfectiva, 445.90 / 10000, "tasa efectiva 10,000");
+// Sueldo neto: con subsidio, $11,000 al mes.
+let n = C.sueldoNeto({ salarioMensual: 11000 });
+cerca(n.isrTarifa, 837.82, "ISR tarifa 11,000");                                     // (11,000 - 7,168.52) x 10.88% + 420.95
+cerca(n.subsidioAplicado, 635.50, "subsidio 11,000");
+cerca(n.isrRetenido, 202.32, "ISR retenido 11,000");                                 // 837.82 - 635.50
+// IMSS: salario diario 11,000 / 30 = 366.67 (art. 89 LFT); SBC 366.67 x 1.0493 = 384.74 (pasa 3 UMA por 32.81).
+// Por ramo, x 30.4 días: excedente 0.4% = 3.99, 0.25% = 29.24, 0.375% = 43.86, 0.625% = 73.10, 1.125% = 131.58; total 281.77.
+cerca(n.sd, 11000 / 30, "salario diario 11,000");
+cerca(n.imssObrero, 281.77, "IMSS 11,000");
+cerca(n.neto, 10515.91, "neto 11,000");
+cerca(n.tasaEfectiva, 484.09 / 11000, "tasa efectiva 11,000");
 
 // Justo en el tope del subsidio y un centavo arriba.
-n = C.sueldoNeto({ salarioMensual: 11492.66 });
-cerca(n.isrRetenido, 355.77, "ISR retenido en el tope");                             // 891.42 - 535.65
-n = C.sueldoNeto({ salarioMensual: 11492.67 });
+n = C.sueldoNeto({ salarioMensual: 12699.39 });
+cerca(n.isrRetenido, 392.40, "ISR retenido en el tope");                             // 1,027.90 - 635.50
+n = C.sueldoNeto({ salarioMensual: 12699.40 });
 assert.strictEqual(n.subsidio, 0);
-cerca(n.isrRetenido, 891.42, "ISR retenido arriba del tope");
+cerca(n.isrRetenido, 1027.90, "ISR retenido arriba del tope");                       // 101.37 x 16% + 1,011.68
 
 // Arriba del tope del subsidio: $30,000 al mes (renglón 6).
 n = C.sueldoNeto({ salarioMensual: 30000 });
@@ -121,42 +122,38 @@ cerca(n.sbc, 1049.30, "SBC 30,000");
 cerca(n.imssObrero, 842.40, "IMSS 30,000");
 cerca(n.neto, 24637.95, "neto 30,000");
 
-// Solo el salario mínimo (315.04 x 30 = 9,451.20, art. 89 LFT): sin ISR (art. 96 LISR) y el IMSS lo paga el
+// Solo el salario mínimo 2027 (348.12 x 30 = 10,443.60, art. 89 LFT): sin ISR (art. 96 LISR) y el IMSS lo paga el
 // patrón (art. 36 LSS).
-n = C.sueldoNeto({ salarioMensual: 9451.20 });
+n = C.sueldoNeto({ salarioMensual: 10443.60 });
 assert.strictEqual(n.soloMinimo, true);
 assert.strictEqual(n.debajoMinimo, false);
 assert.strictEqual(n.isrRetenido, 0);
 assert.strictEqual(n.imssObrero, 0);
-cerca(n.neto, 9451.20, "neto salario mínimo");
-n = C.sueldoNeto({ salarioMensual: 9451.21 });
+cerca(n.neto, 10443.60, "neto salario mínimo");
+n = C.sueldoNeto({ salarioMensual: 10443.61 });
 assert.strictEqual(n.soloMinimo, false);
-cerca(n.isrRetenido, 133.66, "un centavo arriba del mínimo: ISR");                  // (9,451.21 - 7,168.52) x 10.88% + 420.95 - 535.65
-cerca(n.imssObrero, 238.68, "un centavo arriba del mínimo: IMSS");                 // SBC 330.57 x 2.375% x 30.4, por ramo
-// $9,500: salario diario 316.67, arriba del mínimo. ISR 674.62 - 535.65 = 138.97; IMSS 239.90.
-n = C.sueldoNeto({ salarioMensual: 9500 });
-assert.strictEqual(n.soloMinimo, false);
-cerca(n.neto, 9121.13, "neto 9,500");
-// Quien gana exactamente el mínimo y escribe la cifra de la CONASAMI (9,582.47) o un mes de 31 días
-// (315.04 x 31 = 9,766.24) marca la casilla: sin ISR ni IMSS.
-n = C.sueldoNeto({ salarioMensual: 9582.47 });
-cerca(n.isrRetenido, 147.94, "9,582.47 sin casilla");
-for (const s of [9582.47, 9766.24]) {
+cerca(n.isrRetenido, 141.78, "un centavo arriba del mínimo: ISR");                  // (10,443.61 - 7,168.52) x 10.88% + 420.95 - 635.50
+cerca(n.imssObrero, 265.35, "un centavo arriba del mínimo: IMSS");                 // SBC 365.28, por ramo x 30.4
+// Quien gana exactamente el mínimo y escribe la cifra de la CONASAMI (10,588.65) o un mes de 31 días
+// (348.12 x 31 = 10,791.72) marca la casilla: sin ISR ni IMSS.
+n = C.sueldoNeto({ salarioMensual: 10588.65 });
+cerca(n.isrRetenido, 157.56, "10,588.65 sin casilla");                              // 793.06 - 635.50
+for (const s of [10588.65, 10791.72]) {
   n = C.sueldoNeto({ salarioMensual: s, ganaMinimo: true });
   assert.strictEqual(n.soloMinimo, true, `casilla con ${s}`);
   assert.strictEqual(n.isrRetenido + n.imssObrero, 0);
 }
-n = C.sueldoNeto({ salarioMensual: 9766.25, ganaMinimo: true });                  // pasa de 31 días de mínimo
+n = C.sueldoNeto({ salarioMensual: 10791.73, ganaMinimo: true });                  // pasa de 31 días de mínimo
 assert.strictEqual(n.soloMinimo, false);
 assert.strictEqual(n.ganaMinimoNoAplica, true);
-n = C.sueldoNeto({ salarioMensual: 13409.80, zona: "frontera", ganaMinimo: true }); // CONASAMI frontera
+n = C.sueldoNeto({ salarioMensual: 14080.18, zona: "frontera", ganaMinimo: true }); // CONASAMI frontera 2027
 assert.strictEqual(n.soloMinimo, true);
 // Menos del mínimo: se mantiene sin ISR ni IMSS, pero se marca para avisar.
-n = C.sueldoNeto({ salarioMensual: 12000, zona: "frontera" });                      // 440.87 x 30 = 13,226.10
+n = C.sueldoNeto({ salarioMensual: 12000, zona: "frontera" });                      // 462.91 x 30 = 13,887.30
 assert.strictEqual(n.soloMinimo, true);
 assert.strictEqual(n.debajoMinimo, true);
 assert.strictEqual(n.isrRetenido, 0);
-n = C.sueldoNeto({ salarioMensual: 13226.11, zona: "frontera" });
+n = C.sueldoNeto({ salarioMensual: 13887.31, zona: "frontera" });
 assert.strictEqual(n.soloMinimo, false);
 // Entradas raras: nunca NaN ni Infinity.
 for (const s of ["", "abc", -5, Infinity, NaN]) {
@@ -183,16 +180,16 @@ cerca(p.prima, 72000, "renuncia con 15 años justos");                          
 p = C.primaAntiguedad({ salarioMensual: 12000, ingreso: f("2011-10-16"), salida: f("2026-10-14"), motivo: "renuncia" });
 assert.strictEqual(p.aplica, false);                                                 // un día antes: 14 años
 p = C.primaAntiguedad({ salarioMensual: 30000, ingreso: f("2006-10-16"), salida: f("2026-10-15"), motivo: "renuncia", zona: "frontera" });
-cerca(p.prima, 211617.60, "renuncia con 20 años en la frontera, topada");            // 12 x 20 x 881.74
+cerca(p.prima, 222196.80, "renuncia con 20 años en la frontera, topada");            // 12 x 20 x 925.82
 p = C.primaAntiguedad({ salarioMensual: 24000, ingreso: f("2016-10-16"), salida: f("2026-10-15"), motivo: "despido" });
 assert.strictEqual(p.topado, true);
-cerca(p.prima, 75609.60, "despido con salario sobre el tope");                       // 12 x 10 x 630.08
+cerca(p.prima, 83548.80, "despido con salario sobre el tope");                       // 12 x 10 x 696.24
 // Del 1 abr 2016 al 30 sep 2026: 10 años y 183 días (1 abr al 30 sep, contando los dos).
 p = C.primaAntiguedad({ salarioMensual: 24000, ingreso: f("2016-04-01"), salida: f("2026-09-30"), motivo: "despido" });
 cerca(p.antiguedad, 10 + 183 / 365, "antigüedad con fracción");
-cerca(p.prima, 12 * (10 + 183 / 365) * 630.08, "despido con fracción de año");
+cerca(p.prima, 12 * (10 + 183 / 365) * 696.24, "despido con fracción de año");
 p = C.primaAntiguedad({ salarioMensual: 9000, ingreso: f("2025-10-16"), salida: f("2026-04-15"), motivo: "justificado" });
-cerca(p.prima, 12 * (182 / 365) * 315.04, "despido justificado, medio año, con piso");
+cerca(p.prima, 12 * (182 / 365) * 348.12, "despido justificado, medio año, con piso");
 // Fechas que escribe la persona.
 assert.ok(C.validarFechas("", "2026-10-15").error);
 assert.ok(C.validarFechas("0001-01-01", "2026-10-15").error);

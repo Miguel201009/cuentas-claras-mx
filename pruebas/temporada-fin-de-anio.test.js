@@ -44,8 +44,9 @@ assert.strictEqual(D.descuentoReal({}).veredicto, "faltan");
 assert.strictEqual(D.descuentoReal({ precioAntes: 1e20, precioOferta: 5 }).recortado, true);
 
 // ---------- Salario mínimo ----------
-assert.deepStrictEqual(C.DATOS.salarioMinimo, { general: 315.04, frontera: 440.87 }, "salario mínimo 2026");
-// Salario mínimo 2027: anunciado el 7 dic 2026 (10.5% y 5%); rige desde el 1 ene 2027, así que Calc.DATOS sigue con el de 2026.
+assert.deepStrictEqual(C.DATOS.salarioMinimo, { general: 348.12, frontera: 462.91 }, "salario mínimo 2027");
+assert.strictEqual(C.DATOS.anio, 2027);
+// Salario mínimo 2027: anunciado el 7 dic 2026 (10.5% y 5%), DOF 21 dic 2026; rige desde el 1 ene 2027 y ya está en Calc.DATOS.
 assert.strictEqual(T.DATOS.salarioMinimo.publicado2027, true, "el de 2027 se anunció el 7 dic 2026");
 const a27 = T.DATOS.salarioMinimo.anuncio2027;
 assert.strictEqual(a27.general, 348.12); assert.strictEqual(a27.frontera, 462.91); assert.strictEqual(a27.vigenteDesde, "2027-01-01");
@@ -55,31 +56,33 @@ cerca(T.salarioMinimoPeriodos({ diario: a27.general }).mesPromedio, 10588.65, "3
 cerca(T.salarioMinimoPeriodos({ zona: "frontera", diario: a27.frontera }).mesPromedio, 14080.18, "462.91 x 365 / 12");
 {
   const pag = require("fs").readFileSync(require("path").join(__dirname, "..", "trabajo", "salario-minimo-2027", "index.html"), "utf8");
-  for (const m of ["$348.12", "$462.91", "10.5%", "$10,588.65", "a partir del 1 de enero"]) assert.ok(pag.includes(m), "salario mínimo 2027: " + m);
+  for (const m of ["$348.12", "$462.91", "10.5%", "$10,588.65", "desde el 1 de enero"]) assert.ok(pag.includes(m), "salario mínimo 2027: " + m);
 }
 r = T.salarioMinimoPeriodos({});
-assert.strictEqual(r.diario, 315.04);
-cerca(r.semana, 2205.28, "315.04 x 7");
-cerca(r.quincena, 4725.60, "315.04 x 15");
-cerca(r.mes30, 9451.20, "315.04 x 30");
-cerca(r.mesPromedio, 9582.47, "315.04 x 365 / 12 (cifra de EY y la prensa)");
+assert.strictEqual(r.diario, 348.12);
+cerca(r.semana, 2436.84, "348.12 x 7");
+cerca(r.quincena, 5221.80, "348.12 x 15");
+cerca(r.mes30, 10443.60, "348.12 x 30");
+cerca(r.mesPromedio, 10588.65, "348.12 x 365 / 12 (cifra de la CONASAMI)");
 r = T.salarioMinimoPeriodos({ zona: "frontera" });
-cerca(r.mesPromedio, 13409.80, "440.87 x 365 / 12");
-// Escenarios de Fox Sports: 12% -> 352.84 y 493.77; 13% -> 356.00 y 498.18.
-cerca(T.salarioMinimoPeriodos({ aumento: 12 }).diario, 352.84, "general +12%");
-cerca(T.salarioMinimoPeriodos({ zona: "frontera", aumento: 12 }).diario, 493.77, "frontera +12%");
-cerca(T.salarioMinimoPeriodos({ aumento: 13 }).diario, 356.00, "general +13%");
-cerca(T.salarioMinimoPeriodos({ zona: "frontera", aumento: 13 }).diario, 498.18, "frontera +13%");
-cerca(T.salarioMinimoPeriodos({ aumento: 13 }).alza, 40.96, "alza diaria con 13%");
+cerca(r.mesPromedio, 14080.18, "462.91 x 365 / 12");
+// Escenarios sobre el vigente (2027): 12% -> 389.89 y 518.46; 13% -> 393.38 y 523.09.
+cerca(T.salarioMinimoPeriodos({ aumento: 12 }).diario, 389.89, "general +12%");
+cerca(T.salarioMinimoPeriodos({ zona: "frontera", aumento: 12 }).diario, 518.46, "frontera +12%");
+cerca(T.salarioMinimoPeriodos({ aumento: 13 }).diario, 393.38, "general +13%");
+cerca(T.salarioMinimoPeriodos({ zona: "frontera", aumento: 13 }).diario, 523.09, "frontera +13%");
+cerca(T.salarioMinimoPeriodos({ aumento: 13 }).alza, 45.26, "alza diaria con 13%");
 assert.strictEqual(T.salarioMinimoPeriodos({ aumento: 500 }).aumentoAcotado, true);
 for (const e of [{ aumento: "x" }, { aumento: -3 }, { zona: "otra" }, { diario: NaN }]) finito(T.salarioMinimoPeriodos(e), "salario mínimo " + JSON.stringify(e));
 const h = T.historialSalarioMinimo();
-assert.strictEqual(h.length, 8);
+assert.strictEqual(h.length, 9);
+cerca(h.find(x => x.anio === 2027).aumento, 0.105, "2027: 10.5%");
 cerca(h.find(x => x.anio === 2026).aumento, 0.13, "2026: 13%");
 cerca(h.find(x => x.anio === 2025).aumento, 0.12, "2025: 12%");
 cerca(h.find(x => x.anio === 2021).aumento, 0.15, "2021: 15%");
 const hf = T.historialSalarioMinimo(T.DATOS.salarioMinimo.historialFrontera);
 cerca(hf.find(x => x.anio === 2026).aumento, 0.05, "frontera 2026: 5%");
+cerca(hf.find(x => x.anio === 2027).aumento, 0.05, "frontera 2027: 5%");
 
 // ---------- Días de descanso obligatorio ----------
 const textos = a => T.diasDescanso(a).map(x => x.texto);

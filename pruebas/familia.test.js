@@ -119,11 +119,11 @@ assert.strictEqual(F.maternidad({ monto: 15000, semanas: -4 }).semanas, 0);
 assert.strictEqual(F.maternidad({ monto: 15000, semanas: -4 }).cumple, false);
 assert.strictEqual(F.maternidad({ monto: 15000, semanas: 1e9 }).semanas, 53);
 
-// Piso del salario mínimo: 5,000 / 30 x 1.0493 = 174.88 < 315.04
+// Piso del salario mínimo: 5,000 / 30 x 1.0493 = 174.88 < 348.12
 m = F.maternidad({ monto: 5000, semanas: 40 });
 assert.ok(m.conPiso);
 cerca(m.sbc, C.DATOS.salarioMinimo.general, "piso");
-cerca(m.imss, 315.04 * 84, "84 días de salario mínimo"); // 26,463.36
+cerca(m.imss, 348.12 * 84, "84 días de salario mínimo"); // 29,242.08
 // Tope de 25 UMA: 25 x 117.31 = 2,932.75 diarios
 m = F.maternidad({ monto: 200000, semanas: 52 });
 assert.ok(m.topado);
@@ -145,20 +145,20 @@ cerca(m.salarioDiario, 266.67, "diario mostrado");
 assert.strictEqual(m.patron, 22400);
 assert.strictEqual(m.recibes, 22400);
 
-// Zona Libre de la Frontera Norte: el piso es el mínimo de esa zona, 440.87 (art. 28 LSS)
+// Zona Libre de la Frontera Norte: el piso es el mínimo de esa zona, 462.91 en 2027 (art. 28 LSS)
 m = F.maternidad({ monto: 5000, semanas: 40, zona: "frontera" });
 assert.strictEqual(m.zona, "frontera");
 assert.ok(m.conPiso);
-cerca(m.sbc, 440.87, "piso frontera");
-cerca(m.imss, 37033.08, "84 días de mínimo de la frontera"); // 440.87 x 84
+cerca(m.sbc, 462.91, "piso frontera");
+cerca(m.imss, 38884.44, "84 días de mínimo de la frontera"); // 462.91 x 84
 assert.ok(m.avisos.some(t => t.includes("Frontera Norte")));
-// 10,000 al mes: SBC 10,000 / 30 x 1.0493 = 349.77. Pasa el mínimo general, pero no el de la frontera.
+// 10,000 al mes: SBC 10,000 / 30 x 1.0493 = 349.77. Pasa el mínimo general de 2027 (348.12), pero no el de la frontera.
 m = F.maternidad({ monto: 10000, semanas: 40 });
 assert.ok(!m.conPiso);
 cerca(m.imss, 29380.68, "349.77 x 84");
 m = F.maternidad({ monto: 10000, semanas: 40, zona: "frontera" });
 assert.ok(m.conPiso);
-cerca(m.imss, 37033.08, "con piso de la frontera");
+cerca(m.imss, 38884.44, "con piso de la frontera");
 assert.strictEqual(F.maternidad({ monto: 10000, zona: "otra" }).zona, "general");
 
 // Sin sueldo: no se calcula
@@ -327,7 +327,7 @@ assert.ok(mat.includes('<option value="42" selected>'));
 assert.ok(mat.includes('<option value="general" selected>'), "zona por omisión: resto del país");
 assert.ok(mat.includes('<option value="5" selected>'), "semana de 5 días por omisión");
 for (const t of ["$524.65", "$44,070.60", "$22,035.30", "$7,345.10", "$36,725.50", "$3,500", "$2,916.67", "$2,932.75", "$42,000",
-  "$315.04", "$440.87"]) {
+  "$348.12", "$462.91"]) {
   assert.ok(mat.includes(t), `ejemplo de maternidad: ${t}`);
 }
 // Art. 140 Bis LSS: hijos "de hasta dieciséis años"

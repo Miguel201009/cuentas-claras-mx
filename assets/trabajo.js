@@ -93,11 +93,11 @@
         bienestar: { dias: 0, partes: [] }
       }
     },
-    // Salario mínimo. Los valores vigentes viven en Calc.DATOS.salarioMinimo (2026: 315.04 general y 440.87 en la zona
-    // libre de la frontera norte; EY, Por Esto, Fox Sports, ViveUSA). El de 2027 lo fija la CONASAMI en diciembre de 2026
+    // Salario mínimo. Los valores vigentes viven en Calc.DATOS.salarioMinimo (desde el 1 ene 2027: 348.12 general y 462.91
+    // en la zona libre de la frontera norte; en 2026 fueron 315.04 y 440.87 según EY, Por Esto, Fox Sports, ViveUSA). El de 2027 lo fija la CONASAMI en diciembre de 2026
     // y rige desde el 1 ene 2027. Anunciado el 7 dic 2026: 10.5% general ($348.12) y 5% en la frontera ($462.91), según
     // Bloomberg Línea, El Heraldo de México y Grupo Marmor (7 dic 2026); resolución publicada en el DOF el 21 dic 2026 (dof.gob.mx y sidof.segob.gob.mx), mismas cifras.
-    // EL 1 ENE 2027: pasar estas cifras a Calc.DATOS (anio y salarioMinimo) y agregar 2027 a los historiales.
+    // Pasadas a Calc.DATOS (anio y salarioMinimo) y agregadas a los historiales el 1 ene 2027.
     salarioMinimo: {
       publicado2027: true,
       anuncio2027: { general: 348.12, frontera: 462.91, aumentoGeneral: 10.5, aumentoFrontera: 5, fecha: "2026-12-07", vigenteDesde: "2027-01-01" },
@@ -107,9 +107,9 @@
       metaCanastas: 2.5,
       // Historial del salario mínimo general (pesos diarios, desde el 1 de enero de cada año). Expansión (1 dic 2022),
       // ADN40 (19 nov 2025), N+ (2024) y EY/Por Esto (2026). 2021: 123.22 x 1.15 = 141.70.
-      historialGeneral: { 2019: 102.68, 2020: 123.22, 2021: 141.70, 2022: 172.87, 2023: 207.44, 2024: 248.93, 2025: 278.80, 2026: 315.04 },
+      historialGeneral: { 2019: 102.68, 2020: 123.22, 2021: 141.70, 2022: 172.87, 2023: 207.44, 2024: 248.93, 2025: 278.80, 2026: 315.04, 2027: 348.12 },
       // Zona libre de la frontera norte: Expansión y N+ (2023 y 2024), ADN40 y Por Esto (2025), EY (2026).
-      historialFrontera: { 2023: 312.41, 2024: 374.89, 2025: 419.88, 2026: 440.87 },
+      historialFrontera: { 2023: 312.41, 2024: 374.89, 2025: 419.88, 2026: 440.87, 2027: 462.91 },
       // Municipios de la zona libre de la frontera norte (ZLFN), donde rige el salario mínimo de la frontera.
       // Resolución de la CONASAMI publicada en el DOF el 9 dic 2025 (resolutivo primero), leída en la copia del Supremo
       // Tribunal de Justicia de Sonora (stjsonora.gob.mx); coinciden IDC (9 dic 2025) y Bloomberg Línea (3 dic 2025):
@@ -181,10 +181,11 @@
     liquidacion: { mesesIndemnizacion: 3, diasPorAnio: 20, exentoUmaPorAnio: 90 },
 
     // Nómina semanal y quincenal (trabajo/nomina-semanal-quincenal). Tarifas del art. 96 LISR para periodos de 7 y 15 días:
-    // Anexo 8 de la RMF 2026, DOF 28 dic 2025, apartado B fracciones II y IV. Coinciden Praxium (12 sep 2026) y
+    // Anexo 8 de la RMF 2026, DOF 28 dic 2025, apartado B fracciones II y IV (el Anexo 8 de la RMF 2027, DOF 29 dic 2026, deja
+    // las mismas cifras). Coinciden Praxium (12 sep 2026) y
     // El Contribuyente; pendiente cotejar con el PDF del SAT (red bloqueada). [límite inferior, límite superior, cuota fija, %].
     // Subsidio para el empleo en periodos menores a un mes: monto mensual / 30.4 x días del periodo (decreto DOF 1 may 2024,
-    // reforma 31 dic 2025; IDC, 2 ene 2026, y Contador MX). El decreto da el tope de ingresos solo al mes ($11,492.66):
+    // reformas 31 dic 2025 y 28 dic 2026; IDC, 2 ene 2026 y 29 dic 2026). El decreto da el tope de ingresos solo al mes ($12,699.39 en 2027):
     // para la semana y la quincena lo pasamos a mes con 30.4 días (estimado, el decreto no lo detalla).
     nomina: {
       semanal: [

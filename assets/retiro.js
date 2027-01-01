@@ -359,7 +359,7 @@
     // Tope: 25 UMA, el salario base de cotización más alto que se registra en el IMSS (art. 28 LSS vigente).
     // Está en litigio para la Ley 73: la jurisprudencia 2a./J. 164/2019 de la SCJN (publicada el 24 ene 2020) dice
     // 10 salarios mínimos, y el Consejo Técnico del IMSS acordó el 6 feb 2020 seguir con 25 (IDC Online,
-    // El Contribuyente, ADN40 y boletín 060/2020 del IMSS). Con el mínimo de 2026, 10 SM = 3,150.40 > 25 UMA.
+    // El Contribuyente, ADN40 y boletín 060/2020 del IMSS). Con el mínimo de 2027, 10 SM = 3,481.20 > 25 UMA.
     const topeSbc = Calc.DATOS.imss.topeUma * Calc.DATOS.uma;
     const spdCapturado = num(salarioPromedio);
     const spd = Math.min(spdCapturado, topeSbc);
@@ -540,7 +540,7 @@
   // hoy: no sube el salario ni la UMA. Promedio nuevo: las semanas pagadas en Modalidad 40 reemplazan a las más
   // viejas de las 250 (máximo 250).
   function modalidad40({ ultimoSalario, salario, inscritoAntes = false, meses, semanas, salarioPromedio, edad = 65,
-    anioInicio = Calc.DATOS.anio, mesInicio = 11 }) {
+    anioInicio = Calc.DATOS.anio, mesInicio = 1 }) {
     const cfg = DATOS.modalidad40, max = DATOS.maximos;
     const avisos = [];
     const lee = (x, tope, clave) => { const r = acotar(x, tope); if (r.acotado) avisos.push(clave); return r.valor; };

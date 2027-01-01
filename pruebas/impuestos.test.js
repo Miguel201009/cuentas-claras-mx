@@ -39,10 +39,10 @@ resico(50000.01, 3, 1.50, 750.00);    // un centavo más: 50,000.01 x 1.50% = 75
 resico(83333.33, 3, 1.50, 1250.00);   // 83,333.33 x 1.50% = 1,249.99995
 resico(100000, 4, 2.00, 2000);        // 100,000 x 2% = 2,000
 resico(208333.34, 5, 2.50, 5208.33);  // 208,333.34 x 2.50% = 5,208.3335
-resico(3500000, 5, 2.50, 87500);      // último peso dentro del régimen
+resico(5000000, 5, 2.50, 125000);     // último peso dentro del régimen (tope de 5 millones desde 2027)
 
-// Más de 3.5 millones en un mes: fuera del régimen
-r = I.resicoMensual({ ingresos: 3500000.01 });
+// Más de 5 millones en un mes: fuera del régimen (3.5 millones hasta 2026)
+r = I.resicoMensual({ ingresos: 5000000.01 });
 assert.strictEqual(r.fueraDeRegimen, true);
 assert.strictEqual(r.isr, 0);
 assert.strictEqual(r.pasaTopeAnual, true);
@@ -86,8 +86,8 @@ assert.strictEqual(r.aPagar, 0);
 assert.strictEqual(r.saldoFavor, 0);
 // Sin la casilla, el mismo ingreso paga la tabla completa
 assert.strictEqual(I.resicoMensual({ ingresos: 30000, cobradoAntes: 870001 }).isr, 330);
-// Acumulado arriba del tope de 3.5 millones
-assert.strictEqual(I.resicoMensual({ ingresos: 30000, soloCampo: true, cobradoAntes: 3480000 }).acumuladoPasaTope, true);
+// Acumulado arriba del tope de 5 millones
+assert.strictEqual(I.resicoMensual({ ingresos: 30000, soloCampo: true, cobradoAntes: 4980000 }).acumuladoPasaTope, true);
 // Sin ingresos del mes, aunque ya haya pasado de 900,000: ISR 0 sin aviso de excedente
 r = I.resicoMensual({ ingresos: 0, soloCampo: true, cobradoAntes: 1000000 });
 assert.strictEqual(r.campoPasaExencion, false);
@@ -102,9 +102,9 @@ assert.strictEqual(r.cobradoAEmpresas, 10000);
 assert.strictEqual(r.empresasAjustado, true);
 cerca(r.retencion, 125, "retención topada al total");
 
-// Si cada mes cobras 300,000, en el año pasas del tope
-assert.strictEqual(I.resicoMensual({ ingresos: 300000 }).pasaTopeAnual, true);
-assert.strictEqual(I.resicoMensual({ ingresos: 291666.66 }).pasaTopeAnual, false);
+// Si cada mes cobras 420,000, en el año pasas del tope de 5 millones
+assert.strictEqual(I.resicoMensual({ ingresos: 420000 }).pasaTopeAnual, true);
+assert.strictEqual(I.resicoMensual({ ingresos: 416666.66 }).pasaTopeAnual, false);
 
 // Entradas raras: vacío, texto, negativo, enorme, Infinity
 for (const malo of ["", "abc", -5000, null, undefined, NaN]) {
@@ -124,7 +124,8 @@ for (const enorme of [1e20, Infinity, "1e400"]) {
 cerca(I.resicoAnual(360000).isr, 3960, "360,000 x 1.10%");
 cerca(I.resicoAnual(300000).isr, 3000, "300,000 x 1%");
 cerca(I.resicoAnual(2600000).isr, 65000, "2,600,000 x 2.50%");
-assert.strictEqual(I.resicoAnual(3600000).fueraDeRegimen, true);
+assert.strictEqual(I.resicoAnual(5100000).fueraDeRegimen, true);
+assert.strictEqual(I.resicoAnual(4000000).fueraDeRegimen, false);
 
 // ---------- Tarifa anual del art. 152 (Anexo 8 RMF 2026) ----------
 const anual = (base, renglon, esperado) => {
@@ -317,7 +318,7 @@ cerca(I.honorarios({ ingresos: 10000, cobradoAEmpresas: 10000 }).iva.retenido, 1
 ho = I.honorarios({ ingresos: 10000, gastos: 20000, cobradoAEmpresas: 50000, gastosConIva: false });
 assert.strictEqual(ho.general.isr, 0); assert.strictEqual(ho.gastosMayores, true); assert.strictEqual(ho.empresasAjustado, true);
 assert.strictEqual(ho.iva.acreditable, 0); cerca(ho.general.saldoFavor, 1000, "retención sin ISR = a favor");
-ho = I.honorarios({ ingresos: 4000000, cobradoAEmpresas: 0 });
+ho = I.honorarios({ ingresos: 6000000, cobradoAEmpresas: 0 });
 assert.strictEqual(ho.resico.fueraDeRegimen, true); assert.strictEqual(ho.conviene, "igual");
 // Gastos altos: conviene actividad profesional
 assert.strictEqual(I.honorarios({ ingresos: 30000, gastos: 27000 }).conviene, "general");

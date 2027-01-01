@@ -525,6 +525,80 @@
         motoFuera: { nombre: "Motociclista sin domicilio en SLP", costos: { 1: 755, 2: 1110, 3: 1465, 4: 1820 }, estimado: true }
       },
       permanente: true, gratisResidentes: true, duplicado: 1629
+    },
+    // Tabasco (revisado el 1 ene 2027; cifras de 2026). Ley de Hacienda del Estado art. 75, en UMA de $117.31 (vale hasta el
+    // 31 ene 2027): automovilista 7, 16 y 30 UMA, $821, $1,877 y $3,519 por 2, 5 y 10 años; chofer 8, 18 y 34 UMA, $938, $2,112
+    // y $3,989; motociclista 3, 7 y 13 UMA, $352, $821 y $1,525. Igual la primera vez y al renovar. Coinciden Todo Sobre Autos
+    // (verificado el 5 oct 2026) y Tramita Seguro (UMA por tipo, actualizado el 1 dic 2026); Ahorra Seguros (22 dic 2026)
+    // coincide en la de 2 años y en chofer, pero da $1,930 y $3,694 para auto de 5 y 10 años y $269, $627 y $1,165 para moto
+    // (disputado, solo en el texto). Permiso de menor de 16 y 17 años, 6 meses, $587 (5 UMA) y reposición $352 (3 UMA): solo
+    // Todo Sobre Autos, estimados. Constancia de educación vial 2 UMA, $235 (Todo Sobre Autos y Tramita Seguro; Cultura
+    // Colectiva, 31 jul 2026, dice que es gratis la primera vez: disputado). Sin licencia permanente. La expide la Policía
+    // Estatal de Caminos (Secretaría de Seguridad y Protección Ciudadana); cita en licencias.tabasco.gob.mx.
+    tab: {
+      slug: "tabasco", corto: "Tabasco", revisado: "2027-01-01",
+      dependencia: "Policía Estatal de Caminos (Secretaría de Seguridad y Protección Ciudadana de Tabasco)",
+      url: "https://licencias.tabasco.gob.mx/ciudadano/",
+      citas: "https://licencias.tabasco.gob.mx/ciudadano/",
+      constanciaUrl: "https://tramites.tabasco.gob.mx/constancia_vialidad/",
+      uma: 117.31,
+      tipos: {
+        auto: { nombre: "Automovilista", costos: { 2: 821, 5: 1877, 10: 3519 }, uma: { 2: 7, 5: 16, 10: 30 } },
+        moto: { nombre: "Motociclista", costos: { 2: 352, 5: 821, 10: 1525 }, uma: { 2: 3, 5: 7, 10: 13 } },
+        chofer: { nombre: "Chofer", costos: { 2: 938, 5: 2112, 10: 3989 }, uma: { 2: 8, 5: 18, 10: 34 } },
+        menor: { nombre: "Permiso de menor (16 y 17 años)", costos: { "6m": 587 }, uma: { "6m": 5 }, estimado: true }
+      },
+      permanente: false, duplicado: 352, duplicadoEstimado: true, constancia: 235
+    },
+    // Yucatán (revisado el 1 ene 2027; cifras de 2026). Ley General de Hacienda del Estado arts. 53 y 54, con 20% adicional
+    // (art. 45). Automovilista $845, $1,267 y $2,252 por 2, 3 y 5 años (igual al renovar): Todo Sobre Autos (verificado el 30 sep
+    // 2026), Por Esto (28 may 2026) y Tramita Seguro (tarifas de tramites.yucatan.gob.mx). Chofer $985, $1,548 y $2,675,
+    // motociclista $422, $607 y $1,010, persona con discapacidad $302, $455 y $757 y transporte público o de carga $1,830,
+    // $2,206 y $3,583: Por Esto y Tramita Seguro (Todo Sobre Autos coincide en discapacidad). Permiso de menor (hasta 6 meses)
+    // $523 y reposición $422: solo Todo Sobre Autos, que también dice que la reposición es la mitad de la expedición:
+    // estimados. Decreto 143/2025: 50% en la de 2 años para trabajadores, jubilados y pensionados de hasta 4.5 salarios mínimos
+    // y gratis para amas de casa sin ingresos, estudiantes con beca y desempleados, del 1 ene al 31 dic 2026 (Por Esto, Tramita
+    // Seguro, Todo Sobre Autos); al 1 ene 2027 no encontramos si se renovó. Sin licencia permanente. La expide la SSP.
+    yuc: {
+      slug: "yucatan", corto: "Yucatán", revisado: "2027-01-01",
+      dependencia: "Secretaría de Seguridad Pública de Yucatán (Departamento de Licencias)",
+      url: "https://tramites.yucatan.gob.mx/tramite/2c75119d",
+      citas: "https://tramites.yucatan.gob.mx/",
+      enLinea: "https://tramites.yucatan.gob.mx/tramite/5c419b4a",
+      tipos: {
+        auto: { nombre: "Automovilista", costos: { 2: 845, 3: 1267, 5: 2252 } },
+        moto: { nombre: "Motociclista", costos: { 2: 422, 3: 607, 5: 1010 } },
+        chofer: { nombre: "Chofer", costos: { 2: 985, 3: 1548, 5: 2675 } },
+        disc: { nombre: "Persona con discapacidad (auto o moto)", costos: { 2: 302, 3: 455, 5: 757 } },
+        publico: { nombre: "Transporte público o de carga", costos: { 2: 1830, 3: 2206, 5: 3583 } },
+        menor: { nombre: "Permiso de menor (16 y 17 años)", costos: { "6m": 523 }, estimado: true }
+      },
+      permanente: false, duplicado: 422, duplicadoEstimado: true,
+      decreto2026: { nombre: "Decreto 143/2025", hasta: "2026-12-31", descuento: 0.5 }
+    },
+    // Querétaro (revisado el 1 ene 2027; cifras de 2026). Ley de Hacienda del Estado art. 152 fr. I, en UMA de $117.31: tipo A
+    // (auto particular) y B (chofer particular o de carga) $1,408 por 5 años (12 UMA), C (servicio público) $704 por 3 años
+    // (6 UMA) y D (motociclista) $1,056 por 5 años (9 UMA), igual al renovar: Tramita Seguro (24 may 2026), Cultura Colectiva
+    // (31 jul 2026) y adn40 (20 jun 2026); Todo Sobre Autos (29 sep 2026) coincide en la A. Permiso de menor de 16 y 17 años, 1
+    // año, $1,642 (14 UMA): Todo Sobre Autos, Cultura Colectiva y adn40; Tramita Seguro da $1,584 (disputado, solo en el texto).
+    // Reposición $587 (5 UMA): Todo Sobre Autos, Tramita Seguro y Cultura Colectiva. 50% para INAPAM, jubilados, pensionados y
+    // personas con discapacidad (Ley de Hacienda art. 152, según Todo Sobre Autos; adn40; Cultura Colectiva). Examen
+    // toxicológico de la tipo C, $173: solo Tramita Seguro, estimado. La expide la Secretaría de Seguridad Ciudadana, con cita.
+    qro: {
+      slug: "queretaro", corto: "Querétaro", revisado: "2027-01-01",
+      dependencia: "Secretaría de Seguridad Ciudadana de Querétaro",
+      url: "https://citaslicencias.sscqro.gob.mx/",
+      citas: "https://citaslicencias.sscqro.gob.mx/",
+      enLinea: "https://tramites.queretaro.gob.mx/",
+      uma: 117.31,
+      tipos: {
+        A: { nombre: "Tipo A: auto particular", costos: { 5: 1408 }, uma: { 5: 12 } },
+        B: { nombre: "Tipo B: chofer particular o de carga", costos: { 5: 1408 }, uma: { 5: 12 } },
+        D: { nombre: "Tipo D: motociclista", costos: { 5: 1056 }, uma: { 5: 9 } },
+        C: { nombre: "Tipo C: servicio público", costos: { 3: 704 }, uma: { 3: 6 } },
+        P: { nombre: "Permiso de menor (16 y 17 años)", costos: { 1: 1642 }, uma: { 1: 14 } }
+      },
+      permanente: false, duplicado: 587, descuento: 0.5, toxicologico: 173
     }
   };
 

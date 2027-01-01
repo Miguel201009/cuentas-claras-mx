@@ -30,9 +30,9 @@ prueba("los nombres salen de Tramites.ESTADOS", () => {
   assert.strictEqual(L.slugEstado("Michoacán"), "michoacan");
   for (const c of Object.keys(L.LICENCIAS)) assert.ok(T.ESTADOS.some(e => e.clave === c), c + " es una clave de Tramites.ESTADOS");
   assert.deepStrictEqual(lista.filter(e => e.lista).map(e => e.clave).sort(), Object.keys(L.LICENCIAS).sort());
-  assert.strictEqual(L.paginaLicencia("tab"), null, "Tabasco todavía no tiene página");
+  assert.strictEqual(L.paginaLicencia("mor"), null, "Morelos todavía no tiene página");
   for (const x of ["xx", "", undefined, null, 5, "__proto__", "constructor", "hasOwnProperty"]) assert.strictEqual(L.paginaLicencia(x), null, String(x));
-  assert.strictEqual(L.costoLicencia("tab", { tipo: "A", vigencia: 3 }), null);
+  assert.strictEqual(L.costoLicencia("mor", { tipo: "A", vigencia: 3 }), null);
 });
 
 prueba("cifras 2026 del Estado de México", () => {
@@ -85,7 +85,7 @@ prueba("calculadora del costo", () => {
   const tabla = L.tablaLicencia("mex");
   assert.deepStrictEqual(tabla.vigencias, [1, 2, 3, 4]);
   assert.deepStrictEqual(tabla.filas.find(f => f.tipo === "permiso15").costos, [3694, null, null, null]);
-  assert.strictEqual(L.tablaLicencia("tab"), null);
+  assert.strictEqual(L.tablaLicencia("mor"), null);
 });
 
 prueba("páginas", () => {
@@ -698,6 +698,84 @@ prueba("páginas de Sinaloa, Sonora y San Luis Potosí", () => {
     assert.ok(!leer("tramites/licencia/index.html").includes(L.paginaLicencia({ sinaloa: "sin", sonora: "son", "san-luis-potosi": "slp" }[s]).nombre + ' <span class="nota">(próximamente)'), "sin próximamente: " + s);
     assert.ok(leer("README.md").includes("licencia/" + s), "README: " + s);
     assert.ok(leer("tramites/licencia/" + s + "/index.html").includes('href="../../../auto/tenencia/' + s + '/"'), "enlace a la tenencia: " + s);
+  }
+});
+
+prueba("cifras 2026 de Tabasco, Yucatán y Querétaro", () => {
+  let p = L.paginaLicencia("tab");
+  assert.strictEqual(p.nombre, "Tabasco"); assert.strictEqual(p.slug, "tabasco"); assert.strictEqual(p.revisado, "2027-01-01");
+  for (const u of [p.url, p.citas, p.constanciaUrl]) assert.ok(new URL(u).hostname.endsWith(".tabasco.gob.mx"), u);
+  assert.deepStrictEqual(p.tipos.auto.costos, { 2: 821, 5: 1877, 10: 3519 });
+  assert.deepStrictEqual(p.tipos.moto.costos, { 2: 352, 5: 821, 10: 1525 });
+  assert.deepStrictEqual(p.tipos.chofer.costos, { 2: 938, 5: 2112, 10: 3989 });
+  assert.deepStrictEqual(p.tipos.menor.costos, { "6m": 587 }); assert.strictEqual(p.tipos.menor.estimado, true);
+  assert.strictEqual(p.duplicado, 352); assert.strictEqual(p.duplicadoEstimado, true); assert.strictEqual(p.constancia, 235); assert.strictEqual(p.permanente, false);
+  // Ley de Hacienda de Tabasco, art. 75: cuotas en UMA, redondeadas al peso.
+  for (const c of ["tab", "qro"]) {
+    const q = L.paginaLicencia(c);
+    for (const [t, info] of Object.entries(q.tipos)) if (info.uma) for (const [v, u] of Object.entries(info.uma)) {
+      assert.strictEqual(Math.round(u * q.uma), info.costos[v], `${c} ${t} ${v}: ${u} UMA`);
+    }
+  }
+  assert.strictEqual(Math.round(3 * 117.31), 352, "reposición: 3 UMA"); assert.strictEqual(Math.round(2 * 117.31), 235, "constancia: 2 UMA");
+  let r = L.costoLicencia("tab", { tipo: "auto", vigencia: 10, duplicado: true });
+  assert.strictEqual(r.total, 3519 + 352); assert.strictEqual(r.porAnio, 352);
+  r = L.costoLicencia("tab", { tipo: "auto", vigencia: 2 }); assert.strictEqual(r.porAnio, 411);
+  r = L.costoLicencia("tab", { tipo: "moto", vigencia: 4 }); assert.strictEqual(r.vigencia, 2); assert.strictEqual(r.ajustada, true);
+  r = L.costoLicencia("tab", { tipo: "menor", vigencia: 5 }); assert.strictEqual(r.vigencia, "6m"); assert.strictEqual(r.total, 587); assert.strictEqual(r.estimado, true);
+  assert.deepStrictEqual(L.tablaLicencia("tab").vigencias, ["6m", 2, 5, 10]);
+
+  p = L.paginaLicencia("yuc");
+  assert.strictEqual(p.nombre, "Yucatán"); assert.strictEqual(p.slug, "yucatan");
+  for (const u of [p.url, p.citas, p.enLinea]) assert.ok(new URL(u).hostname.endsWith(".yucatan.gob.mx"), u);
+  assert.deepStrictEqual(p.tipos.auto.costos, { 2: 845, 3: 1267, 5: 2252 });
+  assert.deepStrictEqual(p.tipos.moto.costos, { 2: 422, 3: 607, 5: 1010 });
+  assert.deepStrictEqual(p.tipos.chofer.costos, { 2: 985, 3: 1548, 5: 2675 });
+  assert.deepStrictEqual(p.tipos.disc.costos, { 2: 302, 3: 455, 5: 757 });
+  assert.deepStrictEqual(p.tipos.publico.costos, { 2: 1830, 3: 2206, 5: 3583 });
+  assert.deepStrictEqual(p.tipos.menor.costos, { "6m": 523 }); assert.strictEqual(p.tipos.menor.estimado, true);
+  assert.strictEqual(p.duplicado, 422); assert.strictEqual(p.duplicadoEstimado, true); assert.strictEqual(p.permanente, false);
+  assert.strictEqual(p.decreto2026.hasta, "2026-12-31", "el decreto 143/2025 terminó el 31 de diciembre de 2026");
+  r = L.costoLicencia("yuc", { tipo: "auto", vigencia: 5 });
+  assert.strictEqual(r.total, 2252); assert.strictEqual(r.porAnio, 450); assert.strictEqual(L.costoLicencia("yuc", { tipo: "auto", vigencia: 2 }).porAnio, 423);
+  assert.deepStrictEqual(L.tablaLicencia("yuc").vigencias, ["6m", 2, 3, 5]);
+
+  p = L.paginaLicencia("qro");
+  assert.strictEqual(p.nombre, "Querétaro"); assert.strictEqual(p.slug, "queretaro");
+  for (const u of [p.url, p.citas, p.enLinea]) assert.ok(new URL(u).hostname.endsWith(".gob.mx"), u);
+  assert.deepStrictEqual(p.tipos.A.costos, { 5: 1408 }); assert.deepStrictEqual(p.tipos.B.costos, { 5: 1408 });
+  assert.deepStrictEqual(p.tipos.D.costos, { 5: 1056 }); assert.deepStrictEqual(p.tipos.C.costos, { 3: 704 });
+  assert.deepStrictEqual(p.tipos.P.costos, { 1: 1642 });
+  assert.strictEqual(p.duplicado, 587); assert.strictEqual(Math.round(5 * 117.31), 587, "reposición: 5 UMA");
+  assert.strictEqual(p.descuento, 0.5); assert.strictEqual(p.toxicologico, 173); assert.strictEqual(p.permanente, false);
+  r = L.costoLicencia("qro", { tipo: "A", vigencia: 3, duplicado: true });
+  assert.strictEqual(r.vigencia, 5); assert.strictEqual(r.ajustada, true); assert.strictEqual(r.total, 1408 + 587); assert.strictEqual(r.porAnio, 282);
+  assert.strictEqual(Math.round(1056 * p.descuento), 528); assert.strictEqual(Math.round(587 * p.descuento), 294);
+  assert.deepStrictEqual(L.tablaLicencia("qro").vigencias, [1, 3, 5]);
+  for (const c of ["tab", "yuc", "qro"]) for (const e of [{}, { tipo: "zzz", vigencia: "abc" }, { tipo: "__proto__", vigencia: -3 }, { tipo: "constructor", vigencia: 1e30 }, { vigencia: "toString" }, { vigencia: 0.5 }, { tipo: null, vigencia: null, duplicado: "si" }, { vigencia: "x".repeat(500) }]) {
+    const x = L.costoLicencia(c, e);
+    finito(x, c + " " + JSON.stringify(e));
+    assert.ok(x.total > 0 && Number.isFinite(x.total), c + " " + JSON.stringify(e));
+  }
+});
+
+prueba("páginas de Tabasco, Yucatán y Querétaro", () => {
+  const tab = leer("tramites/licencia/tabasco/index.html");
+  for (const m of ["$821", "$1,877", "$3,519", "$352", "$1,525", "$938", "$2,112", "$3,989", "$587", "$235", "$1,930", "$3,694", "$269", "Policía Estatal de Caminos", "licencias.tabasco.gob.mx", "constancia de educación vial", "enero de 2027", "estimad"]) assert.ok(tab.includes(m), "Tabasco: " + m);
+  const yuc = leer("tramites/licencia/yucatan/index.html");
+  for (const m of ["$845", "$1,267", "$2,252", "$422", "$607", "$1,010", "$985", "$1,548", "$2,675", "$302", "$757", "$1,830", "$3,583", "$523", "143/2025", "31 de diciembre de 2026", "tramites.yucatan.gob.mx", "estimad"]) assert.ok(yuc.includes(m), "Yucatán: " + m);
+  const qro = leer("tramites/licencia/queretaro/index.html");
+  for (const m of ["$1,408", "$1,056", "$704", "$1,642", "$1,584", "$587", "$294", "$528", "$173", "INAPAM", "RNOA", "citaslicencias.sscqro.gob.mx", "enero de 2027", "estimad"]) assert.ok(qro.includes(m), "Querétaro: " + m);
+  const claves = { tabasco: "tab", yucatan: "yuc", queretaro: "qro" };
+  for (const s of Object.keys(claves)) {
+    const html = leer("tramites/licencia/" + s + "/index.html");
+    assert.ok(html.includes('const CLAVE = "' + claves[s] + '"'), "clave: " + s);
+    assert.ok(leer("tramites/index.html").includes('href="licencia/' + s + '/"'), "índice de trámites: " + s);
+    assert.ok(leer("index.html").includes('href="tramites/licencia/' + s + '/"'), "portada: " + s);
+    assert.ok(leer("tramites/licencia/index.html").includes('<a class="tema" href="' + s + '/">'), "tarjeta en la lista: " + s);
+    assert.ok(!leer("tramites/licencia/index.html").includes(L.paginaLicencia(claves[s]).nombre + ' <span class="nota">(próximamente)'), "sin próximamente: " + s);
+    assert.ok(leer("README.md").includes("licencia/" + s), "README: " + s);
+    assert.ok(html.includes('href="../../../auto/tenencia/' + s + '/"'), "enlace a la tenencia: " + s);
   }
 });
 

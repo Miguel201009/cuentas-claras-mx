@@ -49,8 +49,9 @@ for (const p of ["trabajo/sueldo-neto/", "trabajo/prima-de-antiguedad/", "trabaj
   "tramites/licencia/chiapas/", "tramites/licencia/michoacan/", "tramites/licencia/oaxaca/",
   "tramites/licencia/chihuahua/", "tramites/licencia/guerrero/", "tramites/licencia/baja-california/",
   "tramites/licencia/tamaulipas/", "tramites/licencia/coahuila/", "tramites/licencia/hidalgo/",
-  "tramites/licencia/sinaloa/", "tramites/licencia/sonora/", "tramites/licencia/san-luis-potosi/"]) assert.ok(todas.includes(p), `falta ${p}`);
-assert.strictEqual(herramientas.length, 125, "125 calculadoras y guías");
+  "tramites/licencia/sinaloa/", "tramites/licencia/sonora/", "tramites/licencia/san-luis-potosi/",
+  "tramites/licencia/tabasco/", "tramites/licencia/yucatan/", "tramites/licencia/queretaro/"]) assert.ok(todas.includes(p), `falta ${p}`);
+assert.strictEqual(herramientas.length, 128, "128 calculadoras y guías");
 
 // ---------- Reglas para cada página ----------
 const titulos = new Map();
@@ -436,6 +437,13 @@ const casos = {
   "licencia de conducir san luis potosi": "tramites/licencia/san-luis-potosi/",
   "licencia gratis slp": "tramites/licencia/san-luis-potosi/",
   "licencia permanente potosi": "tramites/licencia/san-luis-potosi/",
+  "licencia de conducir tabasco": "tramites/licencia/tabasco/",
+  "licencia villahermosa": "tramites/licencia/tabasco/",
+  "constancia de educacion vial": "tramites/licencia/tabasco/",
+  "licencia de conducir yucatan": "tramites/licencia/yucatan/",
+  "licencia merida": "tramites/licencia/yucatan/",
+  "licencia de conducir queretaro": "tramites/licencia/queretaro/",
+  "licencia inapam queretaro": "tramites/licencia/queretaro/",
   "costo licencia por estado": "tramites/licencia/",
   "licencia de manejo": "tramites/licencia-de-manejo/"
 };
@@ -551,6 +559,12 @@ assert.strictEqual(hrefs("licencia de conducir hidalgo")[0], "tramites/licencia/
 assert.strictEqual(hrefs("licencia de conducir sinaloa")[0], "tramites/licencia/sinaloa/");
 assert.strictEqual(hrefs("licencia de conducir sonora")[0], "tramites/licencia/sonora/");
 assert.strictEqual(hrefs("licencia de conducir san luis potosi")[0], "tramites/licencia/san-luis-potosi/");
+assert.strictEqual(hrefs("licencia de conducir tabasco")[0], "tramites/licencia/tabasco/");
+assert.strictEqual(hrefs("licencia de conducir yucatan")[0], "tramites/licencia/yucatan/");
+assert.strictEqual(hrefs("licencia de conducir queretaro")[0], "tramites/licencia/queretaro/");
+assert.ok(hrefs("tenencia tabasco").includes("auto/tenencia/tabasco/"), "la tenencia de Tabasco sigue apareciendo");
+assert.ok(hrefs("tenencia yucatan").includes("auto/tenencia/yucatan/"), "la tenencia de Yucatán sigue apareciendo");
+assert.ok(hrefs("tenencia queretaro").includes("auto/tenencia/queretaro/"), "la tenencia de Querétaro sigue apareciendo");
 assert.ok(hrefs("tenencia sinaloa").includes("auto/tenencia/sinaloa/"), "la tenencia de Sinaloa sigue apareciendo");
 assert.ok(hrefs("tenencia sonora").includes("auto/tenencia/sonora/"), "la tenencia de Sonora sigue apareciendo");
 assert.ok(hrefs("tenencia san luis potosi").includes("auto/tenencia/san-luis-potosi/"), "la tenencia de San Luis Potosí sigue apareciendo");
